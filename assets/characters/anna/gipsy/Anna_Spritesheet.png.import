@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcfj4oatcn6pd"
-path="res://.godot/imported/oliver_walk_down_spritesheet.png-8bfbc421b71494db958cf4f77d29b1fd.ctex"
+uid="uid://4fqlm2xm6wor"
+path="res://.godot/imported/Anna_Spritesheet.png-c70d210f9f04e5de60ef5e135720a290.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/oliver/casual/sanity_100/oliver_walk_down_spritesheet.png"
-dest_files=["res://.godot/imported/oliver_walk_down_spritesheet.png-8bfbc421b71494db958cf4f77d29b1fd.ctex"]
+source_file="res://assets/characters/anna/gipsy/Anna_Spritesheet.png"
+dest_files=["res://.godot/imported/Anna_Spritesheet.png-c70d210f9f04e5de60ef5e135720a290.ctex"]
 
 [params]
 

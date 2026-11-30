@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnnega5rvbukw"
-path="res://.godot/imported/8e456237-12a3-46c8-b7ee-512f9a9e20e3.png-dea5946de02eddee55baf84515e6476e.ctex"
+uid="uid://dbmycl5d7d4jf"
+path="res://.godot/imported/Anna_Olhos_Fechados.png-477cd213a7ff4a26e5b7fb3a8429438e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/oliver/casual/sanity_100/8e456237-12a3-46c8-b7ee-512f9a9e20e3.png"
-dest_files=["res://.godot/imported/8e456237-12a3-46c8-b7ee-512f9a9e20e3.png-dea5946de02eddee55baf84515e6476e.ctex"]
+source_file="res://assets/characters/anna/gipsy/Anna_Olhos_Fechados.png"
+dest_files=["res://.godot/imported/Anna_Olhos_Fechados.png-477cd213a7ff4a26e5b7fb3a8429438e.ctex"]
 
 [params]
 

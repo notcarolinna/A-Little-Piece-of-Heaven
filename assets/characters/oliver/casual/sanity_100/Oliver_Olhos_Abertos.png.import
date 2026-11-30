@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bj5p62od4j3vl"
-path="res://.godot/imported/oliver_walk_up_godot.png-2236b95675709489d09bddc26d7f0973.ctex"
+uid="uid://brky503ulr2b1"
+path="res://.godot/imported/Oliver_Olhos_Abertos.png-313c0dc1bdaff60162b8a500702b1349.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/oliver/casual/sanity_100/oliver_walk_up_godot.png"
-dest_files=["res://.godot/imported/oliver_walk_up_godot.png-2236b95675709489d09bddc26d7f0973.ctex"]
+source_file="res://assets/characters/oliver/casual/sanity_100/Oliver_Olhos_Abertos.png"
+dest_files=["res://.godot/imported/Oliver_Olhos_Abertos.png-313c0dc1bdaff60162b8a500702b1349.ctex"]
 
 [params]
 
