@@ -375,7 +375,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 9.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -594,6 +594,7 @@ animations = [{
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1364326649]
 sprite_frames = SubResource("SpriteFrames_2py4y")
-animation = &"walk_left"
+animation = &"walk_up"
+frame_progress = 0.42848316
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2093528524]

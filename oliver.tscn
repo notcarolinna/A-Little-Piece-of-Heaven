@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d2dcsavk4qscw"]
 
+[ext_resource type="Script" uid="uid://7fw6h2hmonp4" path="res://oliver.gd" id="1_enrel"]
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="1_h4epv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_enrel"]
@@ -591,11 +592,15 @@ animations = [{
 }]
 
 [node name="Oliver" type="CharacterBody2D" unique_id=95607020]
+motion_mode = 1
+script = ExtResource("1_enrel")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1922835881]
-position = Vector2(340, 187)
+position = Vector2(424, 157)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_2py4y")
 animation = &"walk_down"
-frame_progress = 0.42965397
+frame_progress = 0.25826073
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=447160789]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=272118243]
+polygon = PackedVector2Array(399, 264, 401, 298, 448, 297, 449, 264)

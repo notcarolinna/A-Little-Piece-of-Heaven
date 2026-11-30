@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d2ly7s2navhc5"]
+
+[ext_resource type="Texture2D" uid="uid://di4m4cli5px18" path="res://assets/environments/living_room/image.png" id="1_efgsu"]
+[ext_resource type="PackedScene" uid="uid://d2dcsavk4qscw" path="res://oliver.tscn" id="2_378y4"]
+
+[node name="Living Room" type="Node2D" unique_id=1954643130]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1182665994]
+texture = ExtResource("1_efgsu")
+
+[node name="Collisions" type="StaticBody2D" parent="." unique_id=15122935]
+
+[node name="Wall_Up" type="CollisionPolygon2D" parent="Collisions" unique_id=1091240064]
+position = Vector2(-2, 0)
+polygon = PackedVector2Array(-816, -456, -820, -204, 798, -211, 805, -456)
+
+[node name="Wall_Bottom" type="CollisionPolygon2D" parent="Collisions" unique_id=445506103]
+position = Vector2(-22, 891)
+polygon = PackedVector2Array(-816, -456, -816, -424, 862, -424, 853, -456)
+
+[node name="Wall_Left" type="CollisionPolygon2D" parent="Collisions" unique_id=1191037581]
+position = Vector2(-1542, -464)
+polygon = PackedVector2Array(690, -4, 690.0743, 65.23987, 691, 928, 745, 929, 745, 166, 742, -6)
+
+[node name="Wall_Right" type="CollisionPolygon2D" parent="Collisions" unique_id=228131946]
+position = Vector2(113, -459)
+polygon = PackedVector2Array(690, -4, 690.0743, 65.23987, 691, 928, 726, 930, 726, 166.20453, 726, -14)
+
+[node name="Sofa" type="CollisionPolygon2D" parent="Collisions" unique_id=591404413]
+polygon = PackedVector2Array(-372, -96, -377, 95, 38, 95, 38, 221, 204, 221, 199, -86, 153, -84, 146, -100)
+
+[node name="Sofa_Desk" type="CollisionPolygon2D" parent="Collisions" unique_id=405655336]
+polygon = PackedVector2Array(-442, -31, -474, -24, -494, -2, -494, 30, -471, 46, -432, 47, -405, 31, -402, -8)
+
+[node name="Center_Desk" type="CollisionPolygon2D" parent="Collisions" unique_id=246431174]
+position = Vector2(-0.23800659, 2.1150436)
+scale = Vector2(1.0038265, 0.993164)
+polygon = PackedVector2Array(-320, 147, -320, 267, -26, 271, -26, 262, -28, 143)
+
+[node name="Chair" type="CollisionPolygon2D" parent="Collisions" unique_id=571487286]
+polygon = PackedVector2Array(-403, 193, -425, 134, -492, 166, -527, 155, -552, 177, -552, 203, -529, 253, -492, 310, -478, 347, -460, 336, -442, 313, -430, 329, -418, 359, -377, 379, -350, 373, -329, 354, -317, 324, -324, 290, -338, 271, -361, 255)
+
+[node name="Bottom_Desk" type="CollisionPolygon2D" parent="Collisions" unique_id=1754929600]
+polygon = PackedVector2Array(-129, 364, -125, 435, 286, 435, 263, 435, 263, 379, 259, 366)
+
+[node name="TV" type="CollisionPolygon2D" parent="Collisions" unique_id=1451672011]
+polygon = PackedVector2Array(690, -4, 684, 333, 796, 331, 796, -13)
+
+[node name="Oliver" parent="." unique_id=95607020 instance=ExtResource("2_378y4")]
+position = Vector2(0, -2)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=990936980]
