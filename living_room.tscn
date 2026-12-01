@@ -2,11 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://di4m4cli5px18" path="res://assets/environments/living_room/image.png" id="1_efgsu"]
 [ext_resource type="PackedScene" uid="uid://d2dcsavk4qscw" path="res://oliver.tscn" id="2_378y4"]
+[ext_resource type="PackedScene" uid="uid://co851iorwbs6k" path="res://anna.tscn" id="3_anna"]
+
+[sub_resource type="CanvasItemMaterial" id="BackgroundLightReceiver"]
+light_mode = 0
 
 [node name="Living Room" type="Node2D" unique_id=1954643130]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1182665994]
 texture = ExtResource("1_efgsu")
+material = SubResource("BackgroundLightReceiver")
 
 [node name="Collisions" type="StaticBody2D" parent="." unique_id=15122935]
 
@@ -47,6 +52,14 @@ polygon = PackedVector2Array(-129, 364, -125, 435, 286, 435, 263, 435, 263, 379,
 polygon = PackedVector2Array(690, -4, 684, 333, 796, 331, 796, -13)
 
 [node name="Oliver" parent="." unique_id=95607020 instance=ExtResource("2_378y4")]
-position = Vector2(0, -2)
+position = Vector2(596, 170)
+
+[node name="Anna" parent="." unique_id=842440319 instance=ExtResource("3_anna")]
+position = Vector2(442, 166)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=990936980]
+
+
+
+
+
