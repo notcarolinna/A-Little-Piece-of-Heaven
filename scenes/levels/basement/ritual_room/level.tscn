@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/textures/environments/basement/ritual_room/ritual_room.png" id="2_background"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
+[node name="RitualRoom" instance=ExtResource("1_base")]
+floor_name = "basement"
+room_name = "ritual_room"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 355)
+camera_zoom = 1
+
+[node name="ToFloodedStairwell" parent="." instance=ExtResource("4_portal")]
+position = Vector2(742, 172)
+destination_scene_path = "res://scenes/levels/basement/flooded_stairwell/level.tscn"
+destination_marker_id = &"from_ritual_room"
+source_room_id = &"ritual_room"
+collider_size = Vector2(62, 118)
+
+[node name="FromFloodedStairwell" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(627, 172)
+marker_id = &"from_flooded_stairwell"
+arrival_from_room_id = &"flooded_stairwell"
+
+[node name="ToRitualCorridor" parent="." instance=ExtResource("4_portal")]
+position = Vector2(0, 394)
+destination_scene_path = "res://scenes/levels/basement/ritual_corridor/level.tscn"
+destination_marker_id = &"from_ritual_room"
+source_room_id = &"ritual_room"
+collider_size = Vector2(132, 50)
+
+[node name="FromRitualCorridor" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(0, 284)
+marker_id = &"from_ritual_corridor"
+arrival_from_room_id = &"ritual_corridor"

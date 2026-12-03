@@ -3,8 +3,7 @@
 [ext_resource type="Script" uid="uid://t6tv545vxdl5" path="res://scripts/characters/character.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/player/character_shadow.tscn" id="2_shadow"]
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="3_6mk6l"]
-
-[sub_resource type="CanvasItemMaterial" id="LightReceiver"]
+[ext_resource type="Material" path="res://resources/materials/room_surface_lighting.tres" id="4_room_light"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_66sgk"]
 atlas = ExtResource("3_6mk6l")
@@ -601,12 +600,13 @@ size = Vector2(70, 29)
 motion_mode = 1
 script = ExtResource("1_script")
 sprite_scale = 1.62
+sanity_decay_enabled = true
 
 [node name="SombraNoChao" parent="." unique_id=1663119521 instance=ExtResource("2_shadow")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1435785316]
 texture_filter = 1
-material = SubResource("LightReceiver")
+material = ExtResource("4_room_light")
 scale = Vector2(1.62, 1.62)
 sprite_frames = SubResource("SpriteFrames_cgr02")
 animation = &"walk_right"

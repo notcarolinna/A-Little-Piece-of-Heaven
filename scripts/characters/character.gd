@@ -1,23 +1,51 @@
 @tool
 extends CharacterBody2D
 
+signal sanity_changed(current: float, previous: float)
+
+const WALK_REFERENCE_SPEED: float = 150.0
+
 @export var controllable: bool = true
-@export var speed: float = 150.0
+@export var speed: float = 165.0
 @export var character_name: String = "Oliver"
 @export var pivot_y: float = 246.0
 @export var sprite_scale: float = 1.8
+@export_range(0.0, 100.0, 0.1) var sanity: float = 100.0:
+	set(value):
+		var previous := sanity
+		sanity = clampf(value, 0.0, 100.0)
+		if sanity != previous:
+			sanity_changed.emit(sanity, previous)
+@export_range(0.1, 600.0, 0.1) var sanity_decay_duration: float = 30.0
+@export var sanity_decay_enabled: bool = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 var last_direction: String = "front"
 
 func _ready() -> void:
 	add_to_group("characters")
+	if character_name == "Oliver":
+		add_to_group(&"sanity_source")
 	_build_animations()
 	sprite.offset = Vector2(0.0, 180.0 - pivot_y)
 	sprite.scale = Vector2(sprite_scale, sprite_scale)
 	sprite.play("idle")
 
-func _physics_process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint() or character_name != "Oliver" or not sanity_decay_enabled:
+		return
+
+	if sanity <= 0.0:
+		return
+
+	var decay_rate := 100.0 / maxf(sanity_decay_duration, 0.1)
+	change_sanity(-decay_rate * delta)
+
+func change_sanity(amount: float) -> void:
+	if character_name == "Oliver":
+		sanity += amount
+
+func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	if not controllable:
@@ -29,6 +57,7 @@ func _physics_process(_delta: float) -> void:
 
 	var displacement := get_position_delta()
 	if direction == Vector2.ZERO or displacement.dot(direction.normalized()) <= 0.01:
+		sprite.speed_scale = 1.0
 		sprite.play("idle")
 		return
 
@@ -36,6 +65,7 @@ func _physics_process(_delta: float) -> void:
 		last_direction = "right" if direction.x > 0.0 else "left"
 	else:
 		last_direction = "back" if direction.y < 0.0 else "front"
+	sprite.speed_scale = displacement.length() / (delta * WALK_REFERENCE_SPEED)
 	sprite.play("walk_" + last_direction)
 
 func _build_animations() -> void:

@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/textures/environments/second_floor/master_bedroom/master_bedroom.png" id="2_background"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
+[node name="MasterBedroom" instance=ExtResource("1_base")]
+floor_name = "second_floor"
+room_name = "master_bedroom"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 370)
+camera_zoom = 1
+
+[node name="ToUpperHall" parent="." instance=ExtResource("4_portal")]
+position = Vector2(750, 274)
+destination_scene_path = "res://scenes/levels/second_floor/upper_hall/level.tscn"
+destination_marker_id = &"from_master_bedroom"
+source_room_id = &"master_bedroom"
+collider_size = Vector2(62, 118)
+
+[node name="FromUpperHall" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(635, 274)
+marker_id = &"from_upper_hall"
+arrival_from_room_id = &"upper_hall"
+
+[node name="ToCloset" parent="." instance=ExtResource("4_portal")]
+position = Vector2(-756, 200)
+destination_scene_path = "res://scenes/levels/second_floor/closet/level.tscn"
+destination_marker_id = &"from_master_bedroom"
+source_room_id = &"master_bedroom"
+collider_size = Vector2(56, 122)
+
+[node name="FromCloset" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(-643, 200)
+marker_id = &"from_closet"
+arrival_from_room_id = &"closet"

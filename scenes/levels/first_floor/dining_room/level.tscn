@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/textures/environments/first_floor/dining_room/dining_room.png" id="2_background"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
+[node name="DiningRoom" instance=ExtResource("1_base")]
+floor_name = "first_floor"
+room_name = "dining_room"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 365)
+camera_zoom = 1
+
+[node name="ToLivingRoom" parent="." instance=ExtResource("4_portal")]
+position = Vector2(-620, 396)
+destination_scene_path = "res://scenes/levels/first_floor/living_room/level.tscn"
+destination_marker_id = &"from_dining_room"
+source_room_id = &"dining_room"
+collider_size = Vector2(126, 44)
+
+[node name="FromLivingRoom" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(-620, 282)
+marker_id = &"from_living_room"
+arrival_from_room_id = &"living_room"
+
+[node name="ToGarden" parent="." instance=ExtResource("4_portal")]
+position = Vector2(-750, 140)
+destination_scene_path = "res://scenes/levels/first_floor/garden/level.tscn"
+destination_marker_id = &"from_dining_room"
+source_room_id = &"dining_room"
+collider_size = Vector2(58, 122)
+
+[node name="FromGarden" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(-634, 140)
+marker_id = &"from_garden"
+arrival_from_room_id = &"garden"
+
+[node name="ToMainStaircase" parent="." instance=ExtResource("4_portal")]
+position = Vector2(751, 100)
+destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
+destination_marker_id = &"from_dining_room"
+source_room_id = &"dining_room"
+collider_size = Vector2(62, 122)
+
+[node name="FromMainStaircase" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(634, 100)
+marker_id = &"from_main_staircase"
+arrival_from_room_id = &"main_staircase"

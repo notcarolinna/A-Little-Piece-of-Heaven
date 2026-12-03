@@ -7,6 +7,16 @@ const LIGHT_GROUP: StringName = &"character_shadow_lights"
 const CASTER_GROUP: StringName = &"character_shadow_casters"
 
 
+func configure_furniture_shadow_receiver(surface: CanvasItem, footprint: CollisionPolygon2D) -> void:
+	if material is ShaderMaterial and not footprint.polygon.is_empty():
+		var back_y := INF
+		for point in footprint.polygon:
+			back_y = minf(back_y, footprint.to_global(point).y)
+		surface.material = material
+		surface.set_instance_shader_parameter(&"character_shadow_surface", true)
+		surface.set_instance_shader_parameter(&"character_shadow_surface_back_y", back_y)
+
+
 func _process(_delta: float) -> void:
 	var receiver := material as ShaderMaterial
 	if receiver == null:
@@ -18,9 +28,11 @@ func _process(_delta: float) -> void:
 
 func _update_sources(receiver: ShaderMaterial) -> void:
 	var positions := PackedVector4Array()
+	var shadow_offsets := PackedVector2Array()
 	var properties := PackedVector4Array()
 	var energies := PackedFloat32Array()
 	positions.resize(MAX_LIGHTS)
+	shadow_offsets.resize(MAX_LIGHTS)
 	properties.resize(MAX_LIGHTS)
 	energies.resize(MAX_LIGHTS)
 	var count := 0
@@ -40,11 +52,15 @@ func _update_sources(receiver: ShaderMaterial) -> void:
 		if radius.x <= 0.0 or radius.y <= 0.0:
 			continue
 		positions[count] = Vector4(origin.x, origin.y, center.x, center.y)
+		var anchor := light.get_node_or_null(^"ShadowAnchor") as Marker2D
+		if anchor != null:
+			shadow_offsets[count] = anchor.global_position - center
 		properties[count] = Vector4(radius.x, radius.y, light.shadow_filter_smooth, light.shadow_color.a)
 		energies[count] = light.energy * light.color.a
 		count += 1
 
 	receiver.set_shader_parameter("source_positions", positions)
+	receiver.set_shader_parameter("source_shadow_offsets", shadow_offsets)
 	receiver.set_shader_parameter("source_properties", properties)
 	receiver.set_shader_parameter("source_energies", energies)
 	receiver.set_shader_parameter("source_count", count)

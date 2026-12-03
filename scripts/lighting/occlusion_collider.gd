@@ -2,6 +2,9 @@ extends Area2D
 ## Draws the nearest Background sprite inside the collision polygon.
 ## Assign background to use another sprite, or foreground_visual to sort a separate item.
 
+const RoomShadowLighting := preload("res://scripts/lighting/room_shadow_lighting.gd")
+const SURFACE_LIGHT_MATERIAL := preload("res://resources/materials/room_surface_lighting.tres")
+
 @export var background: Sprite2D
 ## Moves the depth line in the room without moving the visible cutout.
 @export var depth_offset: float = 0.0
@@ -79,8 +82,12 @@ func _draw_background_cutout() -> void:
 	cutout.polygon = room_points
 	cutout.uv = texture_points
 	cutout.texture = background.texture
+	cutout.material = SURFACE_LIGHT_MATERIAL
+	var receiver := background as RoomShadowLighting
+	if receiver != null:
+		var footprint := get_parent() as CollisionPolygon2D
+		receiver.configure_furniture_shadow_receiver(cutout, footprint if footprint != null else shape)
 	cutout.texture_filter = background.texture_filter
-	cutout.material = background.material
 	cutout.light_mask = background.light_mask
 	room.y_sort_enabled = true
 	room.add_child.call_deferred(cutout)

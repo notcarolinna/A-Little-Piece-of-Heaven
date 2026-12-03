@@ -1,11 +1,11 @@
 extends PointLight2D
 
 const BRIGHTNESS_TRANSITION := Vector2(0.7, 1.65)
-const RADIUS_TRANSITION := Vector2(1.25, 2.65)
 const SWAY_TRANSITION := Vector2(0.38, 0.95)
 const MAX_BRIGHTNESS_PAUSE := 0.26
-const MAX_RADIUS_PAUSE := 0.48
 const MAX_SWAY_PAUSE := 0.12
+const FULL_SANITY_ENERGY_MULTIPLIER := 0.6
+const FULL_SANITY_COLOR := Color(1.0, 0.92, 0.79)
 
 
 class FlamePulse:
@@ -26,32 +26,64 @@ class FlamePulse:
 		return lerpf(start, target, smoothstep(0.0, 1.0, elapsed / duration))
 
 
-@export var base_energy: float = 2.2
+@export var low_sanity_color := Color(1.0, 0.82, 0.52)
+@export var base_energy: float = 1.9
 @export var flicker_amount: float = 0.22
-@export_range(0.0, 0.4, 0.01) var radius_variation: float = 0.13
 @export var sway_pixels := Vector2.ZERO
 
-@onready var base_texture_scale := texture_scale
+@export_range(0.0, 2.0, 0.05) var sanity_response_time: float = 0.25
+
 @onready var base_offset := offset
 
+var sanity_source: Node
 var rng := RandomNumberGenerator.new()
 var brightness_pulse := FlamePulse.new()
-var radius_pulse := FlamePulse.new()
 var horizontal_pulse := FlamePulse.new()
 var vertical_pulse := FlamePulse.new()
 
 
 func _ready() -> void:
 	rng.seed = randi()
-	energy = base_energy
+	var sanity := _get_oliver_sanity()
+	texture_scale = _get_sanity_texture_scale(sanity)
+	color = _get_sanity_color(sanity)
+	energy = base_energy * _get_sanity_energy_multiplier(sanity)
 
 
 func _process(delta: float) -> void:
 	var brightness := brightness_pulse.sample(delta, rng, BRIGHTNESS_TRANSITION, MAX_BRIGHTNESS_PAUSE)
-	var radius := radius_pulse.sample(delta, rng, RADIUS_TRANSITION, MAX_RADIUS_PAUSE)
-	energy = maxf(0.0, base_energy + brightness * flicker_amount)
-	texture_scale = base_texture_scale * (1.0 + radius * radius_variation)
+	var sanity := _get_oliver_sanity()
+	var target_scale := _get_sanity_texture_scale(sanity)
+	var blend := 1.0 - exp(-delta / maxf(sanity_response_time, 0.001))
+	texture_scale = lerpf(texture_scale, target_scale, blend)
+	if absf(texture_scale - target_scale) < 0.001:
+		texture_scale = target_scale
+	color = color.lerp(_get_sanity_color(sanity), blend)
+	var light_energy := maxf(0.0, base_energy + brightness * flicker_amount)
+	energy = light_energy * _get_sanity_energy_multiplier(sanity)
 
 	var horizontal := horizontal_pulse.sample(delta, rng, SWAY_TRANSITION, MAX_SWAY_PAUSE)
 	var vertical := vertical_pulse.sample(delta, rng, SWAY_TRANSITION, MAX_SWAY_PAUSE)
 	offset = base_offset + sway_pixels * Vector2(horizontal, vertical)
+
+
+func _get_oliver_sanity() -> float:
+	if not is_instance_valid(sanity_source):
+		sanity_source = get_tree().get_first_node_in_group(&"sanity_source")
+	if sanity_source == null:
+		return 50.0
+	return float(sanity_source.get(&"sanity"))
+
+
+func _get_sanity_texture_scale(sanity: float) -> float:
+	if sanity <= 50.0:
+		return lerpf(1.4, 3.4, sanity / 50.0)
+	return lerpf(3.4, 10.0, (sanity - 50.0) / 50.0)
+
+
+func _get_sanity_color(sanity: float) -> Color:
+	return FULL_SANITY_COLOR.lerp(low_sanity_color, 1.0 - sanity / 100.0)
+
+
+func _get_sanity_energy_multiplier(sanity: float) -> float:
+	return lerpf(1.0, FULL_SANITY_ENERGY_MULTIPLIER, smoothstep(50.0, 100.0, sanity))
