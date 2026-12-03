@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/textures/environments/second_floor/upper_hall/upper_hall.png" id="2_background"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
+[node name="UpperHall" instance=ExtResource("1_base")]
+floor_name = "second_floor"
+room_name = "upper_hall"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 520)
+camera_zoom = 0.64
+
+[node name="ToMainStaircase" parent="." instance=ExtResource("4_portal")]
+position = Vector2(227, -375)
+destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
+destination_marker_id = &"from_upper_hall"
+source_room_id = &"upper_hall"
+collider_size = Vector2(136, 50)
+
+[node name="FromMainStaircase" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(227, -260)
+marker_id = &"from_main_staircase"
+arrival_from_room_id = &"main_staircase"
+
+[node name="ToMasterBedroom" parent="." instance=ExtResource("4_portal")]
+position = Vector2(-390, -120)
+destination_scene_path = "res://scenes/levels/second_floor/master_bedroom/level.tscn"
+destination_marker_id = &"from_upper_hall"
+source_room_id = &"upper_hall"
+collider_size = Vector2(62, 138)
+
+[node name="FromMasterBedroom" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(-272, -120)
+marker_id = &"from_master_bedroom"
+arrival_from_room_id = &"master_bedroom"
+
+[node name="ToGuestBedroom" parent="." instance=ExtResource("4_portal")]
+position = Vector2(389, 271)
+destination_scene_path = "res://scenes/levels/second_floor/guest_bedroom/level.tscn"
+destination_marker_id = &"from_upper_hall"
+source_room_id = &"upper_hall"
+collider_size = Vector2(62, 138)
+
+[node name="FromGuestBedroom" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(275, 271)
+marker_id = &"from_guest_bedroom"
+arrival_from_room_id = &"guest_bedroom"
+
+[node name="ToHiddenArchive" parent="." instance=ExtResource("4_portal")]
+position = Vector2(389, -76)
+destination_scene_path = "res://scenes/levels/basement/hidden_archive/level.tscn"
+destination_marker_id = &"from_upper_hall"
+source_room_id = &"upper_hall"
+collider_size = Vector2(62, 128)
+
+[node name="FromHiddenArchive" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(275, -76)
+marker_id = &"from_hidden_archive"
+arrival_from_room_id = &"hidden_archive"

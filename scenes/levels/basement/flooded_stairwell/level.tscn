@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/textures/environments/basement/flooded_stairwell/flooded_stairwell.png" id="2_background"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
+[node name="FloodedStairwell" instance=ExtResource("1_base")]
+floor_name = "basement"
+room_name = "flooded_stairwell"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 500)
+camera_zoom = 0.64
+
+[node name="ToMainStaircase" parent="." instance=ExtResource("4_portal")]
+position = Vector2(-24, -410)
+destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
+destination_marker_id = &"from_flooded_stairwell"
+source_room_id = &"flooded_stairwell"
+collider_size = Vector2(154, 52)
+
+[node name="FromMainStaircase" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(-24, -292)
+marker_id = &"from_main_staircase"
+arrival_from_room_id = &"main_staircase"
+
+[node name="ToGameRoom" parent="." instance=ExtResource("4_portal")]
+position = Vector2(377, -125)
+destination_scene_path = "res://scenes/levels/first_floor/game_room/level.tscn"
+destination_marker_id = &"from_flooded_stairwell"
+source_room_id = &"flooded_stairwell"
+collider_size = Vector2(62, 122)
+
+[node name="FromGameRoom" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(261, -125)
+marker_id = &"from_game_room"
+arrival_from_room_id = &"game_room"
+
+[node name="ToGym" parent="." instance=ExtResource("4_portal")]
+position = Vector2(377, 468)
+destination_scene_path = "res://scenes/levels/basement/gym/level.tscn"
+destination_marker_id = &"from_flooded_stairwell"
+source_room_id = &"flooded_stairwell"
+collider_size = Vector2(62, 122)
+
+[node name="FromGym" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(261, 468)
+marker_id = &"from_gym"
+arrival_from_room_id = &"gym"
+
+[node name="ToRitualRoom" parent="." instance=ExtResource("4_portal")]
+position = Vector2(-377, 409)
+destination_scene_path = "res://scenes/levels/basement/ritual_room/level.tscn"
+destination_marker_id = &"from_flooded_stairwell"
+source_room_id = &"flooded_stairwell"
+collider_size = Vector2(62, 122)
+
+[node name="FromRitualRoom" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(-261, 409)
+marker_id = &"from_ritual_room"
+arrival_from_room_id = &"ritual_room"

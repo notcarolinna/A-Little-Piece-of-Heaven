@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/textures/environments/first_floor/kitchen/kitchen.png" id="2_background"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
+[node name="Kitchen" instance=ExtResource("1_base")]
+floor_name = "first_floor"
+room_name = "kitchen"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 345)
+camera_zoom = 1
+
+[node name="ToMainStaircase" parent="." instance=ExtResource("4_portal")]
+position = Vector2(-695, 325)
+destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
+destination_marker_id = &"from_kitchen"
+source_room_id = &"kitchen"
+collider_size = Vector2(140, 48)
+
+[node name="FromMainStaircase" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(-579, 306)
+marker_id = &"from_main_staircase"
+arrival_from_room_id = &"main_staircase"
+
+[node name="ToGarageWorkshop" parent="." instance=ExtResource("4_portal")]
+position = Vector2(435, 394)
+destination_scene_path = "res://scenes/levels/basement/garage_workshop/level.tscn"
+destination_marker_id = &"from_kitchen"
+source_room_id = &"kitchen"
+collider_size = Vector2(146, 46)
+
+[node name="FromGarageWorkshop" parent="." instance=ExtResource("5_arrival")]
+position = Vector2(435, 282)
+marker_id = &"from_garage_workshop"
+arrival_from_room_id = &"garage_workshop"

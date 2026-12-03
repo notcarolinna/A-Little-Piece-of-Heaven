@@ -1,0 +1,108 @@
+[gd_scene format=4 uid="uid://b7yldb4y7j420"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://bspkj2mcowkxp" path="res://assets/textures/environments/first_floor/main_staircase/main_staircase.png" id="2_background"]
+[ext_resource type="Shader" path="res://resources/shaders/room_shadow_lighting.gdshader" id="4_dghg6"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="5_srlsw"]
+[ext_resource type="Texture2D" uid="uid://4fqlm2xm6wor" path="res://assets/sprites/characters/anna/gipsy/Anna_Spritesheet.png" id="6_opann"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="7_jtblp"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="8_w6cr1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dghg6"]
+shader = ExtResource("4_dghg6")
+shader_parameter/source_count = 0
+shader_parameter/source_positions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = false
+shader_parameter/caster_count = 2
+shader_parameter/caster_atlas_a = ExtResource("5_srlsw")
+shader_parameter/caster_atlas_b = ExtResource("6_opann")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 189.44, 288)
+shader_parameter/caster_regions = PackedVector4Array(1408, 1440, 128, 146, 1408, 1440, 128, 146)
+
+[node name="MainStaircase" unique_id=159776970 instance=ExtResource("1_base")]
+y_sort_enabled = true
+floor_name = "first_floor"
+room_name = "main_staircase"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 500)
+camera_zoom = 0.7
+light_positions = PackedVector2Array()
+
+[node name="Background" parent="." index="0"]
+process_priority = 100
+material = SubResource("ShaderMaterial_dghg6")
+texture = ExtResource("2_background")
+
+[node name="ToLivingRoom" parent="." index="5" unique_id=857456816 instance=ExtResource("8_w6cr1")]
+position = Vector2(-445, 404)
+destination_scene_path = "res://scenes/levels/first_floor/living_room/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+collider_size = Vector2(64, 120)
+
+[node name="FromLivingRoom" parent="." index="6" unique_id=1369103256 instance=ExtResource("7_jtblp")]
+position = Vector2(-330, 413)
+marker_id = &"from_living_room"
+arrival_from_room_id = &"living_room"
+
+[node name="ToDiningRoom" parent="." index="7" instance=ExtResource("8_w6cr1")]
+position = Vector2(-436, -70)
+destination_scene_path = "res://scenes/levels/first_floor/dining_room/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+collider_size = Vector2(56, 122)
+
+[node name="FromDiningRoom" parent="." index="8" instance=ExtResource("7_jtblp")]
+position = Vector2(-327, -70)
+marker_id = &"from_dining_room"
+arrival_from_room_id = &"dining_room"
+
+[node name="ToKitchen" parent="." index="9" instance=ExtResource("8_w6cr1")]
+position = Vector2(438, -64)
+destination_scene_path = "res://scenes/levels/first_floor/kitchen/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+collider_size = Vector2(52, 118)
+
+[node name="FromKitchen" parent="." index="10" instance=ExtResource("7_jtblp")]
+position = Vector2(331, -64)
+marker_id = &"from_kitchen"
+arrival_from_room_id = &"kitchen"
+
+[node name="ToGarageWorkshop" parent="." index="11" instance=ExtResource("8_w6cr1")]
+position = Vector2(438, 415)
+destination_scene_path = "res://scenes/levels/basement/garage_workshop/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+collider_size = Vector2(52, 118)
+
+[node name="FromGarageWorkshop" parent="." index="12" instance=ExtResource("7_jtblp")]
+position = Vector2(331, 415)
+marker_id = &"from_garage_workshop"
+arrival_from_room_id = &"garage_workshop"
+
+[node name="ToUpperHall" parent="." index="13" instance=ExtResource("8_w6cr1")]
+position = Vector2(-264, -361)
+destination_scene_path = "res://scenes/levels/second_floor/upper_hall/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+collider_size = Vector2(156, 54)
+
+[node name="FromUpperHall" parent="." index="14" instance=ExtResource("7_jtblp")]
+position = Vector2(-264, -241)
+marker_id = &"from_upper_hall"
+arrival_from_room_id = &"upper_hall"
+
+[node name="ToFloodedStairwell" parent="." index="15" instance=ExtResource("8_w6cr1")]
+position = Vector2(236, -355)
+destination_scene_path = "res://scenes/levels/basement/flooded_stairwell/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+collider_size = Vector2(144, 54)
+
+[node name="FromFloodedStairwell" parent="." index="16" instance=ExtResource("7_jtblp")]
+position = Vector2(236, -236)
+marker_id = &"from_flooded_stairwell"
+arrival_from_room_id = &"flooded_stairwell"
