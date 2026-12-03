@@ -1,0 +1,104 @@
+[gd_scene format=4 uid="uid://bwwufwgs0e2j7"]
+
+[ext_resource type="PackedScene" uid="uid://d2ly7s2navhc5" path="res://scenes/levels/living_room.tscn" id="1_room"]
+[ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="2_m17ww"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="3_dejuc"]
+[ext_resource type="Script" uid="uid://bv6rex0sxymht" path="res://scripts/lighting/room_shadow_lighting.gd" id="3_receiver"]
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="4_shader"]
+[ext_resource type="PackedScene" path="res://scenes/props/Escuridao.tscn" id="5_darkness"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cqun4"]
+resource_local_to_scene = true
+shader = ExtResource("4_shader")
+shader_parameter/source_count = 10
+shader_parameter/source_positions = PackedVector4Array(710, 259.00003, 710, 259.00003, 723, 8.0000305, 723, 8.0000305, -105, 212.00003, -105, 212.00003, -105, 212.00003, -105, 212.00003, -452, 13.000015, -452, 13.000015, 448.00006, -287, 448.00006, -287, -743, -327, -743, -327, -224, -271, -224, -271, -100, -376, -100, -376, 91, -267, 91, -267, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(409.6, 409.6, 3, 0.25, 409.6, 409.6, 3, 0.25, 409.6, 409.6, 3, 0.25, 409.6, 409.6, 3, 0.25, 409.6, 409.6, 3, 0.25, 409.6, 409.6, 3, 0.25, 409.6, 409.6, 3, 0.25, 409.6, 409.6, 3, 0.25, 409.6, 409.6, 3, 0.25, 435.2, 435.2, 3, 0.25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.2, 0, 0, 0, 0, 0, 0)
+shader_parameter/caster_count = 1
+shader_parameter/caster_atlas_a = ExtResource("3_dejuc")
+shader_parameter/caster_poses = PackedVector4Array(566, 136, 207.36, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(256, 1440, 128, 146, 0, 0, 0, 0)
+
+[node name="Sala Escura" unique_id=794081304 instance=ExtResource("1_room")]
+
+[node name="Background" parent="." index="0" unique_id=1182665994]
+process_priority = 100
+material = SubResource("ShaderMaterial_cqun4")
+script = ExtResource("3_receiver")
+
+[node name="Luz4" parent="Background" index="0" unique_id=10738649 instance=ExtResource("2_m17ww")]
+position = Vector2(710, 259.00003)
+energy = 2.3
+shadow_color = Color(0.15, 0.08, 0.22, 0.25)
+texture_scale = 3.2
+radius_variation = 0.2
+
+[node name="Luz5" parent="Background" index="1" unique_id=628456767 instance=ExtResource("2_m17ww")]
+position = Vector2(723, 8.0000305)
+energy = 2.3
+shadow_color = Color(0.15, 0.08, 0.22, 0.25)
+texture_scale = 3.2
+radius_variation = 0.2
+
+[node name="Luz6" parent="Background" index="2" unique_id=115915741 instance=ExtResource("2_m17ww")]
+position = Vector2(-105, 212.00003)
+energy = 2.3
+shadow_color = Color(0.15, 0.08, 0.22, 0.25)
+texture_scale = 3.2
+radius_variation = 0.2
+
+[node name="Luz7" parent="Background" index="3" unique_id=294794721 instance=ExtResource("2_m17ww")]
+position = Vector2(-105, 212.00003)
+energy = 2.3
+shadow_color = Color(0.15, 0.08, 0.22, 0.25)
+texture_scale = 3.2
+radius_variation = 0.2
+
+[node name="Luz8" parent="Background" index="4" unique_id=1756544818 instance=ExtResource("2_m17ww")]
+position = Vector2(-452, 13.000015)
+energy = 2.3
+shadow_color = Color(0.15, 0.08, 0.22, 0.25)
+texture_scale = 3.2
+radius_variation = 0.2
+
+[node name="Luz9" parent="Background" index="5" unique_id=961047240 instance=ExtResource("2_m17ww")]
+position = Vector2(448.00006, -287)
+energy = 2.3
+shadow_color = Color(0.15, 0.08, 0.22, 0.25)
+texture_scale = 3.2
+radius_variation = 0.2
+
+[node name="Luz" parent="Background" index="6" unique_id=1983752676 instance=ExtResource("2_m17ww")]
+position = Vector2(-743, -327)
+energy = 2.3
+texture_scale = 3.2
+radius_variation = 0.2
+
+[node name="Luz2" parent="Background" index="7" unique_id=1591799654 instance=ExtResource("2_m17ww")]
+position = Vector2(-224, -271)
+energy = 2.3
+texture_scale = 3.2
+radius_variation = 0.2
+
+[node name="Luz3" parent="Background" index="8" unique_id=403496517 instance=ExtResource("2_m17ww")]
+position = Vector2(-100, -376)
+energy = 2.3
+texture_scale = 3.2
+radius_variation = 0.2
+
+[node name="Luz10" parent="Background" index="9" unique_id=1512333426 instance=ExtResource("2_m17ww")]
+position = Vector2(91, -267)
+
+[node name="Center_Desk" parent="Collisions" parent_id_path=PackedInt32Array(15122935) index="6" unique_id=246431174]
+polygon = PackedVector2Array(-320, 147, -322.52786, 291.88028, -28.652359, 291.88028, -28, 143)
+
+[node name="Chair" parent="Collisions" parent_id_path=PackedInt32Array(15122935) index="7" unique_id=571487286]
+polygon = PackedVector2Array(-403, 193, -417, 177, -446, 195, -492, 166, -534, 156, -555, 173, -563, 202, -567, 241, -533, 285, -478, 347, -460, 336, -442, 313, -430, 329, -418, 359, -377, 379, -350, 373, -329, 354, -321, 325, -331, 294, -349, 273, -360, 267, -362, 241)
+
+[node name="Oliver" parent="." index="2" unique_id=95607020]
+position = Vector2(566, 136)
+
+[node name="Anna" parent="." index="3" unique_id=842440319]
+position = Vector2(-664, 160)
+
+[node name="Escuridao" parent="." index="5" instance=ExtResource("5_darkness")]

@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="Alpoh"
-run/main_scene="res://sala_escura.tscn"
+run/main_scene="uid://d2ly7s2navhc5"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://assets/textures/icon.svg"
 
 [display]
 
