@@ -1,4 +1,3 @@
-
 extends Node
 
 
@@ -36,6 +35,13 @@ var prologue_stage: PrologueStage = PrologueStage.WAITING
 
 
 # ==================================================
+# DEBUG CONFIGURATION
+# ==================================================
+
+const DEBUG_SKIP_PROLOGUE: bool = false
+
+
+# ==================================================
 # TRUST SYSTEM
 # ==================================================
 
@@ -66,7 +72,38 @@ var anna_bath_completed: bool = false
 var chess_memory_unlocked: bool = false
 var wine_preferences_known: bool = false
 
-const STATE_VERSION: int = 2
+
+# ==================================================
+# CHAPTER II - MEMORY DISCOVERY
+# ==================================================
+
+var couple_bed_unlocked: bool = false
+var pumpkin_tortei_unlocked: bool = false
+var amsterdam_photo_unlocked: bool = false
+var hydrangea_painting_unlocked: bool = false
+var window_bench_unlocked: bool = false
+var sofa_memory_unlocked: bool = false
+var armchair_memory_unlocked: bool = false
+
+
+# ==================================================
+# CHAPTER II - MEMORY CONVERSATIONS
+# ==================================================
+
+var couple_bed_discussed: bool = false
+var pumpkin_tortei_discussed: bool = false
+var amsterdam_photo_discussed: bool = false
+var hydrangea_painting_discussed: bool = false
+var window_bench_discussed: bool = false
+var sofa_memory_discussed: bool = false
+var armchair_memory_discussed: bool = false
+
+
+# ==================================================
+# STATE CONFIGURATION
+# ==================================================
+
+const STATE_VERSION: int = 3
 
 const VALID_FLAGS = [
 	&"phone_call_received",
@@ -83,7 +120,25 @@ const VALID_FLAGS = [
 	&"anna_found",
 	&"anna_bath_completed",
 	&"chess_memory_unlocked",
-	&"wine_preferences_known"
+	&"wine_preferences_known",
+
+	# Chapter II - Memory discovery
+	&"couple_bed_unlocked",
+	&"pumpkin_tortei_unlocked",
+	&"amsterdam_photo_unlocked",
+	&"hydrangea_painting_unlocked",
+	&"window_bench_unlocked",
+	&"sofa_memory_unlocked",
+	&"armchair_memory_unlocked",
+
+	# Chapter II - Memory conversations
+	&"couple_bed_discussed",
+	&"pumpkin_tortei_discussed",
+	&"amsterdam_photo_discussed",
+	&"hydrangea_painting_discussed",
+	&"window_bench_discussed",
+	&"sofa_memory_discussed",
+	&"armchair_memory_discussed"
 ]
 
 
@@ -92,6 +147,14 @@ const VALID_FLAGS = [
 # ==================================================
 
 func _ready() -> void:
+	if OS.is_debug_build() and DEBUG_SKIP_PROLOGUE:
+		prologue_stage = PrologueStage.COMPLETED
+		anna_found = true
+		second_floor_unlocked = true
+		applied_trust_choices["reunion_privacy"] = 0
+
+		print("[GameState] DEBUG: Prologue skipped.")
+
 	print("[GameState] Initialized successfully.")
 
 	print(
@@ -100,6 +163,7 @@ func _ready() -> void:
 	)
 
 	print("[GameState] Anna trust: ", anna_trust)
+	print("[GameState] Registered flags: ", VALID_FLAGS.size())
 
 
 # ==================================================
@@ -243,7 +307,6 @@ func can_access_room(room_id: StringName) -> bool:
 			return second_floor_unlocked
 
 		# Bathroom
-# Bathroom
 		&"ensuite_bathroom":
 			if not second_floor_unlocked:
 				return false
@@ -257,7 +320,7 @@ func can_access_room(room_id: StringName) -> bool:
 		&"guest_bedroom", &"storage":
 			return has_flag(&"second_floor_unlocked")
 
-		# Locked during the prologue
+		# Locked rooms
 		&"garage_workshop", &"gym", &"atelier", \
 		&"ritual_corridor", &"ritual_room", \
 		&"hidden_archive", &"grand_ritual_chamber":

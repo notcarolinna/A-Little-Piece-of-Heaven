@@ -1,4 +1,3 @@
-
 extends Area2D
 class_name Interactable
 
@@ -25,6 +24,15 @@ class_name Interactable
 @export var glow_offset: Vector2 = Vector2(0, -45)
 @export var glow_scale: float = 1.5
 @export var glow_speed: float = 1.0
+
+
+# ==================================================
+# PROMPT SETTINGS
+# ==================================================
+
+@export_group("Interaction Prompt")
+
+@export var prompt_offset: Vector2 = Vector2(-150, -75)
 
 
 # ==================================================
@@ -72,6 +80,8 @@ func _update_visuals() -> void:
 		available
 		and is_instance_valid(nearby_player)
 	)
+
+	interaction_prompt.position = prompt_offset
 
 	_update_glow(available)
 
@@ -217,7 +227,7 @@ func _create_prompt() -> void:
 	interaction_prompt = Label.new()
 
 	interaction_prompt.text = "[E] " + interaction_text
-	interaction_prompt.position = Vector2(-150, -75)
+	interaction_prompt.position = prompt_offset
 	interaction_prompt.size = Vector2(300, 40)
 
 	interaction_prompt.horizontal_alignment = (

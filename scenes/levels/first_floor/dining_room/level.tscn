@@ -1,60 +1,87 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=4 uid="uid://dqpeey16ege11"]
 
-[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/textures/environments/first_floor/dining_room/dining_room.png" id="2_background"]
-
-[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://da1frkxb5xqww" path="res://assets/textures/environments/first_floor/dining_room/dining_room.png" id="2_background"]
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_4y8th"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_88hxx"]
+[ext_resource type="PackedScene" uid="uid://c801iiobdqtve" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="Texture2D" uid="uid://4fqlm2xm6wor" path="res://assets/sprites/characters/anna/gipsy/Anna_Spritesheet.png" id="5_7acoe"]
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+[ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="8_sueuw"]
 
-[ext_resource type="PackedScene" path="res://scenes/components/interactions/interactable.tscn" id="8_sueuw"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4y8th"]
+shader = ExtResource("3_4y8th")
+shader_parameter/source_count = 0
+shader_parameter/source_positions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = false
+shader_parameter/caster_count = 2
+shader_parameter/caster_atlas_a = ExtResource("4_88hxx")
+shader_parameter/caster_atlas_b = ExtResource("5_7acoe")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 189.44, 288)
+shader_parameter/caster_regions = PackedVector4Array(640, 1440, 128, 146, 640, 1440, 128, 146)
 
-[node name="DiningRoom" instance=ExtResource("1_base")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygamh"]
+size = Vector2(220, 217.5)
+
+[node name="DiningRoom" unique_id=5373808 instance=ExtResource("1_base")]
 floor_name = "first_floor"
 room_name = "dining_room"
 background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 365)
-camera_zoom = 1
 
-[node name="ToLivingRoom" parent="." instance=ExtResource("4_portal")]
+[node name="Background" parent="." index="0" unique_id=1979414162]
+material = SubResource("ShaderMaterial_4y8th")
+texture = ExtResource("2_background")
+
+[node name="ToLivingRoom" parent="." index="5" unique_id=562718986 instance=ExtResource("4_portal")]
 position = Vector2(-620, 396)
 destination_scene_path = "res://scenes/levels/first_floor/living_room/level.tscn"
 destination_marker_id = &"from_dining_room"
 source_room_id = &"dining_room"
 collider_size = Vector2(126, 44)
 
-[node name="FromLivingRoom" parent="." instance=ExtResource("5_arrival")]
+[node name="FromLivingRoom" parent="." index="6" unique_id=1549761990 instance=ExtResource("5_arrival")]
 position = Vector2(-620, 282)
 marker_id = &"from_living_room"
 arrival_from_room_id = &"living_room"
 
-[node name="ToGarden" parent="." instance=ExtResource("4_portal")]
+[node name="ToGarden" parent="." index="7" unique_id=556553518 instance=ExtResource("4_portal")]
 position = Vector2(-750, 140)
 destination_scene_path = "res://scenes/levels/first_floor/garden/level.tscn"
 destination_marker_id = &"from_dining_room"
 source_room_id = &"dining_room"
 collider_size = Vector2(58, 122)
 
-[node name="FromGarden" parent="." instance=ExtResource("5_arrival")]
+[node name="FromGarden" parent="." index="8" unique_id=1432138026 instance=ExtResource("5_arrival")]
 position = Vector2(-634, 140)
 marker_id = &"from_garden"
 arrival_from_room_id = &"garden"
 
-[node name="ToMainStaircase" parent="." instance=ExtResource("4_portal")]
+[node name="ToMainStaircase" parent="." index="9" unique_id=144461401 instance=ExtResource("4_portal")]
 position = Vector2(751, 100)
 destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
 destination_marker_id = &"from_dining_room"
 source_room_id = &"dining_room"
 collider_size = Vector2(62, 122)
 
-[node name="FromMainStaircase" parent="." instance=ExtResource("5_arrival")]
+[node name="FromMainStaircase" parent="." index="10" unique_id=266045335 instance=ExtResource("5_arrival")]
 position = Vector2(634, 100)
 marker_id = &"from_main_staircase"
 arrival_from_room_id = &"main_staircase"
 
-[node name="DrinkCabinetInteraction" parent="." instance=ExtResource("8_sueuw")]
+[node name="DrinkCabinetInteraction" parent="." index="11" unique_id=1576935617 instance=ExtResource("8_sueuw")]
 position = Vector2(-456, -208)
 event_id = &"inspect_drink_cabinet"
 interaction_text = "Examinar"
 blocked_flag = &"drink_cabinet_inspected"
 glow_scale = 1.0
 glow_speed = 0.8
+
+[node name="CollisionShape2D" parent="DrinkCabinetInteraction" index="0" unique_id=1136025393]
+position = Vector2(-24, 31.25)
+shape = SubResource("RectangleShape2D_ygamh")
+
+[editable path="DrinkCabinetInteraction"]

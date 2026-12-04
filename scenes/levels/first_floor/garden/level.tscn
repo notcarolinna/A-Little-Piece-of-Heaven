@@ -22,7 +22,7 @@ shader_parameter/caster_count = 2
 shader_parameter/caster_atlas_a = ExtResource("4_pqedg")
 shader_parameter/caster_atlas_b = ExtResource("5_2fwk3")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 189.44, 288)
-shader_parameter/caster_regions = PackedVector4Array(1024, 1440, 128, 146, 1024, 1440, 128, 146)
+shader_parameter/caster_regions = PackedVector4Array(1152, 1440, 128, 146, 1152, 1440, 128, 146)
 
 [node name="Garden" unique_id=1062825683 instance=ExtResource("1_base")]
 floor_name = "first_floor"

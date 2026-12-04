@@ -29,7 +29,7 @@ shader_parameter/caster_count = 2
 shader_parameter/caster_atlas_a = ExtResource("3_vwvhd")
 shader_parameter/caster_atlas_b = ExtResource("4_j4qe7")
 shader_parameter/caster_poses = PackedVector4Array(571, -73, 207.36, 246, 442, 166, 189.44, 288)
-shader_parameter/caster_regions = PackedVector4Array(384, 1440, 128, 146, 384, 1440, 128, 146)
+shader_parameter/caster_regions = PackedVector4Array(1280, 1440, 128, 146, 1280, 1440, 128, 146)
 
 [node name="Living Room" type="Node2D" unique_id=1954643130]
 y_sort_enabled = true
