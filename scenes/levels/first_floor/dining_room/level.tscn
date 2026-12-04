@@ -1,28 +1,51 @@
 [gd_scene format=4 uid="uid://d05ajenp1yl6i"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+
 [ext_resource type="Texture2D" uid="uid://da1frkxb5xqww" path="res://assets/textures/environments/first_floor/dining_room/dining_room.png" id="2_background"]
+
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_pib7g"]
+
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_i2ywa"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="10_u3mh8"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="11_3b2co"]
+
 [ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="12_collisions"]
+
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="13_occlusion"]
+
 [ext_resource type="Script" uid="uid://bd80i1gfgaei" path="res://scripts/lighting/editor_geometry_guides.gd" id="14_geometry_guides"]
+
 [ext_resource type="Texture2D" uid="uid://c8ydirc2v5qhn" path="res://assets/textures/environments/first_floor/dining_room/dining_table_cutout.png" id="16_table_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://oshm5afj1al4" path="res://assets/textures/environments/first_floor/dining_room/back_left_chair_cutout.png" id="17_back_left_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://d15x4vic3sn8v" path="res://assets/textures/environments/first_floor/dining_room/back_right_chair_cutout.png" id="18_back_right_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://du0po2s5727fd" path="res://assets/textures/environments/first_floor/dining_room/left_chair_cutout.png" id="19_left_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://78kflpi52s5t" path="res://assets/textures/environments/first_floor/dining_room/right_chair_cutout.png" id="20_right_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://tv3g346s6etq" path="res://assets/textures/environments/first_floor/dining_room/front_left_chair_cutout.png" id="21_front_left_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://cu7xrhkw53n4y" path="res://assets/textures/environments/first_floor/dining_room/front_right_chair_cutout.png" id="22_front_right_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://b7bdy8dkwvwy0" path="res://assets/textures/environments/first_floor/dining_room/left_plant_foliage_cutout.png" id="23_left_plant_foliage_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://djimna3m0jvnd" path="res://assets/textures/environments/first_floor/dining_room/right_plant_foliage_cutout.png" id="25_right_plant_foliage_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://dbc1thmodo8n1" path="res://assets/textures/environments/first_floor/dining_room/right_plant_pot_cutout.png" id="26_right_plant_pot_cutout"]
+
 [ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="story_8_sueuw"]
+
 [ext_resource type="Script" uid="uid://h21gf4np0qqw" path="res://scripts/interactions/anna_memory_conversation.gd" id="story_anna_talk"]
+
 [ext_resource type="Script" uid="uid://cvxvkhe0n83o3" path="res://scripts/interactions/memory_interactable.gd" id="story_memory"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_st5sa"]
@@ -46,6 +69,9 @@ size = Vector2(190, 122)
 
 [sub_resource type="RectangleShape2D" id="story_shape_hydrangea_painting"]
 size = Vector2(102, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m3mgb"]
+size = Vector2(329, 194)
 
 [node name="DiningRoom" unique_id=594796807 instance=ExtResource("1_base")]
 floor_name = "first_floor"
@@ -285,13 +311,52 @@ shape = SubResource("story_anna_reach")
 position = Vector2(-64, -80)
 script = ExtResource("story_memory")
 memory_id = &"hydrangea_painting"
+monologue = "As hortênsias da Anna...
+Ela mesma pintou esse quadro. Passou dias misturando as tintas até encontrar o tom exato que queria.
+Nunca entendi muito bem a obsessão dela por essas flores. Dizia que, dependendo da terra em que cresciam, podiam mudar de cor.
+Lembro que, quando começamos a morar juntos, ela fez questão de plantar algumas no jardim.
+Eram as suas flores favoritas. Nunca precisei perguntar quais flores comprar quando queria agradá-la.
+Faz tempo que não compro flores para ela..."
 interaction_text = "Observar quadro"
-monologue = "Hortênsias. Eram as flores favoritas da Anna. Ela sempre reparava quando começavam a florescer."
+required_flag = &"anna_found"
+blocked_flag = &"hydrangea_painting_unlocked"
+glow_offset = Vector2(183, -152)
 glow_scale = 0.8
+prompt_offset = Vector2(33, -110)
 
 [node name="CollisionShape2D" parent="HydrangeaPaintingMemory" index="0" unique_id=1136025393]
+position = Vector2(210, -20)
 shape = SubResource("story_shape_hydrangea_painting")
 
+[node name="WindowBenchMemory" parent="." unique_id=1706069010 instance=ExtResource("story_8_sueuw")]
+position = Vector2(-170, -195)
+script = ExtResource("story_memory")
+memory_id = &"window_bench"
+monologue = "Ela gostava de ficar sentada aqui no fim do dia.
+Às vezes, quando eu voltava do trabalho, conseguia vê-la pela janela antes mesmo de entrar em casa.
+Estava sempre com um livro ou uma xícara de chá.
+Dizia que gostava de ser a primeira pessoa a me ver chegar.
+Eu costumava avisá-la quando chegaria tarde, para que não precisasse me esperar.
+Mas ela insistia.
+Com o tempo, comecei a encontrar a casa em silêncio quando chegava.
+Achava bom que ela finalmente tivesse aprendido a não perder o sono por minha causa.
+...
+Nunca me ocorreu perguntar por que ela tinha parado de me esperar."
+interaction_text = "Observar banco"
+required_flag = &"anna_found"
+blocked_flag = &"window_bench_unlocked"
+glow_scale = 0.8
+prompt_offset = Vector2(-150, 25)
+glow_offset = Vector2(-108, 70)
+
+[node name="CollisionShape2D" parent="WindowBenchMemory" index="0" unique_id=1136025393]
+position = Vector2(-39, 48)
+shape = SubResource("RectangleShape2D_m3mgb")
+
 [editable path="DrinkCabinetInteraction"]
+
 [editable path="AnnaMemoryConversation"]
+
 [editable path="HydrangeaPaintingMemory"]
+
+[editable path="WindowBenchMemory"]

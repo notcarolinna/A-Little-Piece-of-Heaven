@@ -10,6 +10,10 @@ class_name MemoryInteractable
 
 @export var memory_id: StringName = &""
 @export_multiline var monologue: String = ""
+@export var preview_image: Texture2D
+@export var preview_title: String = ""
+
+const IMAGE_VIEWER = preload("res://scenes/components/collisions/InteractiveCollision.tscn")
 
 
 # ==================================================
@@ -51,7 +55,7 @@ func is_interaction_available() -> bool:
 	if MemoryManager.get_memory_data(memory_id).is_empty():
 		return false
 
-	if MemoryManager.has_memory(memory_id):
+	if preview_image == null and MemoryManager.has_memory(memory_id):
 		return false
 
 	if _pending_dialogue != &"":
@@ -76,7 +80,30 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	get_viewport().set_input_as_handled()
 
-	_start_memory()
+	if preview_image != null:
+		_show_preview()
+	else:
+		_start_memory()
+
+
+func _show_preview() -> void:
+	var viewer := IMAGE_VIEWER.instantiate() as InteractiveCollision
+	var page := InteractionPage.new()
+	page.image = preview_image
+	viewer.pages = [page]
+	viewer.dialogue_title = preview_title
+	viewer.expanded_viewer = true
+	viewer.monitoring = false
+	add_child(viewer)
+	viewer.viewer_closed.connect(_on_preview_closed.bind(viewer), CONNECT_ONE_SHOT)
+	viewer.show_pages_for(nearby_player)
+	_update_visuals()
+
+
+func _on_preview_closed(viewer: InteractiveCollision) -> void:
+	viewer.queue_free()
+	if not MemoryManager.has_memory(memory_id):
+		_start_memory()
 
 
 # ==================================================
@@ -84,9 +111,13 @@ func _unhandled_input(event: InputEvent) -> void:
 # ==================================================
 
 func _start_memory() -> void:
-	var lines: Array[Dictionary] = []
+	var data := MemoryManager.get_memory_data(memory_id)
+	var memory_text := monologue
+	if memory_text.strip_edges().is_empty():
+		memory_text = data.get("monologue", data.get("description", "Anna..."))
 
-	for paragraph in monologue.split("\n", false):
+	var lines: Array[Dictionary] = []
+	for paragraph in memory_text.split("\n", false):
 		var content := paragraph.strip_edges()
 
 		if not content.is_empty():
@@ -96,7 +127,6 @@ func _start_memory() -> void:
 			})
 
 	if lines.is_empty():
-		var data := MemoryManager.get_memory_data(memory_id)
 
 		lines.append({
 			"speaker": "Oliver",

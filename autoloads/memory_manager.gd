@@ -21,11 +21,13 @@ const MEMORY_FLAGS: Dictionary = {
 	&"wine_preferences": &"wine_preferences_known",
 	&"couple_bed": &"couple_bed_unlocked",
 	&"pumpkin_tortei": &"pumpkin_tortei_unlocked",
+	&"amsterdam_painting": &"amsterdam_painting_unlocked",
 	&"amsterdam_photo": &"amsterdam_photo_unlocked",
 	&"hydrangea_painting": &"hydrangea_painting_unlocked",
 	&"window_bench": &"window_bench_unlocked",
 	&"sofa_memory": &"sofa_memory_unlocked",
-	&"armchair_memory": &"armchair_memory_unlocked"
+	&"armchair_memory": &"armchair_memory_unlocked",
+	&"freezer_heart": &"freezer_heart_unlocked"
 }
 
 const MEMORY_DATA: Dictionary = {
@@ -72,17 +74,40 @@ const MEMORY_DATA: Dictionary = {
 		"topic": "Falar sobre o tortéi de abóbora"
 	},
 
-	&"amsterdam_photo": {
+	&"amsterdam_painting": {
 		"number": 6,
-		"title": "Foto em Amsterdã",
+		"title": "Quadro de Amsterdã",
 		"description": "Oliver recorda a viagem a Amsterdã.",
 		"category": "relationship",
 		"character": &"anna",
-		"room_id": &"living_room",
+		"room_id": &"master_bedroom",
 		"counts_for_bath": true,
+		"dialogue_id": &"anna_amsterdam_painting",
+		"discussed_flag": &"amsterdam_painting_discussed",
+		"topic": "Falar sobre a viagem a Amsterdã"
+	},
+
+	&"amsterdam_photo": {
+		"title": "Fotografia de Amsterdã",
+		"description": "Oliver recorda uma fotografia de Anna durante a viagem.",
+		"category": "relationship",
+		"character": &"anna",
+		"room_id": &"main_staircase",
+		"conversation_room_id": &"living_room",
+		"monologue": (
+			"Essa foto foi tirada em Amsterdã.\n"
+			+ "Foi uma das primeiras fotografias que tirei dela.\n"
+			+ "Anna insistiu em guardar uma cópia impressa.\n"
+			+ "Tem alguma coisa escrita aqui...\n"
+			+ "\"Você sabe por que as flores sempre Florescem?\"\n"
+			+ "Ela tinha essa mania de transformar perguntas simples em pequenos enigmas.\n"
+			+ "Nunca entendi muito bem o que ela queria dizer.\n"
+			+ "Talvez devesse ter perguntado."
+		),
+		"counts_for_bath": false,
 		"dialogue_id": &"anna_amsterdam_photo",
 		"discussed_flag": &"amsterdam_photo_discussed",
-		"topic": "Falar sobre a viagem a Amsterdã"
+		"topic": "Falar sobre a fotografia de Amsterdã"
 	},
 
 	&"hydrangea_painting": {
@@ -104,7 +129,7 @@ const MEMORY_DATA: Dictionary = {
 		"description": "Oliver recorda Anna esperando por ele.",
 		"category": "relationship",
 		"character": &"anna",
-		"room_id": &"master_bedroom",
+		"room_id": &"dining_room",
 		"counts_for_bath": true,
 		"dialogue_id": &"anna_window_bench",
 		"discussed_flag": &"window_bench_discussed",
@@ -118,7 +143,7 @@ const MEMORY_DATA: Dictionary = {
 		"category": "relationship",
 		"character": &"anna",
 		"room_id": &"living_room",
-		"counts_for_bath": true,
+		"counts_for_bath": false,
 		"dialogue_id": &"anna_sofa_memory",
 		"discussed_flag": &"sofa_memory_discussed",
 		"topic": "Falar sobre os filmes que assistiam juntos"
@@ -131,10 +156,19 @@ const MEMORY_DATA: Dictionary = {
 		"category": "preference",
 		"character": &"anna",
 		"room_id": &"living_room",
-		"counts_for_bath": true,
+		"counts_for_bath": false,
 		"dialogue_id": &"anna_armchair_memory",
 		"discussed_flag": &"armchair_memory_discussed",
 		"topic": "Falar sobre as leituras de Anna"
+	},
+
+	&"freezer_heart": {
+		"title": "Coração no congelador",
+		"description": "Oliver encontra um coração no congelador e acredita que seja de boi.",
+		"category": "evidence",
+		"character": &"oliver",
+		"room_id": &"kitchen",
+		"counts_for_bath": false
 	}
 }
 
@@ -369,10 +403,9 @@ func can_discuss_memory(
 	if not has_memory(memory_id):
 		return false
 
-	if get_memory_room(memory_id) != oliver_room:
-		return false
-
 	var data := get_memory_data(memory_id)
+	if data.get("conversation_room_id", data.get("room_id", &"")) != oliver_room:
+		return false
 
 	if data.get("character", &"") != &"anna":
 		return false
@@ -396,7 +429,7 @@ func get_available_anna_topics(
 
 	var topics: Array[StringName] = []
 
-	for memory_id in get_room_memories(oliver_room):
+	for memory_id in get_unlocked_memories():
 		if can_discuss_memory(
 			memory_id,
 			oliver_room,

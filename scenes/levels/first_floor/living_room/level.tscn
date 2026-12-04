@@ -36,6 +36,8 @@
 
 [ext_resource type="Script" path="res://scripts/interactions/memory_interactable.gd" id="story_memory"]
 
+[ext_resource type="Texture2D" path="res://assets/textures/interactions/amsterdam_photo.webp" id="amsterdam_photo_image"]
+
 [sub_resource type="ShaderMaterial" id="BackgroundLightReceiver"]
 resource_local_to_scene = true
 shader = ExtResource("2_v73da")
@@ -331,8 +333,9 @@ position = Vector2(-181, -112)
 script = ExtResource("story_memory")
 memory_id = &"amsterdam_photo"
 interaction_text = "Observar foto"
-monologue = "Amsterdã. Anna quis aquela foto mesmo com a chuva. Acabou sendo a minha favorita da viagem."
 glow_scale = 0.8
+preview_image = ExtResource("amsterdam_photo_image")
+preview_title = "FOTOGRAFIA DE AMSTERDÃ"
 
 [node name="CollisionShape2D" parent="AmsterdamPhotoMemory" index="0" unique_id=1136025393]
 shape = SubResource("story_shape_amsterdam_photo")

@@ -119,6 +119,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="story_anna_reach"]
 size = Vector2(190, 122)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8jv7"]
+size = Vector2(200.5, 140.75)
+
 [node name="Kitchen" unique_id=804346141 instance=ExtResource("1_base")]
 floor_name = "first_floor"
 room_name = "kitchen"
@@ -256,6 +259,45 @@ one_shot = false
 [node name="CollisionShape2D" parent="AnnaMemoryConversation" index="0" unique_id=1136025393]
 shape = SubResource("story_anna_reach")
 
+[node name="FreezerMemory" parent="." unique_id=2090366126 instance=ExtResource("story_11_roefs")]
+position = Vector2(-280, 30)
+script = ExtResource("story_12_4btqi")
+memory_id = &"freezer_heart"
+monologue = "Leite, ovos, farinha, alecrim...
+Ela ainda faz essas listas à mão.
+Nunca se acostumou a usar o celular para isso.
+Engraçado. Metade dessas coisas já está na despensa.
+Deixa eu ver o que tem no congelador...
+Mas que diabos é isso?
+Um coração?
+Por que ela guardaria um coração inteiro no congelador?
+Deve ser de boi... Talvez tenha comprado para alguma receita.
+Espera um pouco.
+É bem menor do que eu imaginava.
+Os vasos ainda estão praticamente intactos.
+Dá para distinguir as artérias, a gordura acumulada na parte superior... Até os pequenos vasos na superfície.
+Os cortes são estranhamente precisos.
+Não parece algo que simplesmente arrancaram de um animal no abatedouro.
+E está embalado separadamente, sem etiqueta, sem data de validade, sem identificação de procedência.
+Em que diabos de frigorífico ela conseguiu isso?
+Nem me lembro de Anna gostar de comer coração.
+Na verdade, ela sempre teve certa aversão a preparar vísceras.
+Talvez seja para alguma daquelas receitas estranhas que ela encontra na internet.
+Ou talvez eu esteja tentando encontrar uma explicação para algo que simplesmente não faz sentido.
+...
+É só um coração de boi, Oliver.
+Fecha essa porcaria."
+interaction_text = "Inspecionar geladeira"
+required_flag = &"anna_found"
+blocked_flag = &"freezer_heart_unlocked"
+glow_offset = Vector2(-320, -220)
+glow_scale = 0.8
+prompt_offset = Vector2(-275, 25)
+
+[node name="CollisionShape2D" parent="FreezerMemory" index="0" unique_id=1136025393]
+position = Vector2(-345.25, 48.625)
+shape = SubResource("RectangleShape2D_r8jv7")
+
 [editable path="Collisions/middle_table/OcclusionCollider2D"]
 
 [editable path="Collisions/Collider/OcclusionCollider2D"]
@@ -263,3 +305,5 @@ shape = SubResource("story_anna_reach")
 [editable path="BasementKeyInteraction"]
 
 [editable path="AnnaMemoryConversation"]
+
+[editable path="FreezerMemory"]

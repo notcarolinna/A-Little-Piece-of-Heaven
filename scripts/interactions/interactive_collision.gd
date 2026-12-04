@@ -2,6 +2,8 @@
 extends Area2D
 class_name InteractiveCollision
 
+signal viewer_closed
+
 @export var pages: Array[InteractionPage] = []
 @export var dialogue_title: String = "REGISTRO"
 @export var expanded_viewer: bool = false
@@ -22,6 +24,7 @@ var _player: CharacterBody2D
 var _visible_pages: Array[InteractionPage] = []
 var _page_index := 0
 var _viewer_open := false
+var _opened_from_interaction := false
 var _prompt_tween: Tween
 
 @onready var _shape: CollisionShape2D = $CollisionShape2D
@@ -90,7 +93,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_instance_valid(_player):
 		return
 	if _viewer_open:
-		if event.is_action_pressed(&"ui_cancel"):
+		if event.is_action_pressed(&"ui_cancel") or (_opened_from_interaction and event.is_action_pressed(&"interact") and not event.is_echo()):
 			_close_viewer()
 			get_viewport().set_input_as_handled()
 		elif event.is_action_pressed(&"ui_left"):
@@ -108,6 +111,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_open_viewer()
 		get_viewport().set_input_as_handled()
 
+func show_pages_for(player: CharacterBody2D) -> void:
+	_player = player
+	_opened_from_interaction = true
+	set_process_unhandled_input(true)
+	_open_viewer()
+
+
 func _open_viewer() -> void:
 	_visible_pages.clear()
 	for page in pages:
@@ -120,6 +130,7 @@ func _open_viewer() -> void:
 	_viewer.show()
 	if _visible_pages.is_empty():
 		_image.texture = null
+		_page_text.show()
 		_page_text.text = "Nenhuma página disponível. Configure uma imagem e um texto nesta colisão."
 		_title.text = dialogue_title
 		_counter.text = ""
@@ -133,6 +144,7 @@ func _show_page() -> void:
 	_title.text = dialogue_title
 	_image.texture = page.image
 	_page_text.text = page.text
+	_page_text.visible = not page.text.is_empty()
 	_counter.text = "%d / %d" % [_page_index + 1, _visible_pages.size()]
 	_previous.visible = _page_index > 0
 	_next.visible = _page_index < _visible_pages.size() - 1
@@ -145,11 +157,18 @@ func _change_page(direction: int) -> void:
 	_show_page()
 
 func _close_viewer() -> void:
+	if not _viewer_open:
+		return
 	_viewer_open = false
 	remove_from_group(&"interaction_viewer_open")
 	_viewer.hide()
-	if is_instance_valid(_player) and _condition_passes(_player, unlock_condition_method):
+	if _opened_from_interaction:
+		_player = null
+		_opened_from_interaction = false
+		set_process_unhandled_input(false)
+	elif is_instance_valid(_player) and _condition_passes(_player, unlock_condition_method):
 		_prompt.show()
+	viewer_closed.emit()
 
 func _condition_passes(subject: Object, method: StringName) -> bool:
 	return method.is_empty() or (subject.has_method(method) and bool(subject.call(method)))
