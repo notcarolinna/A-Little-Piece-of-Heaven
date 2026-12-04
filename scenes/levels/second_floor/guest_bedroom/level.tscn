@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://dc7c1qup3d7y4" path="res://scripts/lighting/occlusion_collider.gd" id="7_occlusion"]
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="9_wml5o"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5lrh"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wml5o"]
 shader = ExtResource("3_wml5o")
 shader_parameter/source_count = 1
 shader_parameter/source_positions = PackedVector4Array(-270, -162, -270, -162, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -20,8 +20,8 @@ shader_parameter/source_energies = PackedFloat32Array(1.9, 0, 0, 0, 0, 0, 0, 0, 
 shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_i5lrh")
-shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(1152, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(0, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="GuestBedroom" unique_id=1586677760 instance=ExtResource("1_base")]
 floor_name = "second_floor"
@@ -30,8 +30,14 @@ background_texture = ExtResource("2_background")
 spawn_position = Vector2(240.5, 328)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_i5lrh")
+material = SubResource("ShaderMaterial_wml5o")
 texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.4, 1.4)
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.4, 1.4)
 
 [node name="ToUpperHall" parent="." index="5" unique_id=1435600851 instance=ExtResource("4_portal")]
 position = Vector2(-796, 311)
@@ -46,11 +52,9 @@ marker_id = &"from_upper_hall"
 arrival_from_room_id = &"upper_hall"
 
 [node name="Collisions" type="StaticBody2D" parent="." index="7" unique_id=1008607500 node_paths=PackedStringArray("background", "direct_light_blockers")]
-visible = false
 script = ExtResource("6_collisions")
 background = NodePath("../Background")
 direct_light_blockers = [NodePath("Wall_Up"), NodePath("Wall_Left"), NodePath("Wall_Right"), NodePath("Wall_Bottom")]
-receive_furniture_shadows = null
 
 [node name="Wall_Up" type="CollisionPolygon2D" parent="Collisions" index="0" unique_id=1799693126]
 polygon = PackedVector2Array(-829.5, -474, 830.5, -474, 830.5, -48, 780.5, -48, 704.5, -50, 378.5, -52, 336.5, -50, 290.5, -42, -375.5, -42, -423.5, -30, -799.5, -26, -829.5, -24)
@@ -132,7 +136,7 @@ polygon = PackedVector2Array(215.934, -40, 216.1, -39.4, 213.5, -35.2, 216.7, -3
 
 [node name="BedBench" type="CollisionPolygon2D" parent="Collisions" index="8" unique_id=913780879]
 position = Vector2(-17.5, 362)
-polygon = PackedVector2Array(-150, -50, 150, -50, 150, 50, 136, 54, 132, 8, -132, 8, -136, 56, -150, 56)
+polygon = PackedVector2Array(-150, -50, 150, -50, 151.5, 37, 134.5, 38, 132, 8, -132, 8, -135.5, 36, -150.5, 36)
 
 [node name="OcclusionCollider2D" type="Area2D" parent="Collisions/BedBench" index="0" unique_id=1935515528]
 collision_layer = 0

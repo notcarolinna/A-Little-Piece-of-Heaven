@@ -21,8 +21,8 @@ shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 1.9, 0, 0, 
 shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_nqpua")
-shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(1536, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(128, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="MasterBedroom" unique_id=1362765309 instance=ExtResource("1_base")]
 floor_name = "second_floor"
@@ -33,6 +33,12 @@ spawn_position = Vector2(319.5, 327.5)
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_0ppeu")
 texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.4, 1.4)
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.4, 1.4)
 
 [node name="ToUpperHall" parent="." index="5" unique_id=291235647 instance=ExtResource("4_portal")]
 position = Vector2(845, 339)

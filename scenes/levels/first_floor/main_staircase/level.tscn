@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://bspkj2mcowkxp" path="res://assets/textures/environments/first_floor/main_staircase/main_staircase.png" id="2_background"]
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="4_dghg6"]
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="5_srlsw"]
-[ext_resource type="Texture2D" uid="uid://4fqlm2xm6wor" path="res://assets/sprites/characters/anna/gipsy/Anna_Spritesheet.png" id="6_opann"]
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="7_jtblp"]
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Collider.tscn" id="8_dghg6"]
 [ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="8_srlsw"]
@@ -13,7 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="12_tq7wm"]
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="13_tq7wm"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_w6cr1"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jtblp"]
 shader = ExtResource("4_dghg6")
 shader_parameter/source_count = 3
 shader_parameter/source_positions = PackedVector4Array(442, -60, 442, -60, -1, -582, -1, -582, 417, 19, 417, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -21,11 +20,10 @@ shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0,
 shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receive_furniture_shadows = false
-shader_parameter/caster_count = 2
+shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("5_srlsw")
-shader_parameter/caster_atlas_b = ExtResource("6_opann")
-shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 189.44, 288)
-shader_parameter/caster_regions = PackedVector4Array(1536, 1440, 128, 146, 1536, 1440, 128, 146)
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(896, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="MainStaircase" unique_id=159776970 instance=ExtResource("1_base")]
 floor_name = "first_floor"
@@ -35,8 +33,14 @@ spawn_position = Vector2(0, 500)
 camera_zoom = 0.7
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_w6cr1")
+material = SubResource("ShaderMaterial_jtblp")
 texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.4, 1.4)
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.4, 1.4)
 
 [node name="ToLivingRoom" parent="." index="5" unique_id=857456816 instance=ExtResource("8_w6cr1")]
 position = Vector2(-492, 408)

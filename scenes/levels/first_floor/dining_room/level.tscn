@@ -32,8 +32,8 @@ shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 1.9, 1.9, 0
 shader_parameter/receive_furniture_shadows = true
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_i2ywa")
-shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(0, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 269.568, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1664, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="DiningRoom" unique_id=594796807 instance=ExtResource("1_base")]
 floor_name = "first_floor"
@@ -44,6 +44,12 @@ spawn_position = Vector2(0, 365)
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_0n0hq")
 texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.3, 1.3)
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.3, 1.3)
 
 [node name="ToLivingRoom" parent="." index="5" unique_id=2019108263 instance=ExtResource("4_portal")]
 position = Vector2(-652, 445)
@@ -90,7 +96,7 @@ direct_light_blockers = [NodePath("Wall_North"), NodePath("Wall_West"), NodePath
 receive_furniture_shadows = true
 
 [node name="Wall_North" type="CollisionPolygon2D" parent="Collisions" index="0" unique_id=1937318637]
-polygon = PackedVector2Array(-807, -138.5, 835, -138.5, 835, -121.5, -807, -121.5)
+polygon = PackedVector2Array(-807, -138.5, -800, -468, 837, -473, 835, -121.5, -807, -121.5)
 
 [node name="Wall_West" type="CollisionPolygon2D" parent="Collisions" index="1" unique_id=298978657]
 polygon = PackedVector2Array(-807, -127.5, -791, -127.5, -791, 431.5, -807, 431.5)
