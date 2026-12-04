@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://t6tv545vxdl5" path="res://scripts/characters/character.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://4fqlm2xm6wor" path="res://assets/sprites/characters/anna/gipsy/Anna_Spritesheet.png" id="2_gkm6w"]
-[ext_resource type="PackedScene" path="res://scenes/player/character_shadow.tscn" id="3_shadow"]
 [ext_resource type="Material" path="res://resources/materials/room_surface_lighting.tres" id="4_room_light"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xbc5v"]
@@ -603,8 +602,6 @@ controllable = false
 character_name = "Anna"
 pivot_y = 288.0
 sprite_scale = 1.48
-
-[node name="SombraNoChao" parent="." instance=ExtResource("3_shadow")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1529851362]
 texture_filter = 1
