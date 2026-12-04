@@ -1,10 +1,92 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://assets/textures/environments/first_floor/game_room/game_room.png" id="2_background"]
 
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/interactions/interactable.tscn" id="8_2nm8h"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/Brilho_Bolinha_Spritesheet.png" id="9_kb6ge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhs71"]
+size = Vector2(109, 151.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wryh4"]
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6nmy"]
+atlas = ExtResource("9_kb6ge")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enro3"]
+atlas = ExtResource("9_kb6ge")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lj160"]
+atlas = ExtResource("9_kb6ge")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1j2hf"]
+atlas = ExtResource("9_kb6ge")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bprvj"]
+atlas = ExtResource("9_kb6ge")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w74ft"]
+atlas = ExtResource("9_kb6ge")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g17v"]
+atlas = ExtResource("9_kb6ge")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gf74"]
+atlas = ExtResource("9_kb6ge")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2py4y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6nmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enro3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lj160")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1j2hf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bprvj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w74ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g17v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gf74")
+}],
+"loop": 1,
+"name": &"glow",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j07ux"]
+size = Vector2(109, 146.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26ab3"]
+size = Vector2(109, 306.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3v6q"]
+size = Vector2(234.5, 226.75)
 
 [node name="GameRoom" instance=ExtResource("1_base")]
 floor_name = "basement"
@@ -36,3 +118,100 @@ collider_size = Vector2(148, 46)
 position = Vector2(565, 290)
 marker_id = &"from_gym"
 arrival_from_room_id = &"gym"
+
+[node name="DrinkBottleInteraction" parent="." index="9" instance=ExtResource("8_2nm8h")]
+position = Vector2(60, -179)
+event_id = &"collect_drink_bottle"
+interaction_text = "Beber"
+blocked_flag = &"drink_consumed"
+
+[node name="CollisionShape2D" parent="DrinkBottleInteraction" index="0"]
+position = Vector2(-7, 7)
+shape = SubResource("RectangleShape2D_qhs71")
+
+[node name="WineCollectionInteraction" parent="." index="10" instance=ExtResource("8_2nm8h")]
+position = Vector2(416, -205)
+event_id = &"inspect_wine_collection"
+one_shot = false
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WineCollectionInteraction" index="2"]
+position = Vector2(3, 2)
+shape = SubResource("RectangleShape2D_qhs71")
+
+[node name="InteractionGlow2" type="AnimatedSprite2D" parent="WineCollectionInteraction" index="3"]
+z_index = 10
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_wryh4")
+position = Vector2(0, -45)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_2py4y")
+animation = &"glow"
+frame_progress = 0.5878314
+speed_scale = 0.6
+
+[node name="WishTwigInteraction" parent="." index="11" instance=ExtResource("8_2nm8h")]
+position = Vector2(-480, -174)
+event_id = &"inspect_wish_twig"
+interaction_text = "Examinar"
+one_shot = false
+required_flag = &"drink_consumed"
+blocked_flag = &"wish_made"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WishTwigInteraction" index="2"]
+position = Vector2(-7, 4.625)
+shape = SubResource("RectangleShape2D_j07ux")
+
+[node name="InteractionGlow2" type="AnimatedSprite2D" parent="WishTwigInteraction" index="3"]
+z_index = 10
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_wryh4")
+position = Vector2(0, -45)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_2py4y")
+animation = &"glow"
+frame_progress = 0.5878314
+speed_scale = 0.6
+
+[node name="AnimalHeadsInteraction" parent="." index="12" instance=ExtResource("8_2nm8h")]
+position = Vector2(-253, -310)
+event_id = &"inspect_animal_heads"
+interaction_text = "Examinar"
+one_shot = false
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="AnimalHeadsInteraction" index="2"]
+position = Vector2(-7, 84.625)
+shape = SubResource("RectangleShape2D_26ab3")
+
+[node name="InteractionGlow2" type="AnimatedSprite2D" parent="AnimalHeadsInteraction" index="3"]
+z_index = 10
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_wryh4")
+position = Vector2(0, -45)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_2py4y")
+animation = &"glow"
+frame_progress = 0.5878314
+speed_scale = 0.6
+
+[node name="ChessInteraction" parent="." index="13" instance=ExtResource("8_2nm8h")]
+position = Vector2(-507, 232)
+event_id = &"inspect_chess"
+interaction_text = "Examinar"
+blocked_flag = &"chess_memory_unlocked"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ChessInteraction" index="2"]
+position = Vector2(55.75, -30.625)
+shape = SubResource("RectangleShape2D_l3v6q")
+
+[node name="InteractionGlow2" type="AnimatedSprite2D" parent="ChessInteraction" index="3"]
+z_index = 10
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_wryh4")
+position = Vector2(0, -45)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_2py4y")
+animation = &"glow"
+frame_progress = 0.5878314
+speed_scale = 0.6
+
+[editable path="DrinkBottleInteraction"]

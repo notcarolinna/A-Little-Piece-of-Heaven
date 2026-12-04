@@ -106,6 +106,9 @@ func _is_transition_blocked() -> bool:
 	if get_tree().has_group(&"active_room_transition"):
 		return true
 
+	if get_tree().has_group(&"narrative_movement_lock"):
+		return true
+
 	if _access_warning_pending:
 		return true
 
@@ -137,6 +140,41 @@ func _can_access_destination() -> bool:
 	return GameState.can_access_room(room_id)
 
 
+# ==================================================
+# BASEMENT UNLOCK
+# ==================================================
+
+func _try_unlock_basement(room_id: StringName) -> void:
+	if room_id != &"flooded_stairwell":
+		return
+
+	if GameState.has_flag(&"basement_unlocked"):
+		return
+
+	if GameState.has_flag(&"second_floor_unlocked"):
+		return
+
+	if GameState.get_stage() != GameState.PrologueStage.KEY:
+		return
+
+	if not GameState.has_flag(&"drink_cabinet_inspected"):
+		return
+
+	if not GameState.has_flag(&"basement_key_collected"):
+		return
+
+	if not InventoryManager.has_item(&"basement_key"):
+		return
+
+	GameState.set_flag(&"basement_unlocked", true)
+
+	print("[RoomAccess] Basement unlocked successfully.")
+
+
+# ==================================================
+# ROOM TRANSITION
+# ==================================================
+
 func _start_transition(player: CharacterBody2D) -> bool:
 	if Engine.is_editor_hint():
 		return false
@@ -150,12 +188,14 @@ func _start_transition(player: CharacterBody2D) -> bool:
 	if destination_scene_path.is_empty():
 		return false
 
+	var room_id := _resolve_destination_room_id()
+
+	_try_unlock_basement(room_id)
+
 	if not _can_access_destination():
 		_access_warning_pending = true
 
-		_show_access_denied.call_deferred(
-			_resolve_destination_room_id()
-		)
+		_show_access_denied.call_deferred(room_id)
 
 		return false
 
@@ -173,18 +213,16 @@ func _start_transition(player: CharacterBody2D) -> bool:
 	return true
 
 
+# ==================================================
+# ACCESS DENIED
+# ==================================================
+
 func _show_access_denied(room_id: StringName) -> void:
 	_access_warning_pending = false
 
 	access_denied.emit(room_id)
 
-	if DialogueManager.is_active:
-		return
-
-	if get_tree().has_group(&"inventory_open"):
-		return
-
-	if get_tree().has_group(&"active_room_transition"):
+	if _is_transition_blocked():
 		return
 
 	var message := _get_access_denied_message(room_id)
@@ -219,7 +257,12 @@ func _get_access_denied_message(room_id: StringName) -> String:
 				return "Não quero voltar lá embaixo."
 
 			if not GameState.has_flag(&"basement_unlocked"):
-				return "Está trancado. Preciso encontrar a chave."
+
+				if GameState.has_flag(&"basement_key_collected"):
+					if not GameState.has_flag(&"drink_cabinet_inspected"):
+						return "Não preciso descer agora."
+
+				return "Trancada... Onde foi que eu deixei a chave?"
 
 			return "Não posso ir por aqui agora."
 
@@ -239,16 +282,16 @@ func _get_access_denied_message(room_id: StringName) -> String:
 			return "Está trancada."
 
 		&"gym":
-			return "Agora não."
+			return "Trancado."
 
 		&"atelier":
 			return "Está trancado."
 
 		&"ritual_corridor", &"ritual_room":
-			return "Não consigo passar por aqui."
+			return "Está trancada."
 
 		&"hidden_archive", &"grand_ritual_chamber":
-			return "Não consigo passar por aqui."
+			return "Trancado."
 
 		_:
 			return "Não preciso ir por aqui agora."

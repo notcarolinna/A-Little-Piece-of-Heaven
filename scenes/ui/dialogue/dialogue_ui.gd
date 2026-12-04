@@ -60,6 +60,8 @@ func _ready() -> void:
 	dialogue_container.hide()
 	choices_container.hide()
 
+	dialogue_text.threaded = false
+
 	_hide_continue_indicator()
 
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
@@ -118,7 +120,10 @@ func _input(event: InputEvent) -> void:
 # ==================================================
 
 func _on_dialogue_started(_dialogue_id: StringName) -> void:
+	_stop_typing()
 	_clear_choices()
+	_reset_dialogue_text()
+
 	dialogue_container.show()
 
 
@@ -151,7 +156,13 @@ func _on_dialogue_finished(_dialogue_id: StringName) -> void:
 	_clear_choices()
 
 	dialogue_container.hide()
-	dialogue_text.clear()
+	_reset_dialogue_text()
+
+
+func _reset_dialogue_text() -> void:
+	dialogue_text.text = ""
+	dialogue_text.visible_characters = -1
+	dialogue_text.visible_ratio = 1.0
 
 
 # ==================================================
@@ -160,9 +171,9 @@ func _on_dialogue_finished(_dialogue_id: StringName) -> void:
 
 func _start_typing(text: String) -> void:
 	_stop_typing()
+	_reset_dialogue_text()
 
 	dialogue_text.text = text
-	dialogue_text.visible_characters = 0
 
 	var character_count := dialogue_text.get_total_character_count()
 
@@ -170,6 +181,8 @@ func _start_typing(text: String) -> void:
 		dialogue_text.visible_characters = -1
 		_show_continue_indicator()
 		return
+
+	dialogue_text.visible_characters = 0
 
 	is_typing = true
 
@@ -189,6 +202,8 @@ func _start_typing(text: String) -> void:
 
 func _on_typing_finished() -> void:
 	is_typing = false
+	typing_tween = null
+
 	dialogue_text.visible_characters = -1
 
 	_show_continue_indicator()

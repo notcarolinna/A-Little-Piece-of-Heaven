@@ -599,6 +599,7 @@ size = Vector2(70, 29)
 [node name="Oliver" type="CharacterBody2D" unique_id=2047762780]
 motion_mode = 1
 script = ExtResource("1_script")
+speed = 500.0
 sprite_scale = 1.62
 sanity_decay_enabled = true
 
@@ -609,8 +610,8 @@ texture_filter = 1
 material = ExtResource("4_room_light")
 scale = Vector2(1.62, 1.62)
 sprite_frames = SubResource("SpriteFrames_cgr02")
-animation = &"walk_right"
-frame_progress = 0.430085
+animation = &"idle"
+frame_progress = 0.917377
 offset = Vector2(0, -66)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1047433822]

@@ -50,6 +50,8 @@ var second_floor_unlocked: bool = false
 var vase_event_triggered: bool = false
 var anna_found: bool = false
 var anna_bath_completed: bool = false
+var chess_memory_unlocked: bool = false
+var wine_preferences_known: bool = false
 
 const STATE_VERSION: int = 1
 
@@ -66,7 +68,9 @@ const VALID_FLAGS = [
 	&"second_floor_unlocked",
 	&"vase_event_triggered",
 	&"anna_found",
-	&"anna_bath_completed"
+	&"anna_bath_completed",
+	&"chess_memory_unlocked",
+	&"wine_preferences_known"
 ]
 
 
@@ -119,7 +123,7 @@ func has_flag(flag: StringName) -> bool:
 		push_warning("[GameState] Unknown flag: " + str(flag))
 		return false
 
-	return bool(get(flag))
+	return get(flag) == true
 
 
 func set_flag(flag: StringName, value: bool = true) -> bool:
