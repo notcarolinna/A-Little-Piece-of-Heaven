@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="10_60x37"]
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="11_bcwl0"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ckbkj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_60x37"]
 shader = ExtResource("3_m3d16")
 shader_parameter/source_count = 3
 shader_parameter/source_positions = PackedVector4Array(-7, -322, -7, -322, 629, -36, 629, -36, 350, 75, 350, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -22,8 +22,8 @@ shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 0, 0, 0, 0,
 shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_60x37")
-shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(768, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 331.776, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(640, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="EnsuiteBathroom" unique_id=1005930798 instance=ExtResource("1_base")]
 floor_name = "second_floor"
@@ -32,8 +32,14 @@ background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 350)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_ckbkj")
+material = SubResource("ShaderMaterial_60x37")
 texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.6, 1.6)
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.6, 1.6)
 
 [node name="ToCloset" parent="." index="5" unique_id=2062334117 instance=ExtResource("4_portal")]
 position = Vector2(-1, 460)

@@ -15,17 +15,17 @@
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="13_8pi24"]
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="14_jeoly"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cj4p4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8pi24"]
 shader = ExtResource("3_ligap")
-shader_parameter/source_count = 2
-shader_parameter/source_positions = PackedVector4Array(267, -731, 267, -731, -290, -556, -290, -556, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_count = 3
+shader_parameter/source_positions = PackedVector4Array(267, -731, 267, -731, -181, -508, -181, -508, -347, -638, -347, -638, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_8pi24")
-shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 0, 0)
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 331.776, 246, 0, 0, 0, 0)
 shader_parameter/caster_regions = PackedVector4Array(1664, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="UpperHall" unique_id=1399610971 instance=ExtResource("1_base")]
@@ -36,9 +36,20 @@ spawn_position = Vector2(0, 520)
 camera_zoom = 0.64
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_cj4p4")
-texture = ExtResource("2_background")
+material = SubResource("ShaderMaterial_8pi24")
 scale = Vector2(1.25433, 1.2547)
+texture = ExtResource("2_background")
+
+[node name="Ambient" parent="." index="1" unique_id=1559626466]
+visible = false
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.6, 1.6)
+sprite_scale = 1.6
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.6, 1.6)
+sprite_scale = 1.6
 
 [node name="ToMainStaircase" parent="." index="5" unique_id=881013769 instance=ExtResource("4_portal")]
 position = Vector2(231, -364)
@@ -54,15 +65,15 @@ marker_id = &"from_main_staircase"
 arrival_from_room_id = &"main_staircase"
 
 [node name="ToMasterBedroom" parent="." index="7" unique_id=812186104 instance=ExtResource("4_portal")]
-position = Vector2(-450, -120)
+position = Vector2(-448, -157)
 destination_scene_path = "res://scenes/levels/second_floor/master_bedroom/level.tscn"
 destination_marker_id = &"from_upper_hall"
 source_room_id = &"upper_hall"
 requires_interaction = true
-collider_size = Vector2(10, 138)
+collider_size = Vector2(10, 230)
 
 [node name="FromMasterBedroom" parent="." index="8" unique_id=1138385561 instance=ExtResource("5_arrival")]
-position = Vector2(-349, -120)
+position = Vector2(-389, -211)
 marker_id = &"from_master_bedroom"
 arrival_from_room_id = &"master_bedroom"
 
@@ -72,7 +83,7 @@ destination_scene_path = "res://scenes/levels/second_floor/guest_bedroom/level.t
 destination_marker_id = &"from_upper_hall"
 source_room_id = &"upper_hall"
 requires_interaction = true
-collider_size = Vector2(10, 138)
+collider_size = Vector2(10, 230)
 
 [node name="FromGuestBedroom" parent="." index="10" unique_id=1163915349 instance=ExtResource("5_arrival")]
 position = Vector2(378, 269)
@@ -80,15 +91,15 @@ marker_id = &"from_guest_bedroom"
 arrival_from_room_id = &"guest_bedroom"
 
 [node name="ToHiddenArchive" parent="." index="11" unique_id=1860307185 instance=ExtResource("4_portal")]
-position = Vector2(450, -77)
+position = Vector2(449, -139)
 destination_scene_path = "res://scenes/levels/basement/hidden_archive/level.tscn"
 destination_marker_id = &"from_upper_hall"
 source_room_id = &"upper_hall"
 requires_interaction = true
-collider_size = Vector2(10, 128)
+collider_size = Vector2(10, 230)
 
 [node name="FromHiddenArchive" parent="." index="12" unique_id=603135950 instance=ExtResource("5_arrival")]
-position = Vector2(390, -78)
+position = Vector2(386, -159)
 marker_id = &"from_hidden_archive"
 arrival_from_room_id = &"hidden_archive"
 
@@ -103,7 +114,7 @@ polygon = PackedVector2Array(-471, -835, 471, -835, 471, -395, 387, -395, 381, -
 polygon = PackedVector2Array(-471, -460, -455, -460, -455, 835, -471, 835)
 
 [node name="Wall_Right" type="CollisionPolygon2D" parent="Collisions" index="2" unique_id=881454863]
-polygon = PackedVector2Array(455, -460, 471, -460, 471, 835, 455, 835)
+polygon = PackedVector2Array(455, -460, 471, -460, 471, 835, 455, 835, 455, 310.25665)
 
 [node name="Wall_Bottom" type="CollisionPolygon2D" parent="Collisions" index="3" unique_id=336309566]
 polygon = PackedVector2Array(-471, 809, 471, 809, 471, 835, -471, 835)
@@ -157,7 +168,10 @@ polygon = PackedVector2Array(-43, -48, -36.1, -45.6, -34.1, -48.9, -45.1, -57.8,
 position = Vector2(267, -731)
 
 [node name="Luz" parent="." index="15" unique_id=378219959 instance=ExtResource("14_jeoly")]
-position = Vector2(-290, -556)
+position = Vector2(-181, -508)
+
+[node name="Luz_Eletrica2" parent="." index="16" unique_id=384461456 instance=ExtResource("13_8pi24")]
+position = Vector2(-347, -638)
 
 [editable path="Collisions/StairRailLeft/OcclusionCollider2D"]
 [editable path="Collisions/StairRailRight/OcclusionCollider2D"]

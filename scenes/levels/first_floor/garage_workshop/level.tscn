@@ -22,8 +22,8 @@ shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 1.9, 1.9, 1
 shader_parameter/receive_furniture_shadows = true
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_h72t6")
-shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(1280, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1536, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="GarageWorkshop" unique_id=1778562348 instance=ExtResource("1_base")]
 floor_name = "first_floor"
@@ -34,6 +34,12 @@ spawn_position = Vector2(-150, 337.5)
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_8mesx")
 texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.4, 1.4)
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.4, 1.4)
 
 [node name="ToMainStaircase" parent="." index="5" unique_id=289184999 instance=ExtResource("4_portal")]
 position = Vector2(-750, -320)
