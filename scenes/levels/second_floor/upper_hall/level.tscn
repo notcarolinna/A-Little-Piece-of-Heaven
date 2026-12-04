@@ -1,62 +1,91 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=4 uid="uid://dv018v1ts0hmh"]
 
-[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/textures/environments/second_floor/upper_hall/upper_hall.png" id="2_background"]
-
-[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://dg42flb4g4ulq" path="res://assets/textures/environments/second_floor/upper_hall/upper_hall.png" id="2_background"]
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_x58wc"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_mtnh1"]
+[ext_resource type="PackedScene" uid="uid://c801iiobdqtve" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+[ext_resource type="Texture2D" uid="uid://4fqlm2xm6wor" path="res://assets/sprites/characters/anna/gipsy/Anna_Spritesheet.png" id="5_hpw0a"]
+[ext_resource type="Script" uid="uid://q16i5q68lx51" path="res://scenes/levels/second_floor/upper_hall/upper_hall_sequence.gd" id="8_mtnh1"]
+[ext_resource type="AudioStream" uid="uid://bc8253e4rggc7" path="res://assets/audio/sfx/second_floor/glass_break.wav" id="8_nbl0j"]
 
-[node name="UpperHall" instance=ExtResource("1_base")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ygs0"]
+shader = ExtResource("3_x58wc")
+shader_parameter/source_count = 0
+shader_parameter/source_positions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = false
+shader_parameter/caster_count = 2
+shader_parameter/caster_atlas_a = ExtResource("4_mtnh1")
+shader_parameter/caster_atlas_b = ExtResource("5_hpw0a")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 189.44, 288)
+shader_parameter/caster_regions = PackedVector4Array(768, 1440, 128, 146, 768, 1440, 128, 146)
+
+[node name="UpperHall" unique_id=906370092 instance=ExtResource("1_base")]
 floor_name = "second_floor"
 room_name = "upper_hall"
 background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 520)
 camera_zoom = 0.64
 
-[node name="ToMainStaircase" parent="." instance=ExtResource("4_portal")]
+[node name="Background" parent="." index="0" unique_id=1979414162]
+material = SubResource("ShaderMaterial_7ygs0")
+texture = ExtResource("2_background")
+
+[node name="ToMainStaircase" parent="." index="5" unique_id=1811401097 instance=ExtResource("4_portal")]
 position = Vector2(227, -375)
 destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
 destination_marker_id = &"from_upper_hall"
 source_room_id = &"upper_hall"
 collider_size = Vector2(136, 50)
 
-[node name="FromMainStaircase" parent="." instance=ExtResource("5_arrival")]
+[node name="FromMainStaircase" parent="." index="6" unique_id=242854445 instance=ExtResource("5_arrival")]
 position = Vector2(227, -260)
 marker_id = &"from_main_staircase"
 arrival_from_room_id = &"main_staircase"
 
-[node name="ToMasterBedroom" parent="." instance=ExtResource("4_portal")]
+[node name="ToMasterBedroom" parent="." index="7" unique_id=1177285243 instance=ExtResource("4_portal")]
 position = Vector2(-390, -120)
 destination_scene_path = "res://scenes/levels/second_floor/master_bedroom/level.tscn"
 destination_marker_id = &"from_upper_hall"
 source_room_id = &"upper_hall"
 collider_size = Vector2(62, 138)
 
-[node name="FromMasterBedroom" parent="." instance=ExtResource("5_arrival")]
+[node name="FromMasterBedroom" parent="." index="8" unique_id=1556442957 instance=ExtResource("5_arrival")]
 position = Vector2(-272, -120)
 marker_id = &"from_master_bedroom"
 arrival_from_room_id = &"master_bedroom"
 
-[node name="ToGuestBedroom" parent="." instance=ExtResource("4_portal")]
+[node name="ToGuestBedroom" parent="." index="9" unique_id=1433506789 instance=ExtResource("4_portal")]
 position = Vector2(389, 271)
 destination_scene_path = "res://scenes/levels/second_floor/guest_bedroom/level.tscn"
 destination_marker_id = &"from_upper_hall"
 source_room_id = &"upper_hall"
 collider_size = Vector2(62, 138)
 
-[node name="FromGuestBedroom" parent="." instance=ExtResource("5_arrival")]
+[node name="FromGuestBedroom" parent="." index="10" unique_id=1764180229 instance=ExtResource("5_arrival")]
 position = Vector2(275, 271)
 marker_id = &"from_guest_bedroom"
 arrival_from_room_id = &"guest_bedroom"
 
-[node name="ToHiddenArchive" parent="." instance=ExtResource("4_portal")]
+[node name="ToHiddenArchive" parent="." index="11" unique_id=841336678 instance=ExtResource("4_portal")]
 position = Vector2(389, -76)
 destination_scene_path = "res://scenes/levels/basement/hidden_archive/level.tscn"
 destination_marker_id = &"from_upper_hall"
 source_room_id = &"upper_hall"
 collider_size = Vector2(62, 128)
 
-[node name="FromHiddenArchive" parent="." instance=ExtResource("5_arrival")]
+[node name="FromHiddenArchive" parent="." index="12" unique_id=1719336486 instance=ExtResource("5_arrival")]
 position = Vector2(275, -76)
 marker_id = &"from_hidden_archive"
 arrival_from_room_id = &"hidden_archive"
+
+[node name="UpperHallSequence" type="Node2D" parent="." index="13" unique_id=1137589612]
+script = ExtResource("8_mtnh1")
+
+[node name="GlassBreak" type="AudioStreamPlayer2D" parent="UpperHallSequence" index="0" unique_id=1302979400]
+stream = ExtResource("8_nbl0j")
+volume_db = -3.0

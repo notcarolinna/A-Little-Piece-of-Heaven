@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Alpoh"
-run/main_scene="res://scenes/levels/first_floor/living_room/level.tscn"
+run/main_scene="uid://dppbsldbavc0b"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://assets/textures/icon.svg"
 
 [autoload]
 
 GameState="*uid://bfvouk5pkdpcr"
+MemoryManager="*uid://cblaglc1c8p84"
 DialogueManager="*uid://bapb3l4b8jlxb"
 DialogueUi="*uid://dkxi8lmtuglo7"
 ObjectiveManager="*uid://c6so3tklsm50p"

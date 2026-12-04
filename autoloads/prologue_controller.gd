@@ -736,9 +736,9 @@ func _finish_game_room_event(dialogue_id: StringName) -> bool:
 			ObjectiveManager.clear_objective()
 			drink_consumed.emit()
 		&"inspect_chess":
-			GameState.set_flag(&"chess_memory_unlocked", true)
+			MemoryManager.unlock_memory(&"chess_memory")
 		&"inspect_wine_collection":
-			GameState.set_flag(&"wine_preferences_known", true)
+			MemoryManager.unlock_memory(&"wine_preferences")
 		&"inspect_wish_twig":
 			if not wish_accepted:
 				StoryEventManager.cancel_event(event_id)

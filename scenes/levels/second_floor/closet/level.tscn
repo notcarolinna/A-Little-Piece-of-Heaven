@@ -1,38 +1,64 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=4 uid="uid://bnrv1h85bvsu8"]
 
-[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/textures/environments/second_floor/closet/closet.png" id="2_background"]
-
-[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://b1w2t2ct6k2m8" path="res://assets/textures/environments/second_floor/closet/closet.png" id="2_background"]
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_7yosj"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_6vwel"]
+[ext_resource type="PackedScene" uid="uid://c801iiobdqtve" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+[ext_resource type="Texture2D" uid="uid://4fqlm2xm6wor" path="res://assets/sprites/characters/anna/gipsy/Anna_Spritesheet.png" id="5_oxsgb"]
+[ext_resource type="AudioStream" uid="uid://dw4bkus15a6eq" path="res://assets/audio/sfx/second_floor/shower.mp3" id="8_x8d1w"]
+[ext_resource type="Script" uid="uid://vu1fklxanik2" path="res://scenes/levels/second_floor/closet/shower_audio.gd" id="9_kr64g"]
 
-[node name="Closet" instance=ExtResource("1_base")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lfboj"]
+shader = ExtResource("3_7yosj")
+shader_parameter/source_count = 0
+shader_parameter/source_positions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = false
+shader_parameter/caster_count = 2
+shader_parameter/caster_atlas_a = ExtResource("4_6vwel")
+shader_parameter/caster_atlas_b = ExtResource("5_oxsgb")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 189.44, 288)
+shader_parameter/caster_regions = PackedVector4Array(1152, 1440, 128, 146, 1152, 1440, 128, 146)
+
+[node name="Closet" unique_id=825587010 instance=ExtResource("1_base")]
 floor_name = "second_floor"
 room_name = "closet"
 background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 355)
-camera_zoom = 1
 
-[node name="ToMasterBedroom" parent="." instance=ExtResource("4_portal")]
+[node name="Background" parent="." index="0" unique_id=1979414162]
+material = SubResource("ShaderMaterial_lfboj")
+texture = ExtResource("2_background")
+
+[node name="ToMasterBedroom" parent="." index="5" unique_id=121698074 instance=ExtResource("4_portal")]
 position = Vector2(750, 270)
 destination_scene_path = "res://scenes/levels/second_floor/master_bedroom/level.tscn"
 destination_marker_id = &"from_closet"
 source_room_id = &"closet"
 collider_size = Vector2(62, 118)
 
-[node name="FromMasterBedroom" parent="." instance=ExtResource("5_arrival")]
+[node name="FromMasterBedroom" parent="." index="6" unique_id=1976107295 instance=ExtResource("5_arrival")]
 position = Vector2(635, 270)
 marker_id = &"from_master_bedroom"
 arrival_from_room_id = &"master_bedroom"
 
-[node name="ToEnsuiteBathroom" parent="." instance=ExtResource("4_portal")]
+[node name="ToEnsuiteBathroom" parent="." index="7" unique_id=1727316771 instance=ExtResource("4_portal")]
 position = Vector2(0, 58)
 destination_scene_path = "res://scenes/levels/second_floor/ensuite_bathroom/level.tscn"
 destination_marker_id = &"from_closet"
 source_room_id = &"closet"
 collider_size = Vector2(125, 52)
 
-[node name="FromEnsuiteBathroom" parent="." instance=ExtResource("5_arrival")]
+[node name="FromEnsuiteBathroom" parent="." index="8" unique_id=27957429 instance=ExtResource("5_arrival")]
 position = Vector2(0, 167)
 marker_id = &"from_ensuite_bathroom"
 arrival_from_room_id = &"ensuite_bathroom"
+
+[node name="ShowerAudio" type="AudioStreamPlayer" parent="." index="9" unique_id=2116302240]
+stream = ExtResource("8_x8d1w")
+volume_db = -18.0
+script = ExtResource("9_kr64g")

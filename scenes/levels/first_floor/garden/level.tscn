@@ -1,44 +1,66 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=4 uid="uid://dppbsldbavc0b"]
 
-[ext_resource type="PackedScene" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/textures/environments/first_floor/garden/garden.png" id="2_background"]
-
-[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://did4y7qyaimaa" path="res://assets/textures/environments/first_floor/garden/garden.png" id="2_background"]
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_eeaqi"]
+[ext_resource type="PackedScene" uid="uid://c801iiobdqtve" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_pqedg"]
+[ext_resource type="Texture2D" uid="uid://4fqlm2xm6wor" path="res://assets/sprites/characters/anna/gipsy/Anna_Spritesheet.png" id="5_2fwk3"]
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+[ext_resource type="Script" uid="uid://bajkumclw3exe" path="res://scenes/levels/first_floor/garden/prologue_trigger.gd" id="8_i3wba"]
+[ext_resource type="AudioStream" uid="uid://cd22juxxsk35r" path="res://assets/audio/sfx/first_floor/crickets.mp3" id="9_pqedg"]
 
-[ext_resource type="Script" path="res://scenes/levels/first_floor/garden/prologue_trigger.gd" id="8_i3wba"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2fwk3"]
+shader = ExtResource("3_eeaqi")
+shader_parameter/source_count = 0
+shader_parameter/source_positions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = false
+shader_parameter/caster_count = 2
+shader_parameter/caster_atlas_a = ExtResource("4_pqedg")
+shader_parameter/caster_atlas_b = ExtResource("5_2fwk3")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 189.44, 288)
+shader_parameter/caster_regions = PackedVector4Array(1024, 1440, 128, 146, 1024, 1440, 128, 146)
 
-[node name="Garden" instance=ExtResource("1_base")]
+[node name="Garden" unique_id=1062825683 instance=ExtResource("1_base")]
 floor_name = "first_floor"
 room_name = "garden"
 background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 300)
-camera_zoom = 1
 
-[node name="ToLivingRoom" parent="." instance=ExtResource("4_portal")]
+[node name="Background" parent="." index="0" unique_id=1979414162]
+material = SubResource("ShaderMaterial_2fwk3")
+texture = ExtResource("2_background")
+
+[node name="ToLivingRoom" parent="." index="5" unique_id=1329712006 instance=ExtResource("4_portal")]
 position = Vector2(0, -194)
 destination_scene_path = "res://scenes/levels/first_floor/living_room/level.tscn"
 destination_marker_id = &"from_garden"
 source_room_id = &"garden"
 collider_size = Vector2(146, 54)
 
-[node name="FromLivingRoom" parent="." instance=ExtResource("5_arrival")]
+[node name="FromLivingRoom" parent="." index="6" unique_id=439039016 instance=ExtResource("5_arrival")]
 position = Vector2(0, -75)
 marker_id = &"from_living_room"
 arrival_from_room_id = &"living_room"
 
-[node name="ToDiningRoom" parent="." instance=ExtResource("4_portal")]
+[node name="ToDiningRoom" parent="." index="7" unique_id=1793844997 instance=ExtResource("4_portal")]
 position = Vector2(550, -140)
 destination_scene_path = "res://scenes/levels/first_floor/dining_room/level.tscn"
 destination_marker_id = &"from_garden"
 source_room_id = &"garden"
 collider_size = Vector2(120, 52)
 
-[node name="FromDiningRoom" parent="." instance=ExtResource("5_arrival")]
+[node name="FromDiningRoom" parent="." index="8" unique_id=162971919 instance=ExtResource("5_arrival")]
 position = Vector2(522, -29)
 marker_id = &"from_dining_room"
 arrival_from_room_id = &"dining_room"
 
-[node name="PrologueTrigger" type="Node" parent="."]
+[node name="PrologueTrigger" type="Node" parent="." index="9" unique_id=517877186]
 script = ExtResource("8_i3wba")
 
+[node name="CricketsAudio" type="AudioStreamPlayer" parent="." index="10" unique_id=1711089859]
+stream = ExtResource("9_pqedg")
+autoplay = true

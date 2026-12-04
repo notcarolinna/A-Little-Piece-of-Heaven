@@ -170,10 +170,43 @@ func _try_unlock_basement(room_id: StringName) -> void:
 
 	print("[RoomAccess] Basement unlocked successfully.")
 
+func _is_basement_exit(room_id: StringName) -> bool:
+	return (
+		get_tree().current_scene.scene_file_path.get_base_dir().get_file()
+		== "flooded_stairwell"
+		and room_id == &"main_staircase"
+	)
 
+
+func _is_basement_exit_blocked(room_id: StringName) -> bool:
+	if not _is_basement_exit(room_id):
+		return false
+
+	if not GameState.has_flag(&"wish_made"):
+		return false
+
+	return GameState.get_stage() != GameState.PrologueStage.ESCAPE
+	
 # ==================================================
 # ROOM TRANSITION
 # ==================================================
+
+func _is_upper_floor_exit_blocked(room_id: StringName) -> bool:
+	var current_room := (
+		get_tree().current_scene.scene_file_path
+		.get_base_dir().get_file()
+	)
+
+	if current_room != "upper_hall":
+		return false
+
+	if room_id != &"main_staircase":
+		return false
+
+	if not GameState.has_flag(&"vase_event_triggered"):
+		return false
+
+	return not GameState.has_flag(&"anna_found")
 
 func _start_transition(player: CharacterBody2D) -> bool:
 	if Engine.is_editor_hint():
@@ -189,6 +222,16 @@ func _start_transition(player: CharacterBody2D) -> bool:
 		return false
 
 	var room_id := _resolve_destination_room_id()
+	
+	if _is_upper_floor_exit_blocked(room_id):
+		_access_warning_pending = true
+		_show_access_denied.call_deferred(room_id)
+		return false
+
+	if _is_basement_exit_blocked(room_id):
+		_access_warning_pending = true
+		_show_access_denied.call_deferred(room_id)
+		return false
 
 	_try_unlock_basement(room_id)
 
@@ -251,6 +294,14 @@ func _show_access_denied(room_id: StringName) -> void:
 
 func _get_access_denied_message(room_id: StringName) -> String:
 	match room_id:
+		&"main_staircase":
+			if _is_upper_floor_exit_blocked(room_id):
+				return "Preciso investigar aquele barulho aqui em cima primeiro."
+
+			if _is_basement_exit_blocked(room_id):
+				return "Espera... Que barulho é esse?"
+
+			return "Não preciso ir por aqui agora."
 
 		&"flooded_stairwell", &"game_room":
 			if GameState.has_flag(&"second_floor_unlocked"):
@@ -270,10 +321,12 @@ func _get_access_denied_message(room_id: StringName) -> String:
 			return "Não quero subir agora."
 
 		&"ensuite_bathroom":
-			if GameState.is_prologue_completed():
-				return "É melhor dar um pouco de privacidade a ela."
+			if GameState.has_trust_choice(&"reunion_privacy"):
+				if not GameState.has_flag(&"anna_bath_completed"):
+					return "Melhor deixar ela terminar o banho."
 
 			return "Agora não."
+
 
 		&"guest_bedroom", &"storage":
 			return "Não preciso entrar aqui agora."

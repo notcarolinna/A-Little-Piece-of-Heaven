@@ -2,15 +2,17 @@
 extends Node
 
 
-
 # ==================================================
 # SIGNALS
 # ==================================================
 
 signal stage_changed(previous: int, current: int)
 signal flag_changed(flag: StringName, value: bool)
+signal trust_changed(previous: int, current: int)
+signal trust_choice_applied(event_id: StringName, amount: int)
 signal state_reset
 signal state_loaded
+
 
 # ==================================================
 # PROLOGUE STAGES
@@ -34,6 +36,17 @@ var prologue_stage: PrologueStage = PrologueStage.WAITING
 
 
 # ==================================================
+# TRUST SYSTEM
+# ==================================================
+
+const INITIAL_TRUST: int = 0
+
+var anna_trust: int = INITIAL_TRUST
+
+var applied_trust_choices: Dictionary = {}
+
+
+# ==================================================
 # NARRATIVE FLAGS
 # ==================================================
 
@@ -53,7 +66,7 @@ var anna_bath_completed: bool = false
 var chess_memory_unlocked: bool = false
 var wine_preferences_known: bool = false
 
-const STATE_VERSION: int = 1
+const STATE_VERSION: int = 2
 
 const VALID_FLAGS = [
 	&"phone_call_received",
@@ -78,11 +91,16 @@ const VALID_FLAGS = [
 # INITIALIZATION
 # ==================================================
 
-
 func _ready() -> void:
 	print("[GameState] Initialized successfully.")
-	print("[GameState] Current stage: ",
-		PrologueStage.keys()[prologue_stage])
+
+	print(
+		"[GameState] Current stage: ",
+		PrologueStage.keys()[prologue_stage]
+	)
+
+	print("[GameState] Anna trust: ", anna_trust)
+
 
 # ==================================================
 # STAGE MANAGEMENT
@@ -98,20 +116,73 @@ func advance_stage(next_stage: PrologueStage) -> bool:
 		return false
 
 	var previous_stage := prologue_stage
+
 	prologue_stage = next_stage
 
 	stage_changed.emit(previous_stage, prologue_stage)
 
-	print("[GameState] Stage changed: ",
+	print(
+		"[GameState] Stage changed: ",
 		PrologueStage.keys()[previous_stage],
 		" -> ",
-		PrologueStage.keys()[prologue_stage])
+		PrologueStage.keys()[prologue_stage]
+	)
 
 	return true
 
 
 func is_prologue_completed() -> bool:
 	return prologue_stage == PrologueStage.COMPLETED
+
+
+# ==================================================
+# TRUST MANAGEMENT
+# ==================================================
+
+func get_trust() -> int:
+	return anna_trust
+
+
+func has_trust_choice(event_id: StringName) -> bool:
+	return applied_trust_choices.has(String(event_id))
+
+
+func apply_trust_choice(
+	event_id: StringName,
+	amount: int
+) -> bool:
+
+	if event_id == &"":
+		push_warning("[Trust] Invalid event ID.")
+		return false
+
+	if has_trust_choice(event_id):
+		push_warning(
+			"[Trust] Choice already applied: " + String(event_id)
+		)
+		return false
+
+	var previous_trust := anna_trust
+
+	applied_trust_choices[String(event_id)] = amount
+
+	anna_trust += amount
+
+	if previous_trust != anna_trust:
+		trust_changed.emit(previous_trust, anna_trust)
+
+	trust_choice_applied.emit(event_id, amount)
+
+	print(
+		"[Trust] Choice: ",
+		event_id,
+		" | Change: ",
+		amount,
+		" | Total: ",
+		anna_trust
+	)
+
+	return true
 
 
 # ==================================================
@@ -126,7 +197,11 @@ func has_flag(flag: StringName) -> bool:
 	return get(flag) == true
 
 
-func set_flag(flag: StringName, value: bool = true) -> bool:
+func set_flag(
+	flag: StringName,
+	value: bool = true
+) -> bool:
+
 	if not VALID_FLAGS.has(flag):
 		push_warning("[GameState] Unknown flag: " + str(flag))
 		return false
@@ -135,6 +210,7 @@ func set_flag(flag: StringName, value: bool = true) -> bool:
 		return false
 
 	set(flag, value)
+
 	flag_changed.emit(flag, value)
 
 	print("[GameState] Flag changed: ", flag, " = ", value)
@@ -167,18 +243,19 @@ func can_access_room(room_id: StringName) -> bool:
 			return second_floor_unlocked
 
 		# Bathroom
+# Bathroom
 		&"ensuite_bathroom":
 			if not second_floor_unlocked:
 				return false
 
-			if is_prologue_completed():
+			if has_trust_choice(&"reunion_privacy"):
 				return anna_bath_completed
 
 			return true
 
-		# Post-prologue rooms
+		# Additional second-floor rooms
 		&"guest_bedroom", &"storage":
-			return is_prologue_completed()
+			return has_flag(&"second_floor_unlocked")
 
 		# Locked during the prologue
 		&"garage_workshop", &"gym", &"atelier", \
@@ -187,26 +264,39 @@ func can_access_room(room_id: StringName) -> bool:
 			return false
 
 		_:
-			push_warning("[GameState] Unknown room: " + str(room_id))
+			push_warning(
+				"[GameState] Unknown room: " + str(room_id)
+			)
 			return false
+
 
 # ==================================================
 # STATE RESET
 # ==================================================
 
 func reset_state() -> void:
+	var previous_trust := anna_trust
+
 	prologue_stage = PrologueStage.WAITING
 
 	for flag in VALID_FLAGS:
 		set(flag, false)
 
+	anna_trust = INITIAL_TRUST
+
+	applied_trust_choices.clear()
+
+	if previous_trust != anna_trust:
+		trust_changed.emit(previous_trust, anna_trust)
+
 	state_reset.emit()
 
 	print("[GameState] State reset successfully.")
+	print("[GameState] Anna trust reset: ", anna_trust)
 
 
 # ==================================================
-# STATE EXPORT AND IMPORT
+# STATE EXPORT
 # ==================================================
 
 func export_state() -> Dictionary:
@@ -218,9 +308,15 @@ func export_state() -> Dictionary:
 	return {
 		"version": STATE_VERSION,
 		"prologue_stage": int(prologue_stage),
-		"flags": flags
+		"flags": flags,
+		"anna_trust": anna_trust,
+		"applied_trust_choices": applied_trust_choices.duplicate(true)
 	}
 
+
+# ==================================================
+# STATE IMPORT
+# ==================================================
 
 func import_state(data: Dictionary) -> bool:
 	if data.get("version", -1) != STATE_VERSION:
@@ -245,7 +341,7 @@ func import_state(data: Dictionary) -> bool:
 		push_warning("[GameState] Invalid saved flags.")
 		return false
 
-	# Validate flags before changing the current state
+	# Validate flags before restoring state.
 	for flag in VALID_FLAGS:
 		if not saved_flags.has(str(flag)):
 			push_warning("[GameState] Missing saved flag.")
@@ -255,14 +351,66 @@ func import_state(data: Dictionary) -> bool:
 			push_warning("[GameState] Invalid flag value.")
 			return false
 
-	# Restore validated state
+	# Validate saved trust.
+	var saved_trust = data.get("anna_trust")
+
+	if not (saved_trust is int or saved_trust is float):
+		push_warning("[GameState] Invalid saved trust.")
+		return false
+
+	if saved_trust != int(saved_trust):
+		return false
+
+	# Validate saved trust choices.
+	var saved_choices = data.get("applied_trust_choices")
+
+	if not saved_choices is Dictionary:
+		push_warning("[GameState] Invalid saved trust choices.")
+		return false
+
+	var validated_choices: Dictionary = {}
+	var calculated_trust: int = INITIAL_TRUST
+
+	for event_id in saved_choices:
+		if not event_id is String:
+			return false
+
+		if event_id.is_empty():
+			return false
+
+		var amount = saved_choices[event_id]
+
+		if not (amount is int or amount is float):
+			return false
+
+		if amount != int(amount):
+			return false
+
+		validated_choices[event_id] = int(amount)
+		calculated_trust += int(amount)
+
+	if calculated_trust != int(saved_trust):
+		push_warning("[GameState] Inconsistent saved trust.")
+		return false
+
+	# Restore validated state.
+	var previous_trust := anna_trust
+
 	prologue_stage = int(saved_stage) as PrologueStage
 
 	for flag in VALID_FLAGS:
 		set(flag, saved_flags[str(flag)])
 
+	anna_trust = int(saved_trust)
+
+	applied_trust_choices = validated_choices
+
+	if previous_trust != anna_trust:
+		trust_changed.emit(previous_trust, anna_trust)
+
 	state_loaded.emit()
 
 	print("[GameState] State loaded successfully.")
+	print("[GameState] Anna trust restored: ", anna_trust)
 
 	return true
