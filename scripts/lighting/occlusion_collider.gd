@@ -6,6 +6,10 @@ const RoomShadowLighting := preload("res://scripts/lighting/room_shadow_lighting
 const SURFACE_LIGHT_MATERIAL := preload("res://resources/materials/room_surface_lighting.tres")
 
 @export var background: Sprite2D
+## Optional transparent cutout for objects with openings or fine details.
+@export var cutout_texture: Texture2D
+## Top-left pixel of the cutout in the background texture.
+@export var cutout_texture_origin := Vector2.ZERO
 ## Moves the depth line in the room without moving the visible cutout.
 @export var depth_offset: float = 0.0
 @export var foreground_visual: CanvasItem
@@ -56,20 +60,39 @@ func _process(_delta: float) -> void:
 
 func _draw_background_cutout() -> void:
 	var shape := get_node_or_null(^"CollisionPolygon2D") as CollisionPolygon2D
-	if shape == null or shape.disabled or shape.polygon.size() < 3 or background.texture == null:
+	if background.texture == null:
 		return
 
 	var room := background.get_parent() as Node2D
 	if room == null:
 		return
 
-	var cutout := Polygon2D.new()
+	var texture := background.texture
+	var point_space: Node2D = shape
 	var texture_origin := background.get_rect().position
+	var points: PackedVector2Array
+	if cutout_texture != null:
+		texture = cutout_texture
+		point_space = background
+		texture_origin += cutout_texture_origin
+		var bounds := Rect2(texture_origin, texture.get_size())
+		points = PackedVector2Array([
+			bounds.position,
+			Vector2(bounds.end.x, bounds.position.y),
+			bounds.end,
+			Vector2(bounds.position.x, bounds.end.y),
+		])
+	elif shape == null or shape.disabled or shape.polygon.size() < 3:
+		return
+	else:
+		points = shape.polygon
+
+	var cutout := Polygon2D.new()
 	var room_points := PackedVector2Array()
 	var texture_points := PackedVector2Array()
 	var depth_y := -INF
-	for point in shape.polygon:
-		var world_point := shape.to_global(point)
+	for point in points:
+		var world_point := point_space.to_global(point)
 		var room_point := room.to_local(world_point)
 		room_points.append(room_point)
 		texture_points.append(background.to_local(world_point) - texture_origin)
@@ -81,12 +104,14 @@ func _draw_background_cutout() -> void:
 		room_points[index] -= cutout.position
 	cutout.polygon = room_points
 	cutout.uv = texture_points
-	cutout.texture = background.texture
+	cutout.texture = texture
 	cutout.material = SURFACE_LIGHT_MATERIAL
 	var receiver := background as RoomShadowLighting
-	if receiver != null:
-		var footprint := get_parent() as CollisionPolygon2D
-		receiver.configure_furniture_shadow_receiver(cutout, footprint if footprint != null else shape)
+	var footprint := get_parent() as CollisionPolygon2D
+	if footprint == null:
+		footprint = shape
+	if receiver != null and footprint != null:
+		receiver.configure_furniture_shadow_receiver(cutout, footprint)
 	cutout.texture_filter = background.texture_filter
 	cutout.light_mask = background.light_mask
 	room.y_sort_enabled = true

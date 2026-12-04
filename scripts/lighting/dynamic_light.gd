@@ -44,6 +44,10 @@ var vertical_pulse := FlamePulse.new()
 
 func _ready() -> void:
 	rng.seed = randi()
+	sync_to_sanity()
+
+
+func sync_to_sanity() -> void:
 	var sanity := _get_oliver_sanity()
 	texture_scale = _get_sanity_texture_scale(sanity)
 	color = _get_sanity_color(sanity)

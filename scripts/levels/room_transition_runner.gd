@@ -40,6 +40,7 @@ func run(departing_oliver: CharacterBody2D) -> void:
 		was_moving = arriving_oliver.is_physics_processing()
 		arriving_oliver.set_physics_process(false)
 		arriving_oliver.set("sanity", sanity)
+		tree.call_group(&"character_shadow_lights", &"sync_to_sanity")
 		_place_character_at_arrival(arriving_oliver)
 
 	await tree.process_frame

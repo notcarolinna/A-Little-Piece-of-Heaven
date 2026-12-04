@@ -13,34 +13,38 @@ const ROOM_LIGHT_GROUP: StringName = &"character_shadow_lights"
 @export var ambient_color := Color.WHITE
 @export var light_positions := PackedVector2Array()
 
-@onready var background: Sprite2D = $Background
 @onready var oliver: CharacterBody2D = $Oliver
 @onready var anna: CharacterBody2D = $Anna
 @onready var camera: Camera2D = $Camera2D
 @onready var ambient: CanvasModulate = $Ambient
 
 
-func _ready() -> void:
-	y_sort_enabled = true
+func _enter_tree() -> void:
+	# Occluders use the texture and material when their own _ready() runs.
+	var background: Sprite2D = $Background
 	if background_texture != null:
 		background.texture = background_texture
-	_configure_background()
-	if Engine.is_editor_hint():
-		return
-
-	camera.zoom = Vector2.ONE * camera_zoom
-	oliver.position = spawn_position
-	anna.position = spawn_position + Vector2(220.0, 0.0)
-	_create_room_bounds()
-
-
-func _configure_background() -> void:
 	background.centered = true
 	background.z_index = -3
 	background.process_priority = 100
 	var receiver := ShaderMaterial.new()
 	receiver.shader = ROOM_SHADOW_SHADER
 	background.material = receiver
+
+
+func _ready() -> void:
+	y_sort_enabled = true
+	if Engine.is_editor_hint():
+		return
+
+	camera.zoom = Vector2.ONE * camera_zoom
+	_spawn_characters_at_room_entry()
+	_create_room_bounds()
+
+
+func _spawn_characters_at_room_entry() -> void:
+	oliver.position = spawn_position
+	anna.position = spawn_position + Vector2(220.0, 0.0)
 
 
 func _create_room_bounds() -> void:

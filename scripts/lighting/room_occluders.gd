@@ -10,6 +10,8 @@ const SURFACE_LIGHT_MATERIAL := preload("res://resources/materials/room_surface_
 	set(value):
 		direct_light_blockers = value
 		_geometry.clear()
+## Enables short contact shadows from furniture on the room floor.
+@export var receive_furniture_shadows: bool = false
 
 var _geometry: Dictionary[CollisionPolygon2D, PackedVector2Array] = {}
 var _geometry_layer: Node2D
@@ -34,6 +36,9 @@ func _process(_delta: float) -> void:
 func _update_geometry() -> void:
 	if not is_instance_valid(background) or background.texture == null:
 		return
+	var receiver := background.material as ShaderMaterial
+	if receiver != null:
+		receiver.set_shader_parameter(&"receive_furniture_shadows", receive_furniture_shadows)
 
 	var world_to_background := background.global_transform.affine_inverse()
 	var geometry: Dictionary[CollisionPolygon2D, PackedVector2Array] = {}
