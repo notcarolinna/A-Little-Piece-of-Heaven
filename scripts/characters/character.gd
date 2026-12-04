@@ -159,7 +159,10 @@ func is_movement_blocked() -> bool:
 	if Engine.is_editor_hint():
 		return false
 
-	return DialogueManager.is_active
+	return (
+		DialogueManager.is_active
+		or get_tree().has_group(&"inventory_open")
+	)
 
 
 func _stop_movement() -> void:
