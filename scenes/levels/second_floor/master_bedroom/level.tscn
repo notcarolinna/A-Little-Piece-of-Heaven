@@ -1,45 +1,36 @@
 [gd_scene format=4 uid="uid://bfv2mo162spfd"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
-
 [ext_resource type="Texture2D" uid="uid://bb35y2y43j2dp" path="res://assets/textures/environments/second_floor/master_bedroom/master_bedroom.png" id="2_background"]
-
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_0ppeu"]
-
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_nqpua"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
-
 [ext_resource type="Script" uid="uid://cyylohksduthf" path="res://scripts/lighting/room_occluders.gd" id="6_collisions"]
-
 [ext_resource type="Script" uid="uid://dc7c1qup3d7y4" path="res://scripts/lighting/occlusion_collider.gd" id="7_occlusion"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="9_5yeyg"]
-
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="10_ehrit"]
+[ext_resource type="Script" uid="uid://cvxvkhe0n83o3" path="res://scripts/interactions/memory_interactable.gd" id="story_8_nqpua"]
+[ext_resource type="Texture2D" uid="uid://b7lvri2a1080m" path="res://assets/sprites/effects/Brilho_Bolinha_Spritesheet.png" id="story_9_xabri"]
+[ext_resource type="Script" uid="uid://h21gf4np0qqw" path="res://scripts/interactions/anna_memory_conversation.gd" id="story_anna_talk"]
+[ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="story_interactable"]
 
-[ext_resource type="Script" path="res://scripts/interactions/memory_interactable.gd" id="story_8_nqpua"]
-
-[ext_resource type="Texture2D" path="res://assets/sprites/effects/Brilho_Bolinha_Spritesheet.png" id="story_9_xabri"]
-
-[ext_resource type="PackedScene" path="res://scenes/components/interactions/interactable.tscn" id="story_interactable"]
-
-[ext_resource type="Script" path="res://scripts/interactions/anna_memory_conversation.gd" id="story_anna_talk"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ppeu"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m3mgb"]
 shader = ExtResource("3_0ppeu")
-shader_parameter/source_count = 4
-shader_parameter/source_positions = PackedVector4Array(-303, -104, -303, -104, 243, -114, 243, -114, 786, -179, 786, -179, -75, -383, -75, -383, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_count = 12
+shader_parameter/source_positions = PackedVector4Array(-242, -289, -242, -289, 238, -294, 238, -294, -241, -659, -241, -659, 238, -652, 238, -652, -303, 21, -303, 21, 317, 136, 317, 136, -381, 454, -381, 454, 394, 488, 394, 488, -303, -104, -303, -104, 243, -114, 243, -114, 786, -179, 786, -179, -75, -383, -75, -383, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 0, 0, 0, 0)
 shader_parameter/receive_furniture_shadows = false
-shader_parameter/caster_count = 1
+shader_parameter/caster_count = 2
 shader_parameter/caster_atlas_a = ExtResource("4_nqpua")
-shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(1408, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_atlas_b = ExtResource("4_nqpua")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 311.04, 246, 0, 0, 290.304, 246)
+shader_parameter/caster_regions = PackedVector4Array(0, 0, 128, 146, 0, 0, 128, 146)
+
+[sub_resource type="RectangleShape2D" id="story_bed_interaction"]
+size = Vector2(112, 150)
 
 [sub_resource type="CanvasItemMaterial" id="story_CanvasItemMaterial_0ppeu"]
 light_mode = 1
@@ -108,14 +99,11 @@ animations = [{
 "speed": 6.0
 }]
 
-[sub_resource type="RectangleShape2D" id="story_bed_interaction"]
-size = Vector2(112, 150)
+[sub_resource type="RectangleShape2D" id="story_anna_reach"]
+size = Vector2(190, 122)
 
 [sub_resource type="RectangleShape2D" id="story_shape_window_bench"]
 size = Vector2(115, 85)
-
-[sub_resource type="RectangleShape2D" id="story_anna_reach"]
-size = Vector2(190, 122)
 
 [node name="MasterBedroom" unique_id=1362765309 instance=ExtResource("1_base")]
 floor_name = "second_floor"
@@ -124,7 +112,7 @@ background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_0ppeu")
+material = SubResource("ShaderMaterial_m3mgb")
 texture = ExtResource("2_background")
 
 [node name="Oliver" parent="." index="2" unique_id=1657657662]
@@ -338,7 +326,7 @@ position = Vector2(786, -179)
 [node name="Luz" parent="." index="13" unique_id=2138607184 instance=ExtResource("10_ehrit")]
 position = Vector2(-75, -383)
 
-[node name="BedMemory" type="Area2D" parent="." unique_id=1842752445]
+[node name="BedMemory" type="Area2D" parent="." index="14" unique_id=1842752445]
 collision_layer = 0
 script = ExtResource("story_8_nqpua")
 memory_id = &"couple_bed"
@@ -368,7 +356,7 @@ sprite_frames = SubResource("story_SpriteFrames_nqpua")
 animation = &"glow"
 speed_scale = 0.6
 
-[node name="AnnaMemoryConversation" parent="." instance=ExtResource("story_interactable")]
+[node name="AnnaMemoryConversation" parent="." index="15" unique_id=371198053 instance=ExtResource("story_interactable")]
 position = Vector2(378, 285)
 script = ExtResource("story_anna_talk")
 room_id = &"master_bedroom"
@@ -376,7 +364,10 @@ interaction_text = "Conversar com Anna"
 show_glow = false
 one_shot = false
 
-[node name="WindowBenchMemory" parent="." instance=ExtResource("story_interactable")]
+[node name="CollisionShape2D" parent="AnnaMemoryConversation" index="0" unique_id=1136025393]
+shape = SubResource("story_anna_reach")
+
+[node name="WindowBenchMemory" parent="." index="16" unique_id=1616581245 instance=ExtResource("story_interactable")]
 position = Vector2(-405, 128)
 script = ExtResource("story_8_nqpua")
 memory_id = &"window_bench"
@@ -387,9 +378,5 @@ glow_scale = 0.8
 [node name="CollisionShape2D" parent="WindowBenchMemory" index="0" unique_id=1136025393]
 shape = SubResource("story_shape_window_bench")
 
-[node name="CollisionShape2D" parent="AnnaMemoryConversation" index="0" unique_id=1136025393]
-shape = SubResource("story_anna_reach")
-
-[editable path="WindowBenchMemory"]
-
 [editable path="AnnaMemoryConversation"]
+[editable path="WindowBenchMemory"]

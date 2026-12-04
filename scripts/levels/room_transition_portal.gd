@@ -337,10 +337,10 @@ func _get_access_denied_message(room_id: StringName) -> String:
 		&"gym":
 			return "Trancado."
 
-		&"atelier":
-			return "Está trancado."
+		&"atelier", &"ritual_room":
+			return "A porta do ateliê está trancada."
 
-		&"ritual_corridor", &"ritual_room":
+		&"ritual_corridor":
 			return "Está trancada."
 
 		&"hidden_archive", &"grand_ritual_chamber":
