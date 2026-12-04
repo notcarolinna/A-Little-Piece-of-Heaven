@@ -32,6 +32,8 @@
 
 [ext_resource type="Script" path="res://scenes/levels/second_floor/closet/shower_audio.gd" id="story_9_kr64g"]
 
+[ext_resource type="PackedScene" path="res://scenes/components/interactions/anna_safe_interaction.tscn" id="anna_safe"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lfboj"]
 shader = ExtResource("3_lfboj")
 shader_parameter/source_count = 5
@@ -190,6 +192,9 @@ position = Vector2(355, -373)
 
 [node name="Luz_Eletrica3" parent="." index="14" unique_id=1481310293 instance=ExtResource("14_1jvbm")]
 position = Vector2(569, -309)
+
+[node name="AnnaSafeInteraction" parent="." instance=ExtResource("anna_safe")]
+position = Vector2(508, 49)
 
 [node name="ShowerAudio" type="AudioStreamPlayer" parent="." unique_id=2116302240]
 stream = ExtResource("story_8_x8d1w")

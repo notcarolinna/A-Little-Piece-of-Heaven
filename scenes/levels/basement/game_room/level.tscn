@@ -1,43 +1,35 @@
 [gd_scene format=4 uid="uid://drxy6chsfgtdi"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
-
 [ext_resource type="Texture2D" uid="uid://bwfomy7tgykgl" path="res://assets/textures/environments/first_floor/game_room/game_room.png" id="2_background"]
-
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_wmf11"]
-
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_aslil"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
-
 [ext_resource type="Script" uid="uid://cyylohksduthf" path="res://scripts/lighting/room_occluders.gd" id="6_collisions"]
-
 [ext_resource type="Shader" uid="uid://bnfexsej2354l" path="res://resources/shaders/fireplace.gdshader" id="8_fireplace"]
-
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="9_occlusion_scene"]
-
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="10_1v4eq"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="11_2nm8h"]
+[ext_resource type="Texture2D" uid="uid://b7lvri2a1080m" path="res://assets/sprites/effects/Brilho_Bolinha_Spritesheet.png" id="16_ab0ci"]
+[ext_resource type="Script" uid="uid://cijgcdajw7ko7" path="res://scripts/interactions/interaction_page.gd" id="interaction_page_script"]
+[ext_resource type="PackedScene" path="res://scenes/components/collisions/InteractiveCollision.tscn" id="magazine_interaction_scene"]
+[ext_resource type="Texture2D" uid="uid://dbldebgp1pak7" path="res://assets/textures/environments/first_floor/game_room/revista_passatempos.png" id="magazine_texture"]
+[ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="story_8_2nm8h"]
+[ext_resource type="Script" uid="uid://c46baw2n7ap25" path="res://scenes/levels/basement/game_room/game_room_blackout.gd" id="story_blackout"]
 
-[ext_resource type="PackedScene" path="res://scenes/components/interactions/interactable.tscn" id="story_8_2nm8h"]
-
-[ext_resource type="Script" path="res://scenes/levels/basement/game_room/game_room_blackout.gd" id="story_blackout"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1v4eq"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j8a6f"]
 shader = ExtResource("3_wmf11")
-shader_parameter/source_count = 4
-shader_parameter/source_positions = PackedVector4Array(172, 83, 172, 83, -257, -222, -257, -222, 797, -255, 797, -255, -542, -362, -542, -362, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_count = 3
+shader_parameter/source_positions = PackedVector4Array(172, 83, 172, 83, 797, -255, 797, -255, -542, -362, -542, -362, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 735, 577, 6, 1, 435.2, 435.2, 6, 1, 41.011772, 41.011772, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 5.24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 41.011772, 41.011772, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 5.24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_aslil")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 248.83202, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(256, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(0, 0, 128, 146, 0, 0, 0, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fireplace"]
 shader = ExtResource("8_fireplace")
@@ -54,6 +46,78 @@ size = Vector2(109, 306.75)
 [sub_resource type="RectangleShape2D" id="story_RectangleShape2D_l3v6q"]
 size = Vector2(234.5, 226.75)
 
+[sub_resource type="Resource" id="MagazineInteractionPage"]
+script = ExtResource("interaction_page_script")
+image = ExtResource("magazine_texture")
+text = "Nas páginas 28 e 29, Anna deixou algumas respostas preenchidas à mão. Há um coração ao lado da primeira dica de “Complete os Números”."
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wryh4"]
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6nmy"]
+atlas = ExtResource("16_ab0ci")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enro3"]
+atlas = ExtResource("16_ab0ci")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lj160"]
+atlas = ExtResource("16_ab0ci")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1j2hf"]
+atlas = ExtResource("16_ab0ci")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bprvj"]
+atlas = ExtResource("16_ab0ci")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w74ft"]
+atlas = ExtResource("16_ab0ci")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g17v"]
+atlas = ExtResource("16_ab0ci")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gf74"]
+atlas = ExtResource("16_ab0ci")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2py4y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6nmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enro3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lj160")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1j2hf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bprvj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w74ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g17v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gf74")
+}],
+"loop": 1,
+"name": &"glow",
+"speed": 6.0
+}]
+
 [node name="GameRoom" unique_id=2112224032 instance=ExtResource("1_base")]
 floor_name = "basement"
 room_name = "game_room"
@@ -61,7 +125,7 @@ background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_1v4eq")
+material = SubResource("ShaderMaterial_j8a6f")
 texture = ExtResource("2_background")
 
 [node name="Oliver" parent="." index="2" unique_id=1657657662]
@@ -71,7 +135,8 @@ scale = Vector2(1.2, 1.2)
 scale = Vector2(1.2, 1.2)
 
 [node name="ToFloodedStairwell" parent="." index="5" unique_id=134449624 instance=ExtResource("4_portal")]
-position = Vector2(-745, 72)
+position = Vector2(-818, -49)
+scale = Vector2(0.2, 3)
 destination_scene_path = "res://scenes/levels/basement/flooded_stairwell/level.tscn"
 destination_marker_id = &"from_game_room"
 source_room_id = &"game_room"
@@ -79,7 +144,7 @@ requires_interaction = true
 collider_size = Vector2(10, 150)
 
 [node name="FromFloodedStairwell" parent="." index="6" unique_id=6410925 instance=ExtResource("5_arrival")]
-position = Vector2(-721, 37)
+position = Vector2(-747, -45)
 marker_id = &"from_flooded_stairwell"
 arrival_from_room_id = &"flooded_stairwell"
 
@@ -283,6 +348,7 @@ region_rect = Rect2(475, 190, 212, 117)
 position = Vector2(172, 83)
 
 [node name="Luz2" parent="." index="10" unique_id=357673567 instance=ExtResource("10_1v4eq")]
+visible = false
 position = Vector2(-257, -222)
 scale = Vector2(1.6888787, 1.3258271)
 
@@ -298,7 +364,7 @@ base_energy = 2.0
 flicker_amount = 2.0
 sanity_response_time = 0.0
 
-[node name="DrinkBottleInteraction" parent="." unique_id=1576935617 instance=ExtResource("story_8_2nm8h")]
+[node name="DrinkBottleInteraction" parent="." index="13" unique_id=1576935617 instance=ExtResource("story_8_2nm8h")]
 position = Vector2(60, -179)
 event_id = &"collect_drink_bottle"
 interaction_text = "Beber"
@@ -311,7 +377,7 @@ shape = SubResource("story_RectangleShape2D_qhs71")
 [node name="InteractionGlow" parent="DrinkBottleInteraction" index="1" unique_id=361420723]
 visible = false
 
-[node name="WineCollectionInteraction" parent="." unique_id=16000918 instance=ExtResource("story_8_2nm8h")]
+[node name="WineCollectionInteraction" parent="." index="14" unique_id=16000918 instance=ExtResource("story_8_2nm8h")]
 position = Vector2(416, -205)
 event_id = &"inspect_wine_collection"
 one_shot = false
@@ -320,7 +386,7 @@ one_shot = false
 position = Vector2(3, 2)
 shape = SubResource("story_RectangleShape2D_qhs71")
 
-[node name="WishTwigInteraction" parent="." unique_id=446114685 instance=ExtResource("story_8_2nm8h")]
+[node name="WishTwigInteraction" parent="." index="15" unique_id=446114685 instance=ExtResource("story_8_2nm8h")]
 position = Vector2(-480, -174)
 event_id = &"inspect_wish_twig"
 interaction_text = "Examinar"
@@ -332,7 +398,7 @@ blocked_flag = &"wish_made"
 position = Vector2(-7, 4.625)
 shape = SubResource("story_RectangleShape2D_j07ux")
 
-[node name="AnimalHeadsInteraction" parent="." unique_id=155534380 instance=ExtResource("story_8_2nm8h")]
+[node name="AnimalHeadsInteraction" parent="." index="16" unique_id=155534380 instance=ExtResource("story_8_2nm8h")]
 position = Vector2(-253, -310)
 event_id = &"inspect_animal_heads"
 interaction_text = "Examinar"
@@ -342,7 +408,7 @@ one_shot = false
 position = Vector2(-7, 84.625)
 shape = SubResource("story_RectangleShape2D_26ab3")
 
-[node name="ChessInteraction" parent="." unique_id=856251037 instance=ExtResource("story_8_2nm8h")]
+[node name="ChessInteraction" parent="." index="17" unique_id=856251037 instance=ExtResource("story_8_2nm8h")]
 position = Vector2(-507, 232)
 event_id = &"inspect_chess"
 interaction_text = "Examinar"
@@ -352,15 +418,38 @@ blocked_flag = &"chess_memory_unlocked"
 position = Vector2(55.75, -30.625)
 shape = SubResource("story_RectangleShape2D_l3v6q")
 
-[node name="BlackoutSequence" type="Node" parent="."]
+[node name="MagazineInteraction" parent="." index="18" unique_id=1984105032 instance=ExtResource("magazine_interaction_scene")]
+position = Vector2(-630, 305)
+dialogue_title = "REVISTA DE PASSATEMPOS"
+collider_size = Vector2(100, 148)
+pages = Array[ExtResource("interaction_page_script")]([SubResource("MagazineInteractionPage")])
+
+[node name="CollisionShape2D" parent="MagazineInteraction" index="0"]
+position = Vector2(-66, -40)
+
+[node name="Dim" parent="MagazineInteraction/Viewer" index="0"]
+visible = true
+
+[node name="Frame" parent="MagazineInteraction/Viewer" index="1"]
+offset_top = -952.0
+
+[node name="InteractionGlow" type="AnimatedSprite2D" parent="MagazineInteraction" index="3" unique_id=989919867]
+z_index = 10
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_wryh4")
+position = Vector2(-6, -116)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_2py4y")
+animation = &"glow"
+frame_progress = 0.5878314
+speed_scale = 0.6
+
+[node name="BlackoutSequence" type="Node" parent="." index="19" unique_id=585822616]
 script = ExtResource("story_blackout")
 
 [editable path="DrinkBottleInteraction"]
-
 [editable path="WineCollectionInteraction"]
-
 [editable path="WishTwigInteraction"]
-
 [editable path="AnimalHeadsInteraction"]
-
 [editable path="ChessInteraction"]
+[editable path="MagazineInteraction"]

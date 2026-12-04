@@ -16,7 +16,7 @@ const WALK_REFERENCE_SPEED: float = 150.0
 		sanity = clampf(value, 0.0, 100.0)
 		if sanity != previous:
 			sanity_changed.emit(sanity, previous)
-@export_range(0.1, 600.0, 0.1) var sanity_decay_duration: float = 30.0
+@export_range(0.1, 3600.0, 0.1) var sanity_decay_duration: float = 480.0
 @export var sanity_decay_enabled: bool = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D

@@ -72,6 +72,14 @@ var anna_bath_completed: bool = false
 var chess_memory_unlocked: bool = false
 var wine_preferences_known: bool = false
 
+const ANNA_SAFE_DISCOVERED: StringName = &"anna_safe_discovered"
+const ANNA_SAFE_OPENED: StringName = &"anna_safe_opened"
+const ANNA_ATELIER_KEY_COLLECTED: StringName = &"anna_atelier_key_collected"
+
+var anna_safe_discovered: bool = false
+var anna_safe_opened: bool = false
+var anna_atelier_key_collected: bool = false
+
 
 # ==================================================
 # CHAPTER II - MEMORY DISCOVERY
@@ -105,6 +113,12 @@ var armchair_memory_discussed: bool = false
 
 const STATE_VERSION: int = 3
 
+const ANNA_SAFE_FLAGS = [
+	ANNA_SAFE_DISCOVERED,
+	ANNA_SAFE_OPENED,
+	ANNA_ATELIER_KEY_COLLECTED,
+]
+
 const VALID_FLAGS = [
 	&"phone_call_received",
 	&"drink_cabinet_inspected",
@@ -121,6 +135,9 @@ const VALID_FLAGS = [
 	&"anna_bath_completed",
 	&"chess_memory_unlocked",
 	&"wine_preferences_known",
+	ANNA_SAFE_DISCOVERED,
+	ANNA_SAFE_OPENED,
+	ANNA_ATELIER_KEY_COLLECTED,
 
 	# Chapter II - Memory discovery
 	&"couple_bed_unlocked",
@@ -320,8 +337,10 @@ func can_access_room(room_id: StringName) -> bool:
 		&"guest_bedroom", &"storage":
 			return second_floor_unlocked and is_prologue_completed()
 
-		&"garage_workshop", &"gym", &"atelier", \
-		&"ritual_corridor", &"ritual_room", \
+		&"atelier", &"ritual_room":
+			return is_prologue_completed() and has_flag(ANNA_ATELIER_KEY_COLLECTED)
+
+		&"garage_workshop", &"gym", &"ritual_corridor", \
 		&"hidden_archive", &"grand_ritual_chamber":
 			return is_prologue_completed()
 
@@ -406,6 +425,9 @@ func import_state(data: Dictionary) -> bool:
 	# Validate flags before restoring state.
 	for flag in VALID_FLAGS:
 		if not saved_flags.has(str(flag)):
+			# Older saves begin with the safe undiscovered.
+			if ANNA_SAFE_FLAGS.has(flag):
+				continue
 			push_warning("[GameState] Missing saved flag.")
 			return false
 
@@ -461,7 +483,7 @@ func import_state(data: Dictionary) -> bool:
 	prologue_stage = int(saved_stage) as PrologueStage
 
 	for flag in VALID_FLAGS:
-		set(flag, saved_flags[str(flag)])
+		set(flag, saved_flags.get(str(flag), false))
 
 	anna_trust = int(saved_trust)
 

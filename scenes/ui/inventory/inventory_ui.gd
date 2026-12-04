@@ -12,6 +12,9 @@ const CATEGORIES: Array[String] = [
 	"items", "keys"
 ]
 
+const ANNA_ATELIER_KEY: StringName = &"anna_atelier_key"
+const ANNA_ATELIER_KEY_TEXTURE_PATH := "res://assets/sprites/props/anna_safe/atelier_key.png"
+
 const GOLD = Color("#DDB88A")
 const CREAM = Color("#F2DFC4")
 const MUTED = Color("#B39C82")
@@ -52,6 +55,7 @@ func _ready() -> void:
 	_create_interface()
 
 	GameState.state_reset.connect(clear_inventory)
+	GameState.state_loaded.connect(_restore_anna_atelier_key)
 
 	ObjectiveManager.objective_changed.connect(
 		_on_objective_changed
@@ -452,6 +456,32 @@ func has_item(
 		quantity > 0
 		and get_quantity(item_id) >= quantity
 	)
+
+
+func collect_anna_atelier_key() -> bool:
+	if not _add_anna_atelier_key():
+		return false
+
+	GameState.set_flag(GameState.ANNA_ATELIER_KEY_COLLECTED)
+	return true
+
+
+func _add_anna_atelier_key() -> bool:
+	return has_item(ANNA_ATELIER_KEY) or add_item(
+		ANNA_ATELIER_KEY,
+		"Chave do ateliê",
+		1,
+		"keys",
+		"Uma chave de latão que abre o ateliê de Anna no porão.",
+		load(ANNA_ATELIER_KEY_TEXTURE_PATH) as Texture2D
+	)
+
+
+func _restore_anna_atelier_key() -> void:
+	if GameState.has_flag(GameState.ANNA_ATELIER_KEY_COLLECTED):
+		_add_anna_atelier_key()
+	elif has_item(ANNA_ATELIER_KEY):
+		remove_item(ANNA_ATELIER_KEY, get_quantity(ANNA_ATELIER_KEY))
 
 
 func get_quantity(item_id: StringName) -> int:

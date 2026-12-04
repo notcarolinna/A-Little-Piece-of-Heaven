@@ -4,6 +4,10 @@ extends Node2D
 const ROOM_SHADOW_SHADER := preload("res://resources/shaders/room_shadow_lighting.gdshader")
 const CANDLE_SCENE := preload("res://scenes/props/Luz_Vela.tscn")
 const ROOM_LIGHT_GROUP: StringName = &"character_shadow_lights"
+const REFERENCE_ROOM_SIZE := Vector2(1670.0, 941.0)
+const REFERENCE_WALK_SPEED := 165.0
+const MIN_ROOM_WALK_SPEED := 120.0
+const MAX_ROOM_WALK_SPEED := 260.0
 
 @export var floor_name: String = ""
 @export var room_name: String = ""
@@ -39,7 +43,23 @@ func _ready() -> void:
 
 	camera.zoom = Vector2.ONE * camera_zoom
 	_spawn_characters_at_room_entry()
+	_set_oliver_room_speed()
 	_create_room_bounds()
+
+
+func _set_oliver_room_speed() -> void:
+	if background_texture == null:
+		return
+
+	var room_area := background_texture.get_size().x * background_texture.get_size().y
+	var reference_area := REFERENCE_ROOM_SIZE.x * REFERENCE_ROOM_SIZE.y
+	var room_scale := sqrt(room_area / reference_area)
+	var camera_scale := maxf(camera_zoom, 0.1)
+	oliver.set("speed", clampf(
+		REFERENCE_WALK_SPEED * room_scale / camera_scale,
+		MIN_ROOM_WALK_SPEED,
+		MAX_ROOM_WALK_SPEED
+	))
 
 
 func _spawn_characters_at_room_entry() -> void:

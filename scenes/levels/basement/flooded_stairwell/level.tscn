@@ -111,6 +111,7 @@ position = Vector2(-448, 254)
 destination_scene_path = "res://scenes/levels/basement/ritual_room/level.tscn"
 destination_marker_id = &"from_flooded_stairwell"
 source_room_id = &"flooded_stairwell"
+requires_interaction = true
 collider_size = Vector2(10, 200)
 
 [node name="FromRitualRoom" parent="." index="12" unique_id=592365996 instance=ExtResource("5_arrival")]
