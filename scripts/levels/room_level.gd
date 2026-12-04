@@ -28,12 +28,10 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
-	ambient.color = ambient_color
 	camera.zoom = Vector2.ONE * camera_zoom
 	oliver.position = spawn_position
 	anna.position = spawn_position + Vector2(220.0, 0.0)
 	_create_room_bounds()
-	_create_room_lights()
 
 
 func _configure_background() -> void:
@@ -69,28 +67,3 @@ func _add_wall(body: StaticBody2D, wall_name: String, wall_position: Vector2, wa
 	collision.shape = shape
 	collision.position = wall_position
 	body.add_child(collision)
-
-
-func _create_room_lights() -> void:
-	if light_positions.is_empty() and background_texture != null:
-		var half_size := background_texture.get_size() * 0.5
-		var min_y := -half_size.y + 110.0
-		var max_y := half_size.y - 110.0
-		var upper_light_y := clampf(spawn_position.y - 150.0, min_y, max_y)
-		var lower_light_y := clampf(spawn_position.y + 150.0, min_y, max_y)
-		light_positions = PackedVector2Array([
-			Vector2(spawn_position.x - 220.0, upper_light_y),
-			Vector2(spawn_position.x + 220.0, upper_light_y),
-			Vector2(spawn_position.x - 220.0, lower_light_y),
-			Vector2(spawn_position.x + 220.0, lower_light_y),
-		])
-
-	for index in light_positions.size():
-		var light := CANDLE_SCENE.instantiate() as PointLight2D
-		light.name = "RoomLight_%02d" % index
-		light.position = light_positions[index]
-		light.shadow_color = Color(0.12, 0.08, 0.06, 0.35)
-		light.set("flicker_amount", 0.10)
-		light.set("sway_pixels", Vector2(1.0, 0.75))
-		light.add_to_group(ROOM_LIGHT_GROUP)
-		add_child(light)

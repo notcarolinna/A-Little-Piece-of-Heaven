@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="6_j4qe7"]
 [ext_resource type="Script" uid="uid://cyylohksduthf" path="res://scripts/lighting/room_occluders.gd" id="7_ylbnp"]
 [ext_resource type="Script" uid="uid://dc7c1qup3d7y4" path="res://scripts/lighting/occlusion_collider.gd" id="8_ydx76"]
-[ext_resource type="PackedScene" path="res://scenes/props/occlusion_collider.tscn" id="9_muloy"]
+[ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="9_muloy"]
 [ext_resource type="PackedScene" path="res://scenes/props/incense_smoke.tscn" id="10_tufhx"]
 [ext_resource type="PackedScene" uid="uid://bh8a6roeymeog" path="res://scenes/player/oliver.tscn" id="11_m0cr1"]
 [ext_resource type="PackedScene" uid="uid://bxrdwq7itltmi" path="res://scenes/player/anna.tscn" id="12_4a0sj"]
@@ -20,16 +20,16 @@
 resource_local_to_scene = true
 shader = ExtResource("2_v73da")
 shader_parameter/source_count = 14
-shader_parameter/source_positions = PackedVector4Array(78, 389, 78, 389, -375, -111, -375, -111, -742, -332, -742, -332, -221, -270, -221, -270, -88, -369, -88, -369, 722, 20, 722, 20, 716, 254, 716, 254, -108, 213, -108, 213, -94, -371, -94, -371, 100, -247, 100, -247, 443, -290, 443, -290, 48, 388.99997, 48, 388.99997, 108, 389, 108, 389, 183, 367, 183, 367, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, -1, 184, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_properties = PackedVector4Array(17.050037, 17.050037, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 17.050037, 17.050037, 6, 1, 17.050037, 17.050037, 6, 1, 17.050037, 17.050037, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_energies = PackedFloat32Array(2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 0, 0)
+shader_parameter/source_positions = PackedVector4Array(-375, -111, -375, -111, -742, -332, -742, -332, -221, -270, -221, -270, -88, -369, -88, -369, 722, 20, 722, 20, 716, 254, 716, 254, -108, 213, -108, 213, -94, -371, -94, -371, 100, -247, 100, -247, 443, -290, 443, -290, 48, 388.99997, 48, 388.99997, 108, 389, 108, 389, 183, 367, 183, 367, 78, 389, 78, 389, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(-1, 184, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 17.050037, 17.050037, 6, 1, 17.050037, 17.050037, 6, 1, 17.050037, 17.050037, 6, 1, 17.050037, 17.050037, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 2.2, 0, 0)
 shader_parameter/receive_furniture_shadows = true
 shader_parameter/caster_count = 2
 shader_parameter/caster_atlas_a = ExtResource("3_vwvhd")
 shader_parameter/caster_atlas_b = ExtResource("4_j4qe7")
 shader_parameter/caster_poses = PackedVector4Array(571, -73, 207.36, 246, 442, 166, 189.44, 288)
-shader_parameter/caster_regions = PackedVector4Array(1152, 1440, 128, 146, 1152, 1440, 128, 146)
+shader_parameter/caster_regions = PackedVector4Array(384, 1440, 128, 146, 384, 1440, 128, 146)
 
 [node name="Living Room" type="Node2D" unique_id=1954643130]
 y_sort_enabled = true
@@ -40,13 +40,6 @@ z_index = -3
 material = SubResource("BackgroundLightReceiver")
 texture = ExtResource("4_u338n")
 script = ExtResource("5_t52v0")
-
-[node name="Luz11" parent="Background" unique_id=1924468617 instance=ExtResource("6_i444m")]
-position = Vector2(78, 389)
-scale = Vector2(0.039177474, 0.039177474)
-color = Color(1, 0.72, 0.46, 1)
-energy = 2.2
-base_energy = 2.2
 
 [node name="Escuridao" type="CanvasModulate" parent="." unique_id=888008780]
 position = Vector2(-5, 0)
@@ -245,12 +238,18 @@ color = Color(1, 0.72, 0.46, 1)
 energy = 2.2
 base_energy = 2.2
 
+[node name="Luz14" parent="." unique_id=1924468617 instance=ExtResource("6_i444m")]
+position = Vector2(78, 389)
+scale = Vector2(0.039177474, 0.039177474)
+color = Color(1, 0.72, 0.46, 1)
+energy = 2.2
+base_energy = 2.2
+
 [node name="ToMainStaircase" parent="." unique_id=147383416 instance=ExtResource("5_vwvhd")]
 position = Vector2(744, -141)
 destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
 destination_marker_id = &"from_living_room"
 source_room_id = &"living_room"
-requires_interaction = null
 collider_size = Vector2(58, 120)
 
 [node name="FromMainStaircase" parent="." unique_id=1640219133 instance=ExtResource("6_j4qe7")]
@@ -276,7 +275,6 @@ position = Vector2(-808, 130)
 destination_scene_path = "res://scenes/levels/first_floor/garden/level.tscn"
 destination_marker_id = &"from_living_room"
 source_room_id = &"living_room"
-requires_interaction = null
 collider_size = Vector2(10, 258.755)
 
 [node name="FromGarden" parent="." unique_id=512662636 instance=ExtResource("6_j4qe7")]
