@@ -18,6 +18,8 @@ config/icon="res://assets/textures/icon.svg"
 [autoload]
 
 GameState="*uid://bfvouk5pkdpcr"
+DialogueManager="*uid://bapb3l4b8jlxb"
+DialogueUi="*uid://dkxi8lmtuglo7"
 
 [display]
 

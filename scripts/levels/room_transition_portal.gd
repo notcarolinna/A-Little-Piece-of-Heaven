@@ -1,3 +1,4 @@
+
 @tool
 extends Area2D
 class_name RoomTransitionPortal
@@ -32,7 +33,10 @@ func _update_collider() -> void:
 	var rectangle := RectangleShape2D.new()
 	rectangle.size = collider_size
 	_collision_shape.shape = rectangle
-	_prompt.position = Vector2(-_prompt.size.x * 0.5, -collider_size.y * 0.5 - _prompt.size.y - 10.0)
+	_prompt.position = Vector2(
+		-_prompt.size.x * 0.5,
+		-collider_size.y * 0.5 - _prompt.size.y - 10.0
+	)
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -58,13 +62,20 @@ func _on_body_exited(body: Node2D) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if DialogueManager.is_active:
+		return
+
 	if not is_instance_valid(_nearby_player) or not event.is_action_pressed(&"interact"):
 		return
+
 	if _start_transition(_nearby_player):
 		get_viewport().set_input_as_handled()
 
 
 func _start_transition(player: CharacterBody2D) -> bool:
+	if DialogueManager.is_active:
+		return false
+
 	if get_tree().has_group(&"active_room_transition"):
 		return false
 
