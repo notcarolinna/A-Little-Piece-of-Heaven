@@ -1,16 +1,32 @@
 [gd_scene format=4 uid="uid://b7yldb4y7j420"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+
 [ext_resource type="Texture2D" uid="uid://bspkj2mcowkxp" path="res://assets/textures/environments/first_floor/main_staircase/main_staircase.png" id="2_background"]
+
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="4_dghg6"]
+
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="5_srlsw"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="7_jtblp"]
+
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Collider.tscn" id="8_dghg6"]
+
 [ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="8_srlsw"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="8_w6cr1"]
+
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="11_w6cr1"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="12_tq7wm"]
+
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="13_tq7wm"]
+
+[ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="12_xliky"]
+
+[ext_resource type="Script" uid="uid://cvxvkhe0n83o3" path="res://scripts/interactions/memory_interactable.gd" id="13_xlplm"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/interactions/amsterdam_photo.webp" id="amsterdam_photo_image"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jtblp"]
 shader = ExtResource("4_dghg6")
@@ -24,6 +40,9 @@ shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("5_srlsw")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
 shader_parameter/caster_regions = PackedVector4Array(1152, 1440, 128, 146, 0, 0, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3gjg"]
+size = Vector2(127, 113.5)
 
 [node name="MainStaircase" unique_id=159776970 instance=ExtResource("1_base")]
 floor_name = "first_floor"
@@ -157,5 +176,24 @@ position = Vector2(-1, -582)
 [node name="Luz" parent="." index="20" unique_id=637158616 instance=ExtResource("13_tq7wm")]
 position = Vector2(417, 19)
 
+[node name="AmsterdamPhotoMemory" parent="." unique_id=1576935617 instance=ExtResource("12_xliky")]
+position = Vector2(-280, 30)
+script = ExtResource("13_xlplm")
+memory_id = &"amsterdam_photo"
+interaction_text = "Observar fotografia"
+required_flag = &"anna_found"
+glow_offset = Vector2(-125, 0)
+glow_scale = 0.8
+prompt_offset = Vector2(-275, 25)
+preview_image = ExtResource("amsterdam_photo_image")
+preview_title = "FOTOGRAFIA DE AMSTERDÃ"
+
+[node name="CollisionShape2D" parent="AmsterdamPhotoMemory" index="0" unique_id=1136025393]
+position = Vector2(-38.5, 12)
+shape = SubResource("RectangleShape2D_k3gjg")
+
 [editable path="Collisions/right_desk/OcclusionCollider2D"]
+
 [editable path="Collisions/left_desk/OcclusionCollider2D"]
+
+[editable path="AmsterdamPhotoMemory"]

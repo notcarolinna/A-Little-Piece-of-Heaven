@@ -88,6 +88,8 @@ var anna_atelier_key_collected: bool = false
 var couple_bed_unlocked: bool = false
 var pumpkin_tortei_unlocked: bool = false
 var amsterdam_photo_unlocked: bool = false
+var amsterdam_painting_unlocked: bool = false
+var freezer_heart_unlocked: bool = false
 var hydrangea_painting_unlocked: bool = false
 var window_bench_unlocked: bool = false
 var sofa_memory_unlocked: bool = false
@@ -101,6 +103,7 @@ var armchair_memory_unlocked: bool = false
 var couple_bed_discussed: bool = false
 var pumpkin_tortei_discussed: bool = false
 var amsterdam_photo_discussed: bool = false
+var amsterdam_painting_discussed: bool = false
 var hydrangea_painting_discussed: bool = false
 var window_bench_discussed: bool = false
 var sofa_memory_discussed: bool = false
@@ -111,12 +114,18 @@ var armchair_memory_discussed: bool = false
 # STATE CONFIGURATION
 # ==================================================
 
-const STATE_VERSION: int = 3
+const STATE_VERSION: int = 4
 
-const ANNA_SAFE_FLAGS = [
+# Both the original demo and the parallel Chapter II build can be imported.
+const OPTIONAL_SAVED_FLAGS = [
 	ANNA_SAFE_DISCOVERED,
 	ANNA_SAFE_OPENED,
 	ANNA_ATELIER_KEY_COLLECTED,
+	&"amsterdam_photo_unlocked",
+	&"amsterdam_photo_discussed",
+	&"amsterdam_painting_unlocked",
+	&"amsterdam_painting_discussed",
+	&"freezer_heart_unlocked",
 ]
 
 const VALID_FLAGS = [
@@ -143,6 +152,8 @@ const VALID_FLAGS = [
 	&"couple_bed_unlocked",
 	&"pumpkin_tortei_unlocked",
 	&"amsterdam_photo_unlocked",
+	&"amsterdam_painting_unlocked",
+	&"freezer_heart_unlocked",
 	&"hydrangea_painting_unlocked",
 	&"window_bench_unlocked",
 	&"sofa_memory_unlocked",
@@ -152,6 +163,7 @@ const VALID_FLAGS = [
 	&"couple_bed_discussed",
 	&"pumpkin_tortei_discussed",
 	&"amsterdam_photo_discussed",
+	&"amsterdam_painting_discussed",
 	&"hydrangea_painting_discussed",
 	&"window_bench_discussed",
 	&"sofa_memory_discussed",
@@ -400,7 +412,7 @@ func export_state() -> Dictionary:
 # ==================================================
 
 func import_state(data: Dictionary) -> bool:
-	if data.get("version", -1) != STATE_VERSION:
+	if data.get("version", -1) not in [3, STATE_VERSION]:
 		push_warning("[GameState] Incompatible state version.")
 		return false
 
@@ -425,8 +437,7 @@ func import_state(data: Dictionary) -> bool:
 	# Validate flags before restoring state.
 	for flag in VALID_FLAGS:
 		if not saved_flags.has(str(flag)):
-			# Older saves begin with the safe undiscovered.
-			if ANNA_SAFE_FLAGS.has(flag):
+			if OPTIONAL_SAVED_FLAGS.has(flag):
 				continue
 			push_warning("[GameState] Missing saved flag.")
 			return false

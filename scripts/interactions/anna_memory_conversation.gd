@@ -4,7 +4,8 @@ const TOPIC_DIALOGUE: StringName = &"anna_memory_topics"
 const MEMORY_DIALOGUES := {
 	&"couple_bed": ["Você ainda lembra de por que escolheu o lado esquerdo da cama?", "Eu gostava de dormir perto da janela. Ainda lembro de você reclamando dos meus pés frios."],
 	&"pumpkin_tortei": ["Achei a receita de tortéi na cozinha. Tinha uma anotação sobre noz-moscada.", "Você dizia que eu usava noz-moscada demais. Mesmo assim, sempre pedia mais um tortéi."],
-	&"amsterdam_photo": ["Eu vi a nossa foto em Amsterdã.", "Aquela chuva em Amsterdã? Eu lembro. Foi por isso que fiz questão de tirar a foto."],
+	&"amsterdam_photo": ["Eu vi a nossa foto em Amsterdã. Você escreveu uma pergunta sobre as flores.", "Eu lembro. Naquele dia, eu só queria que você parasse um pouco para vê-las comigo."],
+	&"amsterdam_painting": ["O quadro de Amsterdã me fez lembrar de quando nos conhecemos.", "À beira do canal? Você perguntou das flores. Depois daquele dia, passou a aparecer por lá de novo."],
 	&"hydrangea_painting": ["As hortênsias daquele quadro sempre me fazem pensar em você.", "Eu gostava de ver as hortênsias mudarem de cor. Você lembrava disso?"],
 	&"window_bench": ["Lembrei de você no banco da janela, esperando que eu chegasse.", "Do banco eu via a rua. Quando reconhecia seus passos, já ia abrir a porta."],
 	&"sofa_memory": ["Lembra das nossas noites de cinema no sofá?", "Ainda quero escolher o próximo filme. Você sempre pegava no sono antes do final."],
