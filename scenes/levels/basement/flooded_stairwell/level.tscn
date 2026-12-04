@@ -1,32 +1,20 @@
 [gd_scene format=4 uid="uid://cefp8ddb51jy0"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
-
 [ext_resource type="Texture2D" uid="uid://cjrjinu1pk3a1" path="res://assets/textures/environments/basement/flooded_stairwell/flooded_stairwell.png" id="2_background"]
-
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_j67so"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
-
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_rrjp4"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
-
 [ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="6_collisions"]
-
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="7_occlusion"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="10_rrjp4"]
+[ext_resource type="Script" uid="uid://b2l6y6upfc68r" path="res://scenes/levels/basement/flooded_stairwell/basement_sequence.gd" id="story_8_epu3f"]
+[ext_resource type="AudioStream" uid="uid://01yjn3ouw6nh" path="res://assets/audio/sfx/basement/basement_heavy_footstep.wav" id="story_8_rrjp4"]
+[ext_resource type="AudioStream" uid="uid://txs4jgrqoc6j" path="res://assets/audio/sfx/basement/basement_door_slam.wav" id="story_9_epu3f"]
+[ext_resource type="AudioStream" uid="uid://dedcdtdutppoj" path="res://assets/audio/sfx/basement/basement_lightbulb_break.wav" id="story_10_1wbsn"]
 
-[ext_resource type="Script" path="res://scenes/levels/basement/flooded_stairwell/basement_sequence.gd" id="story_8_epu3f"]
-
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/basement/basement_heavy_footstep.wav" id="story_8_rrjp4"]
-
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/basement/basement_door_slam.wav" id="story_9_epu3f"]
-
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/basement/basement_lightbulb_break.wav" id="story_10_1wbsn"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_j67so"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t1xgu"]
 shader = ExtResource("3_j67so")
 shader_parameter/source_count = 1
 shader_parameter/source_positions = PackedVector4Array(-238, -520, -238, -520, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -37,7 +25,7 @@ shader_parameter/receive_furniture_shadows = true
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_rrjp4")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 331.776, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(1792, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(0, 0, 128, 146, 0, 0, 0, 0)
 
 [sub_resource type="RectangleShape2D" id="story_RectangleShape2D_1wbsn"]
 size = Vector2(20, 280)
@@ -56,7 +44,7 @@ spawn_position = Vector2(0, 5000)
 camera_zoom = 0.64
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_j67so")
+material = SubResource("ShaderMaterial_t1xgu")
 texture = ExtResource("2_background")
 
 [node name="Oliver" parent="." index="2" unique_id=1657657662]
@@ -87,10 +75,11 @@ position = Vector2(449, 54)
 destination_scene_path = "res://scenes/levels/basement/game_room/level.tscn"
 destination_marker_id = &"from_flooded_stairwell"
 source_room_id = &"flooded_stairwell"
+requires_interaction = true
 collider_size = Vector2(10, 200)
 
 [node name="FromGameRoom" parent="." index="8" unique_id=2076092015 instance=ExtResource("5_arrival")]
-position = Vector2(312, 46)
+position = Vector2(309, 52)
 marker_id = &"from_game_room"
 arrival_from_room_id = &"game_room"
 
@@ -99,6 +88,7 @@ position = Vector2(450, 472)
 destination_scene_path = "res://scenes/levels/basement/gym/level.tscn"
 destination_marker_id = &"from_flooded_stairwell"
 source_room_id = &"flooded_stairwell"
+requires_interaction = true
 collider_size = Vector2(10, 200)
 
 [node name="FromGym" parent="." index="10" unique_id=504626018 instance=ExtResource("5_arrival")]
@@ -166,7 +156,7 @@ position = Vector2(-57.5, 1)
 position = Vector2(-238, -520)
 scale = Vector2(1.6130514, 1.6130513)
 
-[node name="Basement Sequence" type="Node2D" parent="." unique_id=610678174]
+[node name="Basement Sequence" type="Node2D" parent="." index="15" unique_id=610678174]
 script = ExtResource("story_8_epu3f")
 
 [node name="HeavyFootstep" type="AudioStreamPlayer2D" parent="Basement Sequence" index="0" unique_id=1960060228]
@@ -187,7 +177,6 @@ volume_db = -3.0
 [node name="FirstFootstepTrigger" type="Area2D" parent="Basement Sequence" index="3" unique_id=300199067]
 collision_layer = 0
 monitorable = false
-position = Vector2(0, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Basement Sequence/FirstFootstepTrigger" index="0" unique_id=1162395879]
 position = Vector2(291, 55)

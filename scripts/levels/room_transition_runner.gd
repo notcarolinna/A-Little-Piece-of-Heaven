@@ -2,6 +2,8 @@
 extends CanvasLayer
 class_name RoomTransitionRunner
 
+const DEMO_ENDING_SCENE := "res://scenes/ui/demo/demo_ending.tscn"
+
 var destination_scene_path: String
 var destination_room_id: StringName
 var destination_marker_id: StringName
@@ -85,9 +87,39 @@ func run(departing_oliver: CharacterBody2D) -> void:
 		await _finish_reunion_transition(departing_room)
 
 		if is_instance_valid(arriving_oliver):
-			arriving_oliver.set_physics_process(was_moving)
+			await _finish_demo_at_atelier()
+			if is_instance_valid(arriving_oliver):
+				arriving_oliver.set_physics_process(was_moving)
 
 	queue_free()
+
+
+func _finish_demo_at_atelier() -> void:
+	if destination_room_id != &"ritual_room":
+		return
+
+	var lines: Array[Dictionary] = [
+		{"speaker": "Oliver", "text": "Coração, crucifixo, pata de macaco, símbolos ocultistas..."},
+		{"speaker": "Oliver", "text": "Anna..."},
+		{"speaker": "Oliver", "text": "Quem era você?"},
+		{"speaker": "Oliver", "text": "Quem É você?", "auto_advance_after": 1.5},
+	]
+	if not DialogueManager.start_dialogue(&"atelier_arrival_dialogue", lines):
+		return
+
+	await DialogueManager.dialogue_finished
+
+	_cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	await _fade_to(1.0, 1.15)
+
+	var tree := get_tree()
+	var error := tree.change_scene_to_file(DEMO_ENDING_SCENE)
+	if error == OK:
+		await tree.scene_changed
+	else:
+		push_error("Could not open the demo ending: %s" % error_string(error))
+
+	await _fade_to(0.0, 0.8)
 
 
 # ==================================================
@@ -166,7 +198,7 @@ func _place_character_at_arrival(oliver: CharacterBody2D) -> void:
 # FADE
 # ==================================================
 
-func _fade_to(alpha: float) -> void:
+func _fade_to(alpha: float, duration: float = -1.0) -> void:
 	var tween := create_tween().set_trans(
 		Tween.TRANS_SINE
 	).set_ease(
@@ -177,7 +209,7 @@ func _fade_to(alpha: float) -> void:
 		_cover,
 		"color:a",
 		alpha,
-		fade_duration
+		fade_duration if duration < 0.0 else duration
 	)
 
 	await tween.finished

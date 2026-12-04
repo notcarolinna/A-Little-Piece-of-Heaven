@@ -140,6 +140,9 @@ func _can_access_destination() -> bool:
 		)
 		return false
 
+	if source_room_id == &"game_room" and room_id == &"flooded_stairwell":
+		return true
+
 	return GameState.can_access_room(room_id)
 
 

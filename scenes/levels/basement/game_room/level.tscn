@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="story_8_2nm8h"]
 [ext_resource type="Script" uid="uid://c46baw2n7ap25" path="res://scenes/levels/basement/game_room/game_room_blackout.gd" id="story_blackout"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_j8a6f"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ab0ci"]
 shader = ExtResource("3_wmf11")
 shader_parameter/source_count = 3
 shader_parameter/source_positions = PackedVector4Array(172, 83, 172, 83, 797, -255, 797, -255, -542, -362, -542, -362, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -125,7 +125,7 @@ background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_j8a6f")
+material = SubResource("ShaderMaterial_ab0ci")
 texture = ExtResource("2_background")
 
 [node name="Oliver" parent="." index="2" unique_id=1657657662]
@@ -134,21 +134,12 @@ scale = Vector2(1.2, 1.2)
 [node name="Anna" parent="." index="3" unique_id=641112456]
 scale = Vector2(1.2, 1.2)
 
-[node name="ToFloodedStairwell" parent="." index="5" unique_id=134449624 instance=ExtResource("4_portal")]
-position = Vector2(-818, -49)
-scale = Vector2(0.2, 3)
-destination_scene_path = "res://scenes/levels/basement/flooded_stairwell/level.tscn"
-destination_marker_id = &"from_game_room"
-source_room_id = &"game_room"
-requires_interaction = true
-collider_size = Vector2(10, 150)
-
-[node name="FromFloodedStairwell" parent="." index="6" unique_id=6410925 instance=ExtResource("5_arrival")]
-position = Vector2(-747, -45)
+[node name="FromFloodedStairwell" parent="." index="5" unique_id=6410925 instance=ExtResource("5_arrival")]
+position = Vector2(-748, -102)
 marker_id = &"from_flooded_stairwell"
 arrival_from_room_id = &"flooded_stairwell"
 
-[node name="Collisions" type="StaticBody2D" parent="." index="7" unique_id=939618139 node_paths=PackedStringArray("background", "direct_light_blockers")]
+[node name="Collisions" type="StaticBody2D" parent="." index="6" unique_id=939618139 node_paths=PackedStringArray("background", "direct_light_blockers")]
 visible = false
 script = ExtResource("6_collisions")
 background = NodePath("../Background")
@@ -336,7 +327,7 @@ depth_offset = -2
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Collisions/FireplaceHearth/OcclusionCollider2D" index="0" unique_id=768414783]
 polygon = PackedVector2Array(-212, -17, -208.2, -18, -205.8, -22, -198.7, -20.9, -200.9, -24.6, -201, -48.3, -198.1, -52.5, -193.2, -53.8, -190.6, -48.1, -191, -26.8, -192.8, -24.4, -190.2, -26.6, -188.6, -24.8, -189.6, -27.4, -185.4, -28.6, -184.5, -49.6, -187.3, -58.5, -186, -69, -177.5, -72.8, -176, -68.3, -179.1, -62.9, -177.2, -61.1, -178.9, -31.7, -176.6, -27, -170.7, -27.7, -170, -40.2, -167, -41.6, -164, -48.6, -163.5, -61.4, -167.3, -66.9, -163.2, -68.6, -163.3, -74.3, -157.8, -71.1, -156.9, -51.4, -158.9, -49.8, -157.9, -39.4, -159.4, -34.3, -155.9, -23.2, -153.2, -26.7, -150.2, -25.6, -146.3, -29, -147, -38, -145.6, -44.8, -143.2, -45, -141.4, -42, 100.3, -43.3, 106, -38.3, 106.9, 9.5, 102.5, 14.9, 80.4, 13.1, -63.5, 15.1, -167.8, 13.8, -169.6, 16.8, -182.2, 16.9, -184, 13.9, -198.4, 14, -200.2, 18, -202.3, 18, -212.6, 14.2, -211.1, 9.5)
 
-[node name="FireplaceFlames" type="Sprite2D" parent="." index="8" unique_id=1323747077]
+[node name="FireplaceFlames" type="Sprite2D" parent="." index="7" unique_id=1323747077]
 material = SubResource("ShaderMaterial_fireplace")
 position = Vector2(-360, -281)
 texture = ExtResource("2_background")
@@ -344,18 +335,18 @@ centered = false
 region_enabled = true
 region_rect = Rect2(475, 190, 212, 117)
 
-[node name="Luz" parent="." index="9" unique_id=1445415581 instance=ExtResource("10_1v4eq")]
+[node name="Luz" parent="." index="8" unique_id=1445415581 instance=ExtResource("10_1v4eq")]
 position = Vector2(172, 83)
 
-[node name="Luz2" parent="." index="10" unique_id=357673567 instance=ExtResource("10_1v4eq")]
+[node name="Luz2" parent="." index="9" unique_id=357673567 instance=ExtResource("10_1v4eq")]
 visible = false
 position = Vector2(-257, -222)
 scale = Vector2(1.6888787, 1.3258271)
 
-[node name="Luz_Eletrica" parent="." index="11" unique_id=636577814 instance=ExtResource("11_2nm8h")]
+[node name="Luz_Eletrica" parent="." index="10" unique_id=636577814 instance=ExtResource("11_2nm8h")]
 position = Vector2(797, -255)
 
-[node name="Luz3" parent="." index="12" unique_id=867232081 instance=ExtResource("10_1v4eq")]
+[node name="Luz3" parent="." index="11" unique_id=867232081 instance=ExtResource("10_1v4eq")]
 position = Vector2(-542, -362)
 scale = Vector2(0.048253685, 0.048253685)
 energy = 5.24
@@ -364,7 +355,7 @@ base_energy = 2.0
 flicker_amount = 2.0
 sanity_response_time = 0.0
 
-[node name="DrinkBottleInteraction" parent="." index="13" unique_id=1576935617 instance=ExtResource("story_8_2nm8h")]
+[node name="DrinkBottleInteraction" parent="." index="12" unique_id=1576935617 instance=ExtResource("story_8_2nm8h")]
 position = Vector2(60, -179)
 event_id = &"collect_drink_bottle"
 interaction_text = "Beber"
@@ -377,7 +368,7 @@ shape = SubResource("story_RectangleShape2D_qhs71")
 [node name="InteractionGlow" parent="DrinkBottleInteraction" index="1" unique_id=361420723]
 visible = false
 
-[node name="WineCollectionInteraction" parent="." index="14" unique_id=16000918 instance=ExtResource("story_8_2nm8h")]
+[node name="WineCollectionInteraction" parent="." index="13" unique_id=16000918 instance=ExtResource("story_8_2nm8h")]
 position = Vector2(416, -205)
 event_id = &"inspect_wine_collection"
 one_shot = false
@@ -386,7 +377,7 @@ one_shot = false
 position = Vector2(3, 2)
 shape = SubResource("story_RectangleShape2D_qhs71")
 
-[node name="WishTwigInteraction" parent="." index="15" unique_id=446114685 instance=ExtResource("story_8_2nm8h")]
+[node name="WishTwigInteraction" parent="." index="14" unique_id=446114685 instance=ExtResource("story_8_2nm8h")]
 position = Vector2(-480, -174)
 event_id = &"inspect_wish_twig"
 interaction_text = "Examinar"
@@ -398,7 +389,7 @@ blocked_flag = &"wish_made"
 position = Vector2(-7, 4.625)
 shape = SubResource("story_RectangleShape2D_j07ux")
 
-[node name="AnimalHeadsInteraction" parent="." index="16" unique_id=155534380 instance=ExtResource("story_8_2nm8h")]
+[node name="AnimalHeadsInteraction" parent="." index="15" unique_id=155534380 instance=ExtResource("story_8_2nm8h")]
 position = Vector2(-253, -310)
 event_id = &"inspect_animal_heads"
 interaction_text = "Examinar"
@@ -408,7 +399,7 @@ one_shot = false
 position = Vector2(-7, 84.625)
 shape = SubResource("story_RectangleShape2D_26ab3")
 
-[node name="ChessInteraction" parent="." index="17" unique_id=856251037 instance=ExtResource("story_8_2nm8h")]
+[node name="ChessInteraction" parent="." index="16" unique_id=856251037 instance=ExtResource("story_8_2nm8h")]
 position = Vector2(-507, 232)
 event_id = &"inspect_chess"
 interaction_text = "Examinar"
@@ -418,31 +409,32 @@ blocked_flag = &"chess_memory_unlocked"
 position = Vector2(55.75, -30.625)
 shape = SubResource("story_RectangleShape2D_l3v6q")
 
-[node name="MagazineInteraction" parent="." index="18" unique_id=1984105032 instance=ExtResource("magazine_interaction_scene")]
+[node name="MagazineInteraction" parent="." index="17" unique_id=1984105032 instance=ExtResource("magazine_interaction_scene")]
 position = Vector2(-630, 305)
 dialogue_title = "REVISTA DE PASSATEMPOS"
-collider_size = Vector2(100, 148)
+expanded_viewer = true
+collider_offset = Vector2(-90, -105)
+collider_size = Vector2(150, 148)
 pages = Array[ExtResource("interaction_page_script")]([SubResource("MagazineInteractionPage")])
 
-[node name="CollisionShape2D" parent="MagazineInteraction" index="0"]
-position = Vector2(-66, -40)
-
-[node name="Dim" parent="MagazineInteraction/Viewer" index="0"]
-visible = true
-
-[node name="Frame" parent="MagazineInteraction/Viewer" index="1"]
-offset_top = -952.0
-
-[node name="InteractionGlow" type="AnimatedSprite2D" parent="MagazineInteraction" index="3" unique_id=989919867]
+[node name="InteractionGlow" type="AnimatedSprite2D" parent="MagazineInteraction" unique_id=989919867]
 z_index = 10
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_wryh4")
-position = Vector2(-6, -116)
-scale = Vector2(0.65, 0.65)
+position = Vector2(1, -72)
+scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_2py4y")
 animation = &"glow"
-frame_progress = 0.5878314
+autoplay = "glow"
 speed_scale = 0.6
+
+[node name="ToFloodedStairwell" parent="." index="18" unique_id=1503037180 instance=ExtResource("4_portal")]
+position = Vector2(-801, -33)
+destination_scene_path = "res://scenes/levels/basement/flooded_stairwell/level.tscn"
+destination_marker_id = &"from_game_room"
+source_room_id = &"game_room"
+requires_interaction = true
+collider_size = Vector2(26, 170)
 
 [node name="BlackoutSequence" type="Node" parent="." index="19" unique_id=585822616]
 script = ExtResource("story_blackout")
@@ -452,4 +444,3 @@ script = ExtResource("story_blackout")
 [editable path="WishTwigInteraction"]
 [editable path="AnimalHeadsInteraction"]
 [editable path="ChessInteraction"]
-[editable path="MagazineInteraction"]

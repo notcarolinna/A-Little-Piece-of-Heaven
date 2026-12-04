@@ -24,6 +24,8 @@
 
 [ext_resource type="Script" path="res://scenes/levels/second_floor/ensuite_bathroom/reunion_sequence.gd" id="story_8_r1led"]
 
+[ext_resource type="PackedScene" path="res://scenes/player/anna_hospital.tscn" id="12_anna_hospital"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_60x37"]
 shader = ExtResource("3_m3d16")
 shader_parameter/source_count = 3
@@ -51,6 +53,10 @@ texture = ExtResource("2_background")
 scale = Vector2(1.6, 1.6)
 
 [node name="Anna" parent="." index="3" unique_id=641112456]
+visible = false
+
+[node name="AnnaHospital" parent="." instance=ExtResource("12_anna_hospital")]
+position = Vector2(-315, 5000)
 scale = Vector2(1.6, 1.6)
 
 [node name="ToCloset" parent="." index="5" unique_id=2062334117 instance=ExtResource("4_portal")]

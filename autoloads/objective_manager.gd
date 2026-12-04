@@ -31,7 +31,7 @@ func _input(event: InputEvent) -> void:
 	if event.keycode != KEY_O:
 		return
 
-	if DialogueManager.is_active:
+	if DialogueManager.is_active or get_tree().has_group(&"demo_menu"):
 		return
 
 	toggle_objective()

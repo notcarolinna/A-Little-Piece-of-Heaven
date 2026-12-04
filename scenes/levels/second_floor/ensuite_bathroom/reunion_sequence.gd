@@ -9,6 +9,8 @@ const TRUST_EVENT_ID: StringName = &"reunion_privacy"
 var sequence_running: bool = false
 var choice_registered: bool = false
 
+@onready var anna: CharacterBody2D = $"../AnnaHospital"
+
 
 # ==================================================
 # INITIALIZATION
@@ -54,7 +56,6 @@ func _start_reunion() -> void:
 	while DialogueManager.is_active:
 		await get_tree().process_frame
 
-	var anna: CharacterBody2D = $"../Anna"
 	anna.position = Vector2(-315, 100)
 	anna.reset_physics_interpolation()
 	GameState.set_flag(&"anna_found", true)

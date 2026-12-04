@@ -83,7 +83,7 @@ func _input(event: InputEvent) -> void:
 	if not event.pressed or event.echo:
 		return
 
-	if DialogueManager.is_active:
+	if DialogueManager.is_active or get_tree().has_group(&"demo_menu"):
 		return
 
 	if event.keycode == KEY_I:
@@ -472,7 +472,7 @@ func _add_anna_atelier_key() -> bool:
 		"Chave do ateliê",
 		1,
 		"keys",
-		"Uma chave de latão que abre o ateliê de Anna no porão.",
+		"Uma chave antiga de ferro escurecido, com anéis de bronze. Abre o ateliê de Anna no porão.",
 		load(ANNA_ATELIER_KEY_TEXTURE_PATH) as Texture2D
 	)
 
