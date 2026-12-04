@@ -162,8 +162,8 @@ func is_movement_blocked() -> bool:
 	return (
 		DialogueManager.is_active
 		or get_tree().has_group(&"inventory_open")
+		or get_tree().has_group(&"narrative_movement_lock")
 	)
-
 
 func _stop_movement() -> void:
 	velocity = Vector2.ZERO

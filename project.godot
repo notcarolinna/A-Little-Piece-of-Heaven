@@ -23,6 +23,7 @@ DialogueUi="*uid://dkxi8lmtuglo7"
 ObjectiveManager="*uid://c6so3tklsm50p"
 StoryEventManager="*uid://blet7ai7vh1mo"
 InventoryManager="*uid://cwd8wdjtsno0x"
+PrologueController="*uid://checjmyh4g1p4"
 
 [display]
 
