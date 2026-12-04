@@ -27,18 +27,18 @@ shader_parameter/caster_regions = PackedVector4Array(1024, 1440, 128, 146, 0, 0,
 floor_name = "basement"
 room_name = "grand_ritual_chamber"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(0, 355)
+spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_h40hi")
 texture = ExtResource("2_background")
+
 
 [node name="Oliver" parent="." index="2" unique_id=1657657662]
 scale = Vector2(1.1, 1.1)
 
 [node name="Anna" parent="." index="3" unique_id=641112456]
 scale = Vector2(1.1, 1.1)
-
 [node name="ToRitualCorridor" parent="." index="5" unique_id=983891597 instance=ExtResource("4_portal")]
 position = Vector2(0, 394)
 destination_scene_path = "res://scenes/levels/basement/ritual_corridor/level.tscn"

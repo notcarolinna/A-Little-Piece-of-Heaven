@@ -1,15 +1,32 @@
 [gd_scene format=4 uid="uid://bfv2mo162spfd"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+
 [ext_resource type="Texture2D" uid="uid://bb35y2y43j2dp" path="res://assets/textures/environments/second_floor/master_bedroom/master_bedroom.png" id="2_background"]
+
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_0ppeu"]
+
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_nqpua"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
 [ext_resource type="Script" uid="uid://cyylohksduthf" path="res://scripts/lighting/room_occluders.gd" id="6_collisions"]
+
 [ext_resource type="Script" uid="uid://dc7c1qup3d7y4" path="res://scripts/lighting/occlusion_collider.gd" id="7_occlusion"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="9_5yeyg"]
+
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="10_ehrit"]
+
+[ext_resource type="Script" path="res://scripts/interactions/memory_interactable.gd" id="story_8_nqpua"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/Brilho_Bolinha_Spritesheet.png" id="story_9_xabri"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/interactions/interactable.tscn" id="story_interactable"]
+
+[ext_resource type="Script" path="res://scripts/interactions/anna_memory_conversation.gd" id="story_anna_talk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0ppeu"]
 shader = ExtResource("3_0ppeu")
@@ -22,13 +39,89 @@ shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_nqpua")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(128, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1408, 1440, 128, 146, 0, 0, 0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="story_CanvasItemMaterial_0ppeu"]
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_m6nmy"]
+atlas = ExtResource("story_9_xabri")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_enro3"]
+atlas = ExtResource("story_9_xabri")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_lj160"]
+atlas = ExtResource("story_9_xabri")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_1j2hf"]
+atlas = ExtResource("story_9_xabri")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_bprvj"]
+atlas = ExtResource("story_9_xabri")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_w74ft"]
+atlas = ExtResource("story_9_xabri")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_6g17v"]
+atlas = ExtResource("story_9_xabri")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_1gf74"]
+atlas = ExtResource("story_9_xabri")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="story_SpriteFrames_nqpua"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_m6nmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_enro3")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_lj160")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_1j2hf")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_bprvj")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_w74ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_6g17v")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_1gf74")
+}],
+"loop": 1,
+"name": &"glow",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="story_bed_interaction"]
+size = Vector2(112, 150)
+
+[sub_resource type="RectangleShape2D" id="story_shape_window_bench"]
+size = Vector2(115, 85)
+
+[sub_resource type="RectangleShape2D" id="story_anna_reach"]
+size = Vector2(190, 122)
 
 [node name="MasterBedroom" unique_id=1362765309 instance=ExtResource("1_base")]
 floor_name = "second_floor"
 room_name = "master_bedroom"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(319.5, 327.5)
+spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_0ppeu")
@@ -41,22 +134,24 @@ scale = Vector2(1.4, 1.4)
 scale = Vector2(1.4, 1.4)
 
 [node name="ToUpperHall" parent="." index="5" unique_id=291235647 instance=ExtResource("4_portal")]
-position = Vector2(845, 339)
+position = Vector2(777, 406)
 destination_scene_path = "res://scenes/levels/second_floor/upper_hall/level.tscn"
 destination_marker_id = &"from_master_bedroom"
 source_room_id = &"master_bedroom"
+requires_interaction = true
 collider_size = Vector2(10, 150)
 
 [node name="FromUpperHall" parent="." index="6" unique_id=921605645 instance=ExtResource("5_arrival")]
-position = Vector2(697, 416)
+position = Vector2(624, 392)
 marker_id = &"from_upper_hall"
 arrival_from_room_id = &"upper_hall"
 
 [node name="ToCloset" parent="." index="7" unique_id=1879788756 instance=ExtResource("4_portal")]
-position = Vector2(-843, 336)
+position = Vector2(-792, 342)
 destination_scene_path = "res://scenes/levels/second_floor/closet/level.tscn"
 destination_marker_id = &"from_master_bedroom"
 source_room_id = &"master_bedroom"
+requires_interaction = true
 collider_size = Vector2(10, 150)
 
 [node name="FromCloset" parent="." index="8" unique_id=574380041 instance=ExtResource("5_arrival")]
@@ -65,7 +160,6 @@ marker_id = &"from_closet"
 arrival_from_room_id = &"closet"
 
 [node name="Collisions" type="StaticBody2D" parent="." index="9" unique_id=1461797537 node_paths=PackedStringArray("background", "direct_light_blockers")]
-visible = false
 script = ExtResource("6_collisions")
 background = NodePath("../Background")
 direct_light_blockers = [NodePath("Wall_Up"), NodePath("Wall_Left"), NodePath("Wall_Right"), NodePath("Wall_Bottom")]
@@ -108,7 +202,7 @@ polygon = PackedVector2Array(213.225, -48, 210.9, -44.9, 216.2, -29.2, 216.4, -1
 
 [node name="BedBench" type="CollisionPolygon2D" parent="Collisions" index="5" unique_id=1548803502]
 position = Vector2(-26.5, 367.5)
-polygon = PackedVector2Array(-184, -28, 180, -28, 180, 30, 170, 32, 168, -2, -172, -2, -172, 30, -184, 32)
+polygon = PackedVector2Array(-184, -28, 180, -28, 180, 19, 170, 21, 168, -2, -172, -2, -172, 19, -184, 21)
 
 [node name="OcclusionCollider2D" type="Area2D" parent="Collisions/BedBench" index="0" unique_id=1657728925]
 collision_layer = 0
@@ -243,3 +337,59 @@ position = Vector2(786, -179)
 
 [node name="Luz" parent="." index="13" unique_id=2138607184 instance=ExtResource("10_ehrit")]
 position = Vector2(-75, -383)
+
+[node name="BedMemory" type="Area2D" parent="." unique_id=1842752445]
+collision_layer = 0
+script = ExtResource("story_8_nqpua")
+memory_id = &"couple_bed"
+monologue = "Ela sempre dormia do lado esquerdo.
+Dizia que gostava de ficar perto da janela.
+Tinha o pé constantemente gelado.
+Fazia questão de encostá-lo em mim quando entrava debaixo das cobertas.
+Reclamava quando eu chegava tarde e acabava acordando-a.
+Mas, quando eu viajava a trabalho, dizia que não conseguia dormir direito.
+Engraçado como a gente acaba sentindo falta até das pequenas inconveniências."
+interaction_text = "Observar cama"
+required_flag = &"anna_found"
+blocked_flag = &"couple_bed_unlocked"
+glow_offset = Vector2(-260, 150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BedMemory" index="0" unique_id=1205053416]
+position = Vector2(228, 172)
+shape = SubResource("story_bed_interaction")
+
+[node name="InteractionGlow" type="AnimatedSprite2D" parent="BedMemory" index="1" unique_id=1984323288]
+z_index = 10
+texture_filter = 1
+material = SubResource("story_CanvasItemMaterial_0ppeu")
+position = Vector2(-261, 205)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("story_SpriteFrames_nqpua")
+animation = &"glow"
+speed_scale = 0.6
+
+[node name="AnnaMemoryConversation" parent="." instance=ExtResource("story_interactable")]
+position = Vector2(378, 285)
+script = ExtResource("story_anna_talk")
+room_id = &"master_bedroom"
+interaction_text = "Conversar com Anna"
+show_glow = false
+one_shot = false
+
+[node name="WindowBenchMemory" parent="." instance=ExtResource("story_interactable")]
+position = Vector2(-405, 128)
+script = ExtResource("story_8_nqpua")
+memory_id = &"window_bench"
+interaction_text = "Observar banco"
+monologue = "Ela esperava por mim perto da janela. Da rua, eu conseguia ver quando ainda estava acordada."
+glow_scale = 0.8
+
+[node name="CollisionShape2D" parent="WindowBenchMemory" index="0" unique_id=1136025393]
+shape = SubResource("story_shape_window_bench")
+
+[node name="CollisionShape2D" parent="AnnaMemoryConversation" index="0" unique_id=1136025393]
+shape = SubResource("story_anna_reach")
+
+[editable path="WindowBenchMemory"]
+
+[editable path="AnnaMemoryConversation"]

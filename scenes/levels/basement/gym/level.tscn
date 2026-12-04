@@ -26,13 +26,13 @@ shader_parameter/receive_furniture_shadows = true
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_w7uj6")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(128, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(896, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="Gym" unique_id=944855826 instance=ExtResource("1_base")]
 floor_name = "basement"
 room_name = "gym"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(0, 355)
+spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_s2vva")
@@ -49,6 +49,7 @@ position = Vector2(-795, 2)
 destination_scene_path = "res://scenes/levels/basement/flooded_stairwell/level.tscn"
 destination_marker_id = &"from_gym"
 source_room_id = &"gym"
+requires_interaction = true
 collider_size = Vector2(10, 150)
 
 [node name="FromFloodedStairwell" parent="." index="6" unique_id=113008623 instance=ExtResource("5_arrival")]

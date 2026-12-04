@@ -1,19 +1,36 @@
 [gd_scene format=4 uid="uid://dyf50rmp7exfj"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+
 [ext_resource type="Texture2D" uid="uid://b1w2t2ct6k2m8" path="res://assets/textures/environments/second_floor/closet/closet.png" id="2_background"]
+
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_lfboj"]
+
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_35mi7"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
 [ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="6_collisions"]
+
 [ext_resource type="Script" uid="uid://dc7c1qup3d7y4" path="res://scripts/lighting/occlusion_collider.gd" id="7_occlusion"]
+
 [ext_resource type="Texture2D" uid="uid://b1lg3ph5tbbp4" path="res://assets/textures/environments/second_floor/closet/left_plant_occlusion.png" id="8_plant_occlusion"]
+
 [ext_resource type="Texture2D" uid="uid://c46s5kmx5w08m" path="res://assets/textures/environments/second_floor/closet/floor_lantern_occlusion.png" id="9_lantern_occlusion"]
+
 [ext_resource type="Texture2D" uid="uid://hkklv4e7s7tw" path="res://assets/textures/environments/second_floor/closet/bench_occlusion.png" id="10_bench_occlusion"]
+
 [ext_resource type="Texture2D" uid="uid://bmgmvt4ubdeax" path="res://assets/textures/environments/second_floor/closet/pouf_occlusion.png" id="11_pouf_occlusion"]
+
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="13_so2ol"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="14_1jvbm"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/second_floor/shower.mp3" id="story_8_x8d1w"]
+
+[ext_resource type="Script" path="res://scenes/levels/second_floor/closet/shower_audio.gd" id="story_9_kr64g"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lfboj"]
 shader = ExtResource("3_lfboj")
@@ -26,13 +43,13 @@ shader_parameter/receive_furniture_shadows = true
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_35mi7")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 331.776, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(768, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1152, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="Closet" unique_id=1336390335 instance=ExtResource("1_base")]
 floor_name = "second_floor"
 room_name = "closet"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(0, 355)
+spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_lfboj")
@@ -173,3 +190,8 @@ position = Vector2(355, -373)
 
 [node name="Luz_Eletrica3" parent="." index="14" unique_id=1481310293 instance=ExtResource("14_1jvbm")]
 position = Vector2(569, -309)
+
+[node name="ShowerAudio" type="AudioStreamPlayer" parent="." unique_id=2116302240]
+stream = ExtResource("story_8_x8d1w")
+volume_db = -18.0
+script = ExtResource("story_9_kr64g")

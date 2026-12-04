@@ -1,26 +1,52 @@
 [gd_scene format=4 uid="uid://d05ajenp1yl6i"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+
 [ext_resource type="Texture2D" uid="uid://da1frkxb5xqww" path="res://assets/textures/environments/first_floor/dining_room/dining_room.png" id="2_background"]
+
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_pib7g"]
+
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_i2ywa"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="10_u3mh8"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="11_3b2co"]
+
 [ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="12_collisions"]
+
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="13_occlusion"]
+
 [ext_resource type="Script" uid="uid://bd80i1gfgaei" path="res://scripts/lighting/editor_geometry_guides.gd" id="14_geometry_guides"]
+
 [ext_resource type="Texture2D" uid="uid://c8ydirc2v5qhn" path="res://assets/textures/environments/first_floor/dining_room/dining_table_cutout.png" id="16_table_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://oshm5afj1al4" path="res://assets/textures/environments/first_floor/dining_room/back_left_chair_cutout.png" id="17_back_left_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://d15x4vic3sn8v" path="res://assets/textures/environments/first_floor/dining_room/back_right_chair_cutout.png" id="18_back_right_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://du0po2s5727fd" path="res://assets/textures/environments/first_floor/dining_room/left_chair_cutout.png" id="19_left_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://78kflpi52s5t" path="res://assets/textures/environments/first_floor/dining_room/right_chair_cutout.png" id="20_right_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://tv3g346s6etq" path="res://assets/textures/environments/first_floor/dining_room/front_left_chair_cutout.png" id="21_front_left_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://cu7xrhkw53n4y" path="res://assets/textures/environments/first_floor/dining_room/front_right_chair_cutout.png" id="22_front_right_chair_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://b7bdy8dkwvwy0" path="res://assets/textures/environments/first_floor/dining_room/left_plant_foliage_cutout.png" id="23_left_plant_foliage_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://djimna3m0jvnd" path="res://assets/textures/environments/first_floor/dining_room/right_plant_foliage_cutout.png" id="25_right_plant_foliage_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://dbc1thmodo8n1" path="res://assets/textures/environments/first_floor/dining_room/right_plant_pot_cutout.png" id="26_right_plant_pot_cutout"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/interactions/interactable.tscn" id="story_8_sueuw"]
+
+[ext_resource type="Script" path="res://scripts/interactions/anna_memory_conversation.gd" id="story_anna_talk"]
+
+[ext_resource type="Script" path="res://scripts/interactions/memory_interactable.gd" id="story_memory"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0n0hq"]
 shader = ExtResource("3_pib7g")
@@ -35,11 +61,20 @@ shader_parameter/caster_atlas_a = ExtResource("4_i2ywa")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 269.568, 246, 0, 0, 0, 0)
 shader_parameter/caster_regions = PackedVector4Array(1664, 1440, 128, 146, 0, 0, 0, 0)
 
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_ygamh"]
+size = Vector2(220, 217.5)
+
+[sub_resource type="RectangleShape2D" id="story_shape_hydrangea_painting"]
+size = Vector2(102, 78)
+
+[sub_resource type="RectangleShape2D" id="story_anna_reach"]
+size = Vector2(190, 122)
+
 [node name="DiningRoom" unique_id=594796807 instance=ExtResource("1_base")]
 floor_name = "first_floor"
 room_name = "dining_room"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(0, 365)
+spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_0n0hq")
@@ -64,7 +99,7 @@ marker_id = &"from_living_room"
 arrival_from_room_id = &"living_room"
 
 [node name="ToMainStaircase" parent="." index="7" unique_id=1221914331 instance=ExtResource("4_portal")]
-position = Vector2(821, 46)
+position = Vector2(780, 46)
 destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
 destination_marker_id = &"from_dining_room"
 source_room_id = &"dining_room"
@@ -244,3 +279,44 @@ depth_offset = -1.0
 z_index = 100
 script = ExtResource("14_geometry_guides")
 wall_junction = PackedVector2Array(-807, -121.5, 835, -121.5)
+
+[node name="DrinkCabinetInteraction" parent="." unique_id=1576935617 instance=ExtResource("story_8_sueuw")]
+position = Vector2(-494, -90)
+event_id = &"inspect_drink_cabinet"
+interaction_text = "Examinar"
+blocked_flag = &"drink_cabinet_inspected"
+glow_scale = 1.0
+glow_speed = 0.8
+required_flag = &"phone_call_received"
+
+[node name="CollisionShape2D" parent="DrinkCabinetInteraction" index="0" unique_id=1136025393]
+position = Vector2(0, 0)
+shape = SubResource("story_RectangleShape2D_ygamh")
+
+[node name="AnnaMemoryConversation" parent="." instance=ExtResource("story_8_sueuw")]
+position = Vector2(-313, 253)
+script = ExtResource("story_anna_talk")
+room_id = &"dining_room"
+interaction_text = "Conversar com Anna"
+show_glow = false
+one_shot = false
+
+[node name="HydrangeaPaintingMemory" parent="." instance=ExtResource("story_8_sueuw")]
+position = Vector2(-64, -80)
+script = ExtResource("story_memory")
+memory_id = &"hydrangea_painting"
+interaction_text = "Observar quadro"
+monologue = "Hortênsias. Eram as flores favoritas da Anna. Ela sempre reparava quando começavam a florescer."
+glow_scale = 0.8
+
+[node name="CollisionShape2D" parent="HydrangeaPaintingMemory" index="0" unique_id=1136025393]
+shape = SubResource("story_shape_hydrangea_painting")
+
+[node name="CollisionShape2D" parent="AnnaMemoryConversation" index="0" unique_id=1136025393]
+shape = SubResource("story_anna_reach")
+
+[editable path="DrinkCabinetInteraction"]
+
+[editable path="HydrangeaPaintingMemory"]
+
+[editable path="AnnaMemoryConversation"]
