@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="story_8_2nm8h"]
 [ext_resource type="Script" uid="uid://c46baw2n7ap25" path="res://scenes/levels/basement/game_room/game_room_blackout.gd" id="story_blackout"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_j8a6f"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ab0ci"]
 shader = ExtResource("3_wmf11")
 shader_parameter/source_count = 3
 shader_parameter/source_positions = PackedVector4Array(172, 83, 172, 83, 797, -255, 797, -255, -542, -362, -542, -362, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -125,7 +125,7 @@ background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_j8a6f")
+material = SubResource("ShaderMaterial_ab0ci")
 texture = ExtResource("2_background")
 
 [node name="Oliver" parent="." index="2" unique_id=1657657662]
@@ -135,13 +135,23 @@ scale = Vector2(1.2, 1.2)
 scale = Vector2(1.2, 1.2)
 
 [node name="ToFloodedStairwell" parent="." index="5" unique_id=134449624 instance=ExtResource("4_portal")]
-position = Vector2(-818, -49)
-scale = Vector2(0.2, 3)
+position = Vector2(-781, -51)
 destination_scene_path = "res://scenes/levels/basement/flooded_stairwell/level.tscn"
 destination_marker_id = &"from_game_room"
 source_room_id = &"game_room"
 requires_interaction = true
 collider_size = Vector2(10, 150)
+
+[node name="CollisionShape2D" parent="ToFloodedStairwell" index="0"]
+position = Vector2(-26, -25)
+scale = Vector2(0.1, 3)
+
+[node name="InteractionPrompt" parent="ToFloodedStairwell" index="1"]
+visible = true
+
+[node name="Key" parent="ToFloodedStairwell/InteractionPrompt" index="0"]
+layout_mode = 1
+anchors_preset = 15
 
 [node name="FromFloodedStairwell" parent="." index="6" unique_id=6410925 instance=ExtResource("5_arrival")]
 position = Vector2(-747, -45)
@@ -425,13 +435,98 @@ collider_size = Vector2(100, 148)
 pages = Array[ExtResource("interaction_page_script")]([SubResource("MagazineInteractionPage")])
 
 [node name="CollisionShape2D" parent="MagazineInteraction" index="0"]
-position = Vector2(-66, -40)
+position = Vector2(-63, -102)
+scale = Vector2(2.5, 3.5)
+
+[node name="Key" parent="MagazineInteraction/Prompt" index="0"]
+layout_mode = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 
 [node name="Dim" parent="MagazineInteraction/Viewer" index="0"]
 visible = true
 
 [node name="Frame" parent="MagazineInteraction/Viewer" index="1"]
+anchors_preset = -1
 offset_top = -952.0
+
+[node name="InnerTrim" parent="MagazineInteraction/Viewer/Frame" index="0"]
+layout_mode = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="TitlePlate" parent="MagazineInteraction/Viewer/Frame" index="1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 230.0
+offset_bottom = 48.0
+
+[node name="Title" parent="MagazineInteraction/Viewer/Frame/TitlePlate" index="0"]
+layout_mode = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+
+[node name="HeaderDiamondLeft" parent="MagazineInteraction/Viewer/Frame" index="2"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 27.0
+offset_bottom = 27.0
+
+[node name="HeaderDiamondRight" parent="MagazineInteraction/Viewer/Frame" index="3"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 27.0
+offset_bottom = 27.0
+
+[node name="Content" parent="MagazineInteraction/Viewer/Frame" index="4"]
+layout_mode = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Previous" parent="MagazineInteraction/Viewer/Frame" index="5"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 40.0
+offset_bottom = 46.0
+
+[node name="Next" parent="MagazineInteraction/Viewer/Frame" index="6"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 40.0
+offset_bottom = 46.0
+
+[node name="Counter" parent="MagazineInteraction/Viewer/Frame" index="7"]
+layout_mode = 0
+anchor_right = 0.0
+offset_top = 0.0
+offset_right = 1.0
+offset_bottom = 24.0
+
+[node name="Close" parent="MagazineInteraction/Viewer/Frame" index="8"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 34.0
+offset_bottom = 34.0
 
 [node name="InteractionGlow" type="AnimatedSprite2D" parent="MagazineInteraction" index="3" unique_id=989919867]
 z_index = 10
@@ -441,12 +536,13 @@ position = Vector2(-6, -116)
 scale = Vector2(0.65, 0.65)
 sprite_frames = SubResource("SpriteFrames_2py4y")
 animation = &"glow"
-frame_progress = 0.5878314
+frame_progress = 0.7140799
 speed_scale = 0.6
 
 [node name="BlackoutSequence" type="Node" parent="." index="19" unique_id=585822616]
 script = ExtResource("story_blackout")
 
+[editable path="ToFloodedStairwell"]
 [editable path="DrinkBottleInteraction"]
 [editable path="WineCollectionInteraction"]
 [editable path="WishTwigInteraction"]

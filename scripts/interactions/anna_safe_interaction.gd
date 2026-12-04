@@ -13,7 +13,7 @@ var _entered_code := ""
 @onready var _lock_panel: Control = %LockPanel
 @onready var _display: Label = %Display
 @onready var _keypad: GridContainer = %Keypad
-@onready var _atelier_key: Button = %AtelierKey
+@onready var _atelier_key: TextureButton = %AtelierKey
 @onready var _close_button: Button = %CloseSafe
 
 
