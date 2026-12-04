@@ -50,17 +50,28 @@ func _spawn_characters_at_room_entry() -> void:
 func _create_room_bounds() -> void:
 	if background_texture == null:
 		return
-	var size := background_texture.get_size()
-	var half := size * 0.5
+	var background: Sprite2D = $Background
+	var background_rect := background.get_rect()
+	var background_to_room := global_transform.affine_inverse() * background.global_transform
+	var corners := PackedVector2Array([
+		background_to_room * background_rect.position,
+		background_to_room * Vector2(background_rect.end.x, background_rect.position.y),
+		background_to_room * background_rect.end,
+		background_to_room * Vector2(background_rect.position.x, background_rect.end.y),
+	])
+	var bounds := Rect2(corners[0], Vector2.ZERO)
+	for corner in corners:
+		bounds = bounds.expand(corner)
+	var center := bounds.get_center()
 	var body := StaticBody2D.new()
 	body.name = "RoomBounds"
 	body.collision_layer = 1
 	body.collision_mask = 1
 	add_child(body)
-	_add_wall(body, "North", Vector2(0.0, -half.y), Vector2(size.x, 32.0))
-	_add_wall(body, "South", Vector2(0.0, half.y), Vector2(size.x, 32.0))
-	_add_wall(body, "West", Vector2(-half.x, 0.0), Vector2(32.0, size.y))
-	_add_wall(body, "East", Vector2(half.x, 0.0), Vector2(32.0, size.y))
+	_add_wall(body, "North", Vector2(center.x, bounds.position.y), Vector2(bounds.size.x, 32.0))
+	_add_wall(body, "South", Vector2(center.x, bounds.end.y), Vector2(bounds.size.x, 32.0))
+	_add_wall(body, "West", Vector2(bounds.position.x, center.y), Vector2(32.0, bounds.size.y))
+	_add_wall(body, "East", Vector2(bounds.end.x, center.y), Vector2(32.0, bounds.size.y))
 
 
 func _add_wall(body: StaticBody2D, wall_name: String, wall_position: Vector2, wall_size: Vector2) -> void:

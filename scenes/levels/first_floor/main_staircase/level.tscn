@@ -14,22 +14,22 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jtblp"]
 shader = ExtResource("4_dghg6")
-shader_parameter/source_count = 3
-shader_parameter/source_positions = PackedVector4Array(442, -60, 442, -60, -1, -582, -1, -582, 417, 19, 417, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_count = 2
+shader_parameter/source_positions = PackedVector4Array(442, -60, 442, -60, 417, 19, 417, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("5_srlsw")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(896, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1152, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="MainStaircase" unique_id=159776970 instance=ExtResource("1_base")]
 floor_name = "first_floor"
 room_name = "main_staircase"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(0, 500)
+spawn_position = Vector2(0, 5000)
 camera_zoom = 0.7
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
@@ -43,10 +43,11 @@ scale = Vector2(1.4, 1.4)
 scale = Vector2(1.4, 1.4)
 
 [node name="ToLivingRoom" parent="." index="5" unique_id=857456816 instance=ExtResource("8_w6cr1")]
-position = Vector2(-492, 408)
+position = Vector2(-465, 408)
 destination_scene_path = "res://scenes/levels/first_floor/living_room/level.tscn"
 destination_marker_id = &"from_main_staircase"
 source_room_id = &"main_staircase"
+requires_interaction = true
 collider_size = Vector2(10, 120)
 
 [node name="FromLivingRoom" parent="." index="6" unique_id=1369103256 instance=ExtResource("7_jtblp")]
@@ -59,6 +60,7 @@ position = Vector2(-488, -208)
 destination_scene_path = "res://scenes/levels/first_floor/dining_room/level.tscn"
 destination_marker_id = &"from_main_staircase"
 source_room_id = &"main_staircase"
+requires_interaction = true
 collider_size = Vector2(10, 130)
 
 [node name="FromDiningRoom" parent="." index="8" unique_id=133725030 instance=ExtResource("7_jtblp")]
@@ -71,6 +73,7 @@ position = Vector2(490, -205)
 destination_scene_path = "res://scenes/levels/first_floor/kitchen/level.tscn"
 destination_marker_id = &"from_main_staircase"
 source_room_id = &"main_staircase"
+requires_interaction = true
 collider_size = Vector2(10, 130)
 
 [node name="FromKitchen" parent="." index="10" unique_id=1873713815 instance=ExtResource("7_jtblp")]
@@ -80,9 +83,10 @@ arrival_from_room_id = &"kitchen"
 
 [node name="ToGarageWorkshop" parent="." index="11" unique_id=2077083160 instance=ExtResource("8_w6cr1")]
 position = Vector2(488, 384)
-destination_scene_path = "res://scenes/levels/basement/garage_workshop/level.tscn"
+destination_scene_path = "res://scenes/levels/first_floor/garage_workshop/level.tscn"
 destination_marker_id = &"from_main_staircase"
 source_room_id = &"main_staircase"
+requires_interaction = true
 collider_size = Vector2(10, 160)
 
 [node name="FromGarageWorkshop" parent="." index="12" unique_id=138493211 instance=ExtResource("7_jtblp")]
@@ -95,6 +99,7 @@ position = Vector2(-235, -472)
 destination_scene_path = "res://scenes/levels/second_floor/upper_hall/level.tscn"
 destination_marker_id = &"from_main_staircase"
 source_room_id = &"main_staircase"
+requires_interaction = true
 collider_size = Vector2(250, 10)
 
 [node name="FromUpperHall" parent="." index="14" unique_id=2034937795 instance=ExtResource("7_jtblp")]
@@ -103,10 +108,11 @@ marker_id = &"from_upper_hall"
 arrival_from_room_id = &"upper_hall"
 
 [node name="ToFloodedStairwell" parent="." index="15" unique_id=1961327446 instance=ExtResource("8_w6cr1")]
-position = Vector2(97, -545)
+position = Vector2(142, -545)
 destination_scene_path = "res://scenes/levels/basement/flooded_stairwell/level.tscn"
 destination_marker_id = &"from_main_staircase"
 source_room_id = &"main_staircase"
+requires_interaction = true
 collider_size = Vector2(10, 50)
 
 [node name="FromFloodedStairwell" parent="." index="16" unique_id=169600604 instance=ExtResource("7_jtblp")]
@@ -129,7 +135,7 @@ polygon = PackedVector2Array(-15, -19.5, -15.8, -32.9, -13.8, -44.6, -0.3, -58.8
 [node name="walls" parent="Collisions" index="1" unique_id=2126019911 instance=ExtResource("8_dghg6")]
 position = Vector2(-498.69006, 9.499836)
 scale = Vector2(0.13523403, 15.722656)
-polygon = PackedVector2Array(-91.026855, -49.450924, 79.04883, -49.387318, 4353.121, -49.323715, 7481.0317, -49.260113, 7473.637, -23.183096, 7473.637, 48.242496, 7333.14, 48.242496, 79.04883, 48.242496, 79.04883, 47.224854, 7333.14, 47.206543, 7333.14, -23.246698, 6534.5244, -23.183096, 6534.5244, -22.483469, 6312.6865, -22.547071, 6305.292, -23.56471, 5780.2764, -34.949554, 4397.4883, -34.949554, 4419.6724, -33.613903, 4464.0396, -32.087444, 4427.067, -22.674276, 3983.3914, -22.674276, 3835.4998, -22.101854, 3665.424, -22.165457, 3526.288, -22.63413, 2999.9111, -22.610674, 2999.9111, -31.387815, 922.03174, -31.451418, 914.6372, -30.115767, 870.2698, -28.65291, 885.05884, -27.062847, 855.48047, -25.727196, 855.48047, -24.137133, 825.9021, -22.610674, 604.06445, -22.610674, 604.06445, -23.246698, 79.30383, -23.290375, 79.04883, 48.242496, -91.026855, 48.17889)
+polygon = PackedVector2Array(-91.026855, -49.450924, 79.04883, -49.387318, 4353.121, -49.323715, 7481.0317, -49.260113, 7473.637, -23.183096, 7473.637, 48.242496, 7333.14, 48.242496, 79.04883, 48.242496, 79.04883, 47.224854, 7333.14, 47.206543, 7333.14, -23.246698, 6534.5244, -23.183096, 6534.5244, -22.483469, 6312.6865, -22.547071, 6305.292, -23.56471, 5780.2764, -34.949554, 5758.093, -36.79403, 4397.4883, -36.921234, 4397.4883, -34.949554, 4419.6724, -33.613903, 4464.0396, -32.087444, 4427.067, -22.674276, 3983.3914, -22.674276, 3835.4998, -22.101854, 3665.424, -22.165457, 3526.288, -22.63413, 2999.9111, -22.610674, 2999.9111, -31.387815, 922.03174, -31.451418, 914.6372, -30.115767, 870.2698, -28.65291, 885.05884, -27.062847, 855.48047, -25.727196, 855.48047, -24.137133, 825.9021, -22.610674, 604.06445, -22.610674, 604.06445, -23.246698, 79.30383, -23.290375, 79.04883, 48.242496, -91.026855, 48.17889)
 
 [node name="left_desk" parent="Collisions" index="2" unique_id=1427218607 instance=ExtResource("8_dghg6")]
 position = Vector2(-407, 280)
@@ -145,6 +151,7 @@ polygon = PackedVector2Array(-80, -8, -78, -11, -73, -15, -59.618546, -15.000002
 position = Vector2(442, -60)
 
 [node name="Luz_Eletrica2" parent="." index="19" unique_id=1168112164 instance=ExtResource("12_tq7wm")]
+visible = false
 position = Vector2(-1, -582)
 
 [node name="Luz" parent="." index="20" unique_id=637158616 instance=ExtResource("13_tq7wm")]

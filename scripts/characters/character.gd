@@ -50,6 +50,13 @@ func _physics_process(delta: float) -> void:
 		return
 	if not controllable:
 		return
+	if DialogueManager.is_active or get_tree().has_group(&"inventory_open") \
+			or get_tree().has_group(&"narrative_movement_lock") \
+			or get_tree().has_group(&"interaction_viewer_open"):
+		velocity = Vector2.ZERO
+		sprite.speed_scale = 1.0
+		sprite.play("idle")
+		return
 
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed

@@ -1,20 +1,40 @@
 [gd_scene format=4 uid="uid://dnd5gt80jxaq4"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+
 [ext_resource type="Texture2D" uid="uid://did4y7qyaimaa" path="res://assets/textures/environments/first_floor/garden/garden.png" id="2_background"]
+
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_pqedg"]
+
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_2fwk3"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
 [ext_resource type="Script" uid="uid://cyylohksduthf" path="res://scripts/lighting/room_occluders.gd" id="6_collisions"]
+
 [ext_resource type="Script" uid="uid://dc7c1qup3d7y4" path="res://scripts/lighting/occlusion_collider.gd" id="7_occlusion"]
+
 [ext_resource type="Texture2D" uid="uid://dycac1fuwh1ad" path="res://assets/textures/environments/first_floor/garden/tomato_planter_cutout.png" id="8_tomato_cutout"]
+
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="9_2fwk3"]
+
 [ext_resource type="Texture2D" uid="uid://b6jyh826d1psr" path="res://assets/textures/environments/first_floor/garden/potting_bench_cutout.png" id="9_bench_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://c3kjr3cagmduf" path="res://assets/textures/environments/first_floor/garden/potting_bench_side_pot_cutout.png" id="10_side_pot_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://dcoswvpwpsrxa" path="res://assets/textures/environments/first_floor/garden/vegetable_planter_back_cutout.png" id="11_back_planter_cutout"]
+
 [ext_resource type="Texture2D" uid="uid://c6wvbp3ih66d0" path="res://assets/textures/environments/first_floor/garden/vegetable_planter_front_cutout.png" id="12_front_planter_cutout"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="15_mtw8e"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/noah.tscn" id="16_noah"]
+
+[ext_resource type="Script" path="res://scenes/levels/first_floor/garden/prologue_trigger.gd" id="story_8_i3wba"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/first_floor/crickets.mp3" id="story_9_pqedg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mtw8e"]
 shader = ExtResource("3_pqedg")
@@ -27,13 +47,13 @@ shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_2fwk3")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(1408, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1280, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="Garden" unique_id=1909726012 instance=ExtResource("1_base")]
 floor_name = "first_floor"
 room_name = "garden"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(-96, 321.5)
+spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_mtw8e")
@@ -599,5 +619,15 @@ position = Vector2(705, 29)
 
 [node name="Luz_Eletrica15" parent="." index="22" unique_id=2099571297 instance=ExtResource("15_mtw8e")]
 position = Vector2(-474, -162)
+
+[node name="Noah" parent="." instance=ExtResource("16_noah")]
+position = Vector2(-240, 100)
+
+[node name="PrologueTrigger" type="Node" parent="." unique_id=517877186]
+script = ExtResource("story_8_i3wba")
+
+[node name="CricketsAudio" type="AudioStreamPlayer" parent="." unique_id=1711089859]
+stream = ExtResource("story_9_pqedg")
+autoplay = true
 
 [editable path="Collisions/Wall_Front/OcclusionCollider2D"]

@@ -23,13 +23,13 @@ shader_parameter/receive_furniture_shadows = true
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_jkl31")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 373.248, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(1664, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(512, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="HiddenArchive" unique_id=917600562 instance=ExtResource("1_base")]
 floor_name = "second_floor"
 room_name = "hidden_archive"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(0, 350)
+spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_5qkue")
@@ -42,10 +42,11 @@ scale = Vector2(1.8, 1.8)
 scale = Vector2(1.8, 1.8)
 
 [node name="ToUpperHall" parent="." index="5" unique_id=1241409674 instance=ExtResource("4_portal")]
-position = Vector2(-822, 338)
+position = Vector2(-801, 340)
 destination_scene_path = "res://scenes/levels/second_floor/upper_hall/level.tscn"
 destination_marker_id = &"from_hidden_archive"
 source_room_id = &"hidden_archive"
+requires_interaction = true
 collider_size = Vector2(10, 200)
 
 [node name="FromUpperHall" parent="." index="6" unique_id=56951519 instance=ExtResource("5_arrival")]
@@ -54,7 +55,6 @@ marker_id = &"from_upper_hall"
 arrival_from_room_id = &"upper_hall"
 
 [node name="Collisions" type="StaticBody2D" parent="." index="7" unique_id=473077615 node_paths=PackedStringArray("background", "direct_light_blockers")]
-visible = false
 script = ExtResource("6_collisions")
 background = NodePath("../Background")
 direct_light_blockers = [NodePath("Wall_Up"), NodePath("Wall_Left"), NodePath("Wall_Right"), NodePath("Wall_Bottom")]

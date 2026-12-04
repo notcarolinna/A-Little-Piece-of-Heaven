@@ -1,17 +1,32 @@
 [gd_scene format=4 uid="uid://cefp8ddb51jy0"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+
 [ext_resource type="Texture2D" uid="uid://cjrjinu1pk3a1" path="res://assets/textures/environments/basement/flooded_stairwell/flooded_stairwell.png" id="2_background"]
+
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_j67so"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_rrjp4"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
 [ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="6_collisions"]
+
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="7_occlusion"]
-[ext_resource type="Script" uid="uid://dknsgp0yfd02h" path="res://scripts/lighting/room_wall_guides.gd" id="8_wall_guides"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="10_rrjp4"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rrjp4"]
+[ext_resource type="Script" path="res://scenes/levels/basement/flooded_stairwell/basement_sequence.gd" id="story_8_epu3f"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/basement/basement_heavy_footstep.wav" id="story_8_rrjp4"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/basement/basement_door_slam.wav" id="story_9_epu3f"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/basement/basement_lightbulb_break.wav" id="story_10_1wbsn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j67so"]
 shader = ExtResource("3_j67so")
 shader_parameter/source_count = 1
 shader_parameter/source_positions = PackedVector4Array(-238, -520, -238, -520, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -22,17 +37,26 @@ shader_parameter/receive_furniture_shadows = true
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_rrjp4")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 331.776, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(0, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1792, 1440, 128, 146, 0, 0, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_1wbsn"]
+size = Vector2(20, 280)
+
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_t1xgu"]
+size = Vector2(900, 10)
+
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_1sywe"]
+size = Vector2(900, 10)
 
 [node name="FloodedStairwell" unique_id=1785044023 instance=ExtResource("1_base")]
 floor_name = "basement"
 room_name = "flooded_stairwell"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(0, 500)
+spawn_position = Vector2(0, 5000)
 camera_zoom = 0.64
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_rrjp4")
+material = SubResource("ShaderMaterial_j67so")
 texture = ExtResource("2_background")
 
 [node name="Oliver" parent="." index="2" unique_id=1657657662]
@@ -41,6 +65,9 @@ scale = Vector2(1.6, 1.6)
 [node name="Anna" parent="." index="3" unique_id=641112456]
 position = Vector2(9, -3)
 scale = Vector2(1.6, 1.6)
+
+[node name="Camera2D" parent="." index="4" unique_id=1947430642]
+drag_vertical_enabled = true
 
 [node name="ToMainStaircase" parent="." index="5" unique_id=624903470 instance=ExtResource("4_portal")]
 position = Vector2(0, -445)
@@ -57,10 +84,9 @@ arrival_from_room_id = &"main_staircase"
 
 [node name="ToGameRoom" parent="." index="7" unique_id=17351293 instance=ExtResource("4_portal")]
 position = Vector2(449, 54)
-destination_scene_path = "res://scenes/levels/first_floor/game_room/level.tscn"
+destination_scene_path = "res://scenes/levels/basement/game_room/level.tscn"
 destination_marker_id = &"from_flooded_stairwell"
 source_room_id = &"flooded_stairwell"
-requires_interaction = true
 collider_size = Vector2(10, 200)
 
 [node name="FromGameRoom" parent="." index="8" unique_id=2076092015 instance=ExtResource("5_arrival")]
@@ -73,7 +99,6 @@ position = Vector2(450, 472)
 destination_scene_path = "res://scenes/levels/basement/gym/level.tscn"
 destination_marker_id = &"from_flooded_stairwell"
 source_room_id = &"flooded_stairwell"
-requires_interaction = true
 collider_size = Vector2(10, 200)
 
 [node name="FromGym" parent="." index="10" unique_id=504626018 instance=ExtResource("5_arrival")]
@@ -86,7 +111,6 @@ position = Vector2(-448, 254)
 destination_scene_path = "res://scenes/levels/basement/ritual_room/level.tscn"
 destination_marker_id = &"from_flooded_stairwell"
 source_room_id = &"flooded_stairwell"
-requires_interaction = true
 collider_size = Vector2(10, 200)
 
 [node name="FromRitualRoom" parent="." index="12" unique_id=592365996 instance=ExtResource("5_arrival")]
@@ -95,6 +119,7 @@ marker_id = &"from_ritual_room"
 arrival_from_room_id = &"ritual_room"
 
 [node name="Collisions" parent="." index="13" unique_id=1426468025 node_paths=PackedStringArray("background", "direct_light_blockers") instance=ExtResource("6_collisions")]
+visible = false
 background = NodePath("../Background")
 direct_light_blockers = [NodePath("Wall_Up"), NodePath("Wall_Left"), NodePath("Wall_Right"), NodePath("Wall_Bottom")]
 receive_furniture_shadows = true
@@ -134,40 +159,51 @@ position = Vector2(417.5, -188)
 polygon = PackedVector2Array(-22, -34, 18, -40, 24, 10, 12, 40, -16, 38, -26, 20)
 
 [node name="OcclusionCollider2D" parent="Collisions/RightPipe" index="0" unique_id=892618310 instance=ExtResource("7_occlusion")]
+position = Vector2(-57.5, 1)
 
-[node name="WallGuides" type="Node2D" parent="." index="14" unique_id=684572555]
-script = ExtResource("8_wall_guides")
-
-[node name="NorthWallJoint" type="Line2D" parent="WallGuides" index="0" unique_id=1538253710]
-points = PackedVector2Array(-470.5, -470, -318.5, -472, -166.5, -456, -134.5, -458, 129.5, -458, 161.5, -458, 415.5, -454, 471.5, -454)
-width = 1.0
-default_color = Color(1, 0.35, 0.15, 0.9)
-
-[node name="WestWallJoint" type="Line2D" parent="WallGuides" index="1" unique_id=359908907]
-points = PackedVector2Array(-454.5, -461, -454.5, 806)
-width = 1.0
-default_color = Color(0.2, 0.85, 1, 0.9)
-
-[node name="EastWallJoint" type="Line2D" parent="WallGuides" index="2" unique_id=210281951]
-points = PackedVector2Array(454.5, -461, 454.5, 468.2728, 454.5, 806)
-width = 1.0
-default_color = Color(0.2, 0.85, 1, 0.9)
-
-[node name="SouthWallJoint" type="Line2D" parent="WallGuides" index="3" unique_id=1037276883]
-points = PackedVector2Array(-470.5, 806, 471.5, 806)
-width = 1.0
-default_color = Color(0.2, 0.85, 1, 0.9)
-
-[node name="StairLeftEdge" type="Line2D" parent="WallGuides" index="4" unique_id=77147356]
-points = PackedVector2Array(-134.5, -836, -134.5, -458)
-width = 1.0
-default_color = Color(1, 0.85, 0.15, 0.9)
-
-[node name="StairRightEdge" type="Line2D" parent="WallGuides" index="5" unique_id=256670399]
-points = PackedVector2Array(129.5, -836, 129.5, -458)
-width = 1.0
-default_color = Color(1, 0.85, 0.15, 0.9)
-
-[node name="Luz_Eletrica" parent="." index="15" unique_id=2022791826 instance=ExtResource("10_rrjp4")]
+[node name="Luz_Eletrica" parent="." index="14" unique_id=2022791826 instance=ExtResource("10_rrjp4")]
 position = Vector2(-238, -520)
 scale = Vector2(1.6130514, 1.6130513)
+
+[node name="Basement Sequence" type="Node2D" parent="." unique_id=610678174]
+script = ExtResource("story_8_epu3f")
+
+[node name="HeavyFootstep" type="AudioStreamPlayer2D" parent="Basement Sequence" index="0" unique_id=1960060228]
+position = Vector2(-420, 410)
+stream = ExtResource("story_8_rrjp4")
+volume_db = -8.0
+
+[node name="DoorSlam" type="AudioStreamPlayer2D" parent="Basement Sequence" index="1" unique_id=1732739678]
+position = Vector2(-375, 410)
+stream = ExtResource("story_9_epu3f")
+volume_db = -2.0
+
+[node name="LightbulbBreak" type="AudioStreamPlayer2D" parent="Basement Sequence" index="2" unique_id=1330187798]
+position = Vector2(-235, -530)
+stream = ExtResource("story_10_1wbsn")
+volume_db = -3.0
+
+[node name="FirstFootstepTrigger" type="Area2D" parent="Basement Sequence" index="3" unique_id=300199067]
+collision_layer = 0
+monitorable = false
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Basement Sequence/FirstFootstepTrigger" index="0" unique_id=1162395879]
+position = Vector2(291, 55)
+shape = SubResource("story_RectangleShape2D_1wbsn")
+
+[node name="SecondFootstepTrigger" type="Area2D" parent="Basement Sequence" index="4" unique_id=2023740908]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Basement Sequence/SecondFootstepTrigger" index="0" unique_id=682170236]
+position = Vector2(0, -185)
+shape = SubResource("story_RectangleShape2D_t1xgu")
+
+[node name="StaircaseTrigger" type="Area2D" parent="Basement Sequence" index="5" unique_id=682569763]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Basement Sequence/StaircaseTrigger" index="0" unique_id=140007901]
+position = Vector2(0, -358)
+shape = SubResource("story_RectangleShape2D_1sywe")

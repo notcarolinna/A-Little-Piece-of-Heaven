@@ -1,16 +1,30 @@
 [gd_scene format=4 uid="uid://drxy6chsfgtdi"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+
 [ext_resource type="Texture2D" uid="uid://bwfomy7tgykgl" path="res://assets/textures/environments/first_floor/game_room/game_room.png" id="2_background"]
+
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_wmf11"]
+
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_aslil"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
 [ext_resource type="Script" uid="uid://cyylohksduthf" path="res://scripts/lighting/room_occluders.gd" id="6_collisions"]
+
 [ext_resource type="Shader" uid="uid://bnfexsej2354l" path="res://resources/shaders/fireplace.gdshader" id="8_fireplace"]
+
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="9_occlusion_scene"]
+
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="10_1v4eq"]
+
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="11_2nm8h"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/interactions/interactable.tscn" id="story_8_2nm8h"]
+
+[ext_resource type="Script" path="res://scenes/levels/basement/game_room/game_room_blackout.gd" id="story_blackout"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1v4eq"]
 shader = ExtResource("3_wmf11")
@@ -28,11 +42,23 @@ shader_parameter/caster_regions = PackedVector4Array(256, 1440, 128, 146, 0, 0, 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fireplace"]
 shader = ExtResource("8_fireplace")
 
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_qhs71"]
+size = Vector2(109, 151.5)
+
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_j07ux"]
+size = Vector2(109, 146.75)
+
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_26ab3"]
+size = Vector2(109, 306.75)
+
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_l3v6q"]
+size = Vector2(234.5, 226.75)
+
 [node name="GameRoom" unique_id=2112224032 instance=ExtResource("1_base")]
 floor_name = "basement"
 room_name = "game_room"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(97, 343)
+spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_1v4eq")
@@ -45,10 +71,11 @@ scale = Vector2(1.2, 1.2)
 scale = Vector2(1.2, 1.2)
 
 [node name="ToFloodedStairwell" parent="." index="5" unique_id=134449624 instance=ExtResource("4_portal")]
-position = Vector2(-814, 72)
+position = Vector2(-745, 72)
 destination_scene_path = "res://scenes/levels/basement/flooded_stairwell/level.tscn"
 destination_marker_id = &"from_game_room"
 source_room_id = &"game_room"
+requires_interaction = true
 collider_size = Vector2(10, 150)
 
 [node name="FromFloodedStairwell" parent="." index="6" unique_id=6410925 instance=ExtResource("5_arrival")]
@@ -270,3 +297,70 @@ texture_scale = 6.64
 base_energy = 2.0
 flicker_amount = 2.0
 sanity_response_time = 0.0
+
+[node name="DrinkBottleInteraction" parent="." unique_id=1576935617 instance=ExtResource("story_8_2nm8h")]
+position = Vector2(60, -179)
+event_id = &"collect_drink_bottle"
+interaction_text = "Beber"
+blocked_flag = &"drink_consumed"
+
+[node name="CollisionShape2D" parent="DrinkBottleInteraction" index="0" unique_id=1136025393]
+position = Vector2(-7, 7)
+shape = SubResource("story_RectangleShape2D_qhs71")
+
+[node name="InteractionGlow" parent="DrinkBottleInteraction" index="1" unique_id=361420723]
+visible = false
+
+[node name="WineCollectionInteraction" parent="." unique_id=16000918 instance=ExtResource("story_8_2nm8h")]
+position = Vector2(416, -205)
+event_id = &"inspect_wine_collection"
+one_shot = false
+
+[node name="CollisionShape2D" parent="WineCollectionInteraction" index="0" unique_id=1136025393]
+position = Vector2(3, 2)
+shape = SubResource("story_RectangleShape2D_qhs71")
+
+[node name="WishTwigInteraction" parent="." unique_id=446114685 instance=ExtResource("story_8_2nm8h")]
+position = Vector2(-480, -174)
+event_id = &"inspect_wish_twig"
+interaction_text = "Examinar"
+one_shot = false
+required_flag = &"drink_consumed"
+blocked_flag = &"wish_made"
+
+[node name="CollisionShape2D" parent="WishTwigInteraction" index="0" unique_id=1136025393]
+position = Vector2(-7, 4.625)
+shape = SubResource("story_RectangleShape2D_j07ux")
+
+[node name="AnimalHeadsInteraction" parent="." unique_id=155534380 instance=ExtResource("story_8_2nm8h")]
+position = Vector2(-253, -310)
+event_id = &"inspect_animal_heads"
+interaction_text = "Examinar"
+one_shot = false
+
+[node name="CollisionShape2D" parent="AnimalHeadsInteraction" index="0" unique_id=1136025393]
+position = Vector2(-7, 84.625)
+shape = SubResource("story_RectangleShape2D_26ab3")
+
+[node name="ChessInteraction" parent="." unique_id=856251037 instance=ExtResource("story_8_2nm8h")]
+position = Vector2(-507, 232)
+event_id = &"inspect_chess"
+interaction_text = "Examinar"
+blocked_flag = &"chess_memory_unlocked"
+
+[node name="CollisionShape2D" parent="ChessInteraction" index="0" unique_id=1136025393]
+position = Vector2(55.75, -30.625)
+shape = SubResource("story_RectangleShape2D_l3v6q")
+
+[node name="BlackoutSequence" type="Node" parent="."]
+script = ExtResource("story_blackout")
+
+[editable path="DrinkBottleInteraction"]
+
+[editable path="WineCollectionInteraction"]
+
+[editable path="WishTwigInteraction"]
+
+[editable path="AnimalHeadsInteraction"]
+
+[editable path="ChessInteraction"]

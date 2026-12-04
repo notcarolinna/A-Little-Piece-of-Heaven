@@ -1,6 +1,6 @@
 # Room map
 
-The game starts in `first_floor/living_room/level.tscn`. All connections in this map work in both directions. Each room keeps its scene and floor shadow mask in its existing folder. The floors below describe the playable layout.
+The prologue starts in `first_floor/garden/level.tscn`. All connections in this map work in both directions. Each room keeps its scene and floor shadow mask in its existing folder. The floors below describe the playable layout.
 
 ## Ground floor
 

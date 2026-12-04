@@ -21,13 +21,13 @@ shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_i5lrh")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(0, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(896, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="GuestBedroom" unique_id=1586677760 instance=ExtResource("1_base")]
 floor_name = "second_floor"
 room_name = "guest_bedroom"
 background_texture = ExtResource("2_background")
-spawn_position = Vector2(240.5, 328)
+spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
 material = SubResource("ShaderMaterial_wml5o")
@@ -44,6 +44,7 @@ position = Vector2(-796, 311)
 destination_scene_path = "res://scenes/levels/second_floor/upper_hall/level.tscn"
 destination_marker_id = &"from_guest_bedroom"
 source_room_id = &"guest_bedroom"
+requires_interaction = true
 collider_size = Vector2(10, 200)
 
 [node name="FromUpperHall" parent="." index="6" unique_id=958904442 instance=ExtResource("5_arrival")]
