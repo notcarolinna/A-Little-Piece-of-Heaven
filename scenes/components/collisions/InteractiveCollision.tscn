@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/interactions/interactive_collision.gd" id="1_script"]
+[ext_resource type="Material" path="res://resources/materials/interaction_prompt_unshaded.tres" id="2_prompt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
 size = Vector2(96, 64)
@@ -70,6 +71,7 @@ shape = SubResource("RectangleShape2D_trigger")
 [node name="Prompt" type="Panel" parent="."]
 visible = false
 z_index = 40
+material = ExtResource("2_prompt")
 offset_left = -22.0
 offset_top = -56.0
 offset_right = 22.0
@@ -78,6 +80,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
 
 [node name="Key" type="Label" parent="Prompt"]
+use_parent_material = true
 layout_mode = 2
 anchor_right = 1.0
 anchor_bottom = 1.0

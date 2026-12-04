@@ -83,7 +83,7 @@ func _input(event: InputEvent) -> void:
 	if not event.pressed or event.echo:
 		return
 
-	if DialogueManager.is_active:
+	if DialogueManager.is_active or get_tree().has_group(&"demo_menu"):
 		return
 
 	if event.keycode == KEY_I:

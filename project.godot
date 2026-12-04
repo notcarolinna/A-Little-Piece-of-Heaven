@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Alpoh"
-run/main_scene="res://scenes/levels/first_floor/garden/level.tscn"
+run/main_scene="res://scenes/ui/demo/demo_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://assets/textures/icon.svg"
 

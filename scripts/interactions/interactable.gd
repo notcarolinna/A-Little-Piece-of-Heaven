@@ -49,6 +49,9 @@ var interaction_prompt: Label
 const INTERACTION_FONT = preload(
 	"res://assets/fonts/CrimsonText-Regular.ttf"
 )
+const INTERACTION_PROMPT_MATERIAL := preload(
+	"res://resources/materials/interaction_prompt_unshaded.tres"
+)
 
 
 # ==================================================
@@ -225,6 +228,7 @@ func _update_glow(available: bool) -> void:
 
 func _create_prompt() -> void:
 	interaction_prompt = Label.new()
+	interaction_prompt.material = INTERACTION_PROMPT_MATERIAL
 
 	interaction_prompt.text = "[E] " + interaction_text
 	interaction_prompt.position = prompt_offset

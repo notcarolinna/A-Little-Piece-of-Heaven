@@ -8,6 +8,7 @@ const WALK_REFERENCE_SPEED: float = 150.0
 @export var controllable: bool = true
 @export var speed: float = 165.0
 @export var character_name: String = "Oliver"
+@export var sprite_sheet: Texture2D
 @export var pivot_y: float = 246.0
 @export var sprite_scale: float = 1.8
 @export_range(0.0, 100.0, 0.1) var sanity: float = 100.0:
@@ -76,11 +77,12 @@ func _physics_process(delta: float) -> void:
 	sprite.play("walk_" + last_direction)
 
 func _build_animations() -> void:
-	var sheet: Texture2D
-	if character_name == "Anna":
-		sheet = load("res://assets/sprites/characters/anna/gipsy/Anna_Spritesheet.png")
-	else:
-		sheet = load("res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png")
+	var sheet := sprite_sheet
+	if sheet == null:
+		if character_name == "Anna":
+			sheet = load("res://assets/sprites/characters/anna/gipsy/Anna_Spritesheet.png")
+		else:
+			sheet = load("res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png")
 
 	var frames := SpriteFrames.new()
 	frames.remove_animation("default")

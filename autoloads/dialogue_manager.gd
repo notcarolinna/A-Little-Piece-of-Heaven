@@ -96,6 +96,17 @@ func advance_dialogue() -> void:
 	_move_to_next_line()
 
 
+func get_auto_advance_delay() -> float:
+	if not is_active or is_waiting_for_choice:
+		return 0.0
+
+	var line := current_lines[current_line_index]
+	if line.has("choices"):
+		return 0.0
+
+	return float(line.get("auto_advance_after", 0.0))
+
+
 func finish_dialogue() -> void:
 	if not is_active:
 		return

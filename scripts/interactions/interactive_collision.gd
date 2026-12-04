@@ -4,8 +4,14 @@ class_name InteractiveCollision
 
 @export var pages: Array[InteractionPage] = []
 @export var dialogue_title: String = "REGISTRO"
+@export var expanded_viewer: bool = false
 ## Optional zero-argument method on the player; it must return true to enable interaction.
 @export var unlock_condition_method: StringName = &""
+@export var collider_offset := Vector2.ZERO:
+	set(value):
+		collider_offset = value
+		if is_node_ready():
+			_shape.position = collider_offset
 @export var collider_size := Vector2(96.0, 64.0):
 	set(value):
 		collider_size = value.max(Vector2.ONE)
@@ -34,6 +40,8 @@ func _ready() -> void:
 		return
 	_viewer.hide()
 	_prompt.hide()
+	if expanded_viewer:
+		_expand_viewer()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	_previous.pressed.connect(_change_page.bind(-1))
@@ -48,7 +56,16 @@ func _update_shape() -> void:
 	var rectangle := RectangleShape2D.new()
 	rectangle.size = collider_size
 	_shape.shape = rectangle
+	_shape.position = collider_offset
 	_prompt.position = Vector2(-20.0, -collider_size.y * 0.5 - 48.0)
+
+func _expand_viewer() -> void:
+	var frame: Panel = $Viewer/Frame
+	frame.set_anchor_and_offset(SIDE_TOP, 0.075, 0.0)
+	$Viewer/Dim.show()
+	$Viewer/Frame/TitlePlate.offset_right = 310.0
+	$Viewer/Frame/HeaderDiamondLeft.position.x = 321.0
+	_page_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 func _on_body_entered(body: Node2D) -> void:
 	var character := body as CharacterBody2D

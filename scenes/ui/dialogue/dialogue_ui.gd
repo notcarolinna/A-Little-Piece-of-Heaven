@@ -30,6 +30,7 @@ const CHOICE_BUTTON_SCENE = preload(
 
 var typing_tween: Tween
 var indicator_tween: Tween
+var auto_advance_tween: Tween
 
 var is_typing: bool = false
 
@@ -178,8 +179,7 @@ func _start_typing(text: String) -> void:
 	var character_count := dialogue_text.get_total_character_count()
 
 	if character_count == 0:
-		dialogue_text.visible_characters = -1
-		_show_continue_indicator()
+		_reveal_full_line()
 		return
 
 	dialogue_text.visible_characters = 0
@@ -204,15 +204,35 @@ func _on_typing_finished() -> void:
 	is_typing = false
 	typing_tween = null
 
+	_reveal_full_line()
+
+
+func _reveal_full_line() -> void:
 	dialogue_text.visible_characters = -1
 
-	_show_continue_indicator()
+	var delay := DialogueManager.get_auto_advance_delay()
+	if delay <= 0.0:
+		_show_continue_indicator()
+		return
+
+	auto_advance_tween = create_tween()
+	auto_advance_tween.tween_interval(delay)
+	auto_advance_tween.tween_callback(_advance_revealed_line)
+
+
+func _advance_revealed_line() -> void:
+	auto_advance_tween = null
+	DialogueManager.advance_dialogue()
 
 
 func _stop_typing() -> void:
 	if typing_tween != null:
 		typing_tween.kill()
 		typing_tween = null
+
+	if auto_advance_tween != null:
+		auto_advance_tween.kill()
+		auto_advance_tween = null
 
 	is_typing = false
 
@@ -221,10 +241,7 @@ func _stop_typing() -> void:
 
 func skip_typing() -> void:
 	_stop_typing()
-
-	dialogue_text.visible_characters = -1
-
-	_show_continue_indicator()
+	_reveal_full_line()
 
 
 # ==================================================
