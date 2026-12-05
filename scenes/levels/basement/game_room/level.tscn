@@ -30,7 +30,7 @@ shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_aslil")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 248.83202, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(1792, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(128, 1440, 128, 146, 0, 0, 0, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fireplace"]
 shader = ExtResource("8_fireplace")
