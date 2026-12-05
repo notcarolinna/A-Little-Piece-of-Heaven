@@ -4,6 +4,7 @@ extends CharacterBody2D
 signal sanity_changed(current: float, previous: float)
 
 const WALK_REFERENCE_SPEED: float = 150.0
+const OLIVER_WALK_SPEED_MULTIPLIER: float = 1.3
 
 @export var controllable: bool = true
 @export var speed: float = 165.0
@@ -60,7 +61,8 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = direction * speed
+	var movement_speed := speed * OLIVER_WALK_SPEED_MULTIPLIER if character_name == "Oliver" else speed
+	velocity = direction * movement_speed
 	move_and_slide()
 
 	var displacement := get_position_delta()
