@@ -9,12 +9,13 @@
 [ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="6_collisions"]
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="7_occlusion"]
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="10_rrjp4"]
+[ext_resource type="AudioStream" uid="uid://8h401knstm6y" path="res://assets/audio/sfx/basement/dripping.wav" id="14_1sywe"]
 [ext_resource type="Script" uid="uid://b2l6y6upfc68r" path="res://scenes/levels/basement/flooded_stairwell/basement_sequence.gd" id="story_8_epu3f"]
 [ext_resource type="AudioStream" uid="uid://01yjn3ouw6nh" path="res://assets/audio/sfx/basement/basement_heavy_footstep.wav" id="story_8_rrjp4"]
 [ext_resource type="AudioStream" uid="uid://txs4jgrqoc6j" path="res://assets/audio/sfx/basement/basement_door_slam.wav" id="story_9_epu3f"]
 [ext_resource type="AudioStream" uid="uid://dedcdtdutppoj" path="res://assets/audio/sfx/basement/basement_lightbulb_break.wav" id="story_10_1wbsn"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_t1xgu"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_prrg5"]
 shader = ExtResource("3_j67so")
 shader_parameter/source_count = 1
 shader_parameter/source_positions = PackedVector4Array(-238, -520, -238, -520, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -25,7 +26,7 @@ shader_parameter/receive_furniture_shadows = true
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_rrjp4")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 331.776, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(0, 0, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(512, 1440, 128, 146, 0, 0, 0, 0)
 
 [sub_resource type="RectangleShape2D" id="story_RectangleShape2D_1wbsn"]
 size = Vector2(20, 280)
@@ -44,7 +45,7 @@ spawn_position = Vector2(0, 5000)
 camera_zoom = 0.64
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_t1xgu")
+material = SubResource("ShaderMaterial_prrg5")
 texture = ExtResource("2_background")
 
 [node name="Oliver" parent="." index="2" unique_id=1657657662]
@@ -197,3 +198,10 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Basement Sequence/StaircaseTrigger" index="0" unique_id=140007901]
 position = Vector2(0, -358)
 shape = SubResource("story_RectangleShape2D_1sywe")
+
+[node name="DrippingAmbience" type="AudioStreamPlayer2D" parent="." index="16" unique_id=1234905061]
+stream = ExtResource("14_1sywe")
+volume_db = -15.0
+autoplay = true
+max_distance = 1800.0
+attenuation = 0.5

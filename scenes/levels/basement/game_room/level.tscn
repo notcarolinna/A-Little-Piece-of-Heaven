@@ -12,13 +12,14 @@
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="10_1v4eq"]
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="11_2nm8h"]
 [ext_resource type="Texture2D" uid="uid://b7lvri2a1080m" path="res://assets/sprites/effects/Brilho_Bolinha_Spritesheet.png" id="16_ab0ci"]
+[ext_resource type="AudioStream" uid="uid://g38xmjdixfa1" path="res://assets/audio/sfx/basement/fireplace.wav" id="18_j8a6f"]
 [ext_resource type="Script" uid="uid://cijgcdajw7ko7" path="res://scripts/interactions/interaction_page.gd" id="interaction_page_script"]
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/InteractiveCollision.tscn" id="magazine_interaction_scene"]
 [ext_resource type="Texture2D" uid="uid://dbldebgp1pak7" path="res://assets/textures/environments/first_floor/game_room/revista_passatempos.png" id="magazine_texture"]
 [ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="story_8_2nm8h"]
 [ext_resource type="Script" uid="uid://c46baw2n7ap25" path="res://scenes/levels/basement/game_room/game_room_blackout.gd" id="story_blackout"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ab0ci"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j8a6f"]
 shader = ExtResource("3_wmf11")
 shader_parameter/source_count = 3
 shader_parameter/source_positions = PackedVector4Array(172, 83, 172, 83, 797, -255, 797, -255, -542, -362, -542, -362, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -29,7 +30,7 @@ shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_aslil")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 248.83202, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(0, 0, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1792, 1440, 128, 146, 0, 0, 0, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fireplace"]
 shader = ExtResource("8_fireplace")
@@ -125,7 +126,7 @@ background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_ab0ci")
+material = SubResource("ShaderMaterial_j8a6f")
 texture = ExtResource("2_background")
 
 [node name="Oliver" parent="." index="2" unique_id=1657657662]
@@ -328,6 +329,7 @@ depth_offset = -2
 polygon = PackedVector2Array(-212, -17, -208.2, -18, -205.8, -22, -198.7, -20.9, -200.9, -24.6, -201, -48.3, -198.1, -52.5, -193.2, -53.8, -190.6, -48.1, -191, -26.8, -192.8, -24.4, -190.2, -26.6, -188.6, -24.8, -189.6, -27.4, -185.4, -28.6, -184.5, -49.6, -187.3, -58.5, -186, -69, -177.5, -72.8, -176, -68.3, -179.1, -62.9, -177.2, -61.1, -178.9, -31.7, -176.6, -27, -170.7, -27.7, -170, -40.2, -167, -41.6, -164, -48.6, -163.5, -61.4, -167.3, -66.9, -163.2, -68.6, -163.3, -74.3, -157.8, -71.1, -156.9, -51.4, -158.9, -49.8, -157.9, -39.4, -159.4, -34.3, -155.9, -23.2, -153.2, -26.7, -150.2, -25.6, -146.3, -29, -147, -38, -145.6, -44.8, -143.2, -45, -141.4, -42, 100.3, -43.3, 106, -38.3, 106.9, 9.5, 102.5, 14.9, 80.4, 13.1, -63.5, 15.1, -167.8, 13.8, -169.6, 16.8, -182.2, 16.9, -184, 13.9, -198.4, 14, -200.2, 18, -202.3, 18, -212.6, 14.2, -211.1, 9.5)
 
 [node name="FireplaceFlames" type="Sprite2D" parent="." index="7" unique_id=1323747077]
+visible = false
 material = SubResource("ShaderMaterial_fireplace")
 position = Vector2(-360, -281)
 texture = ExtResource("2_background")
@@ -396,7 +398,7 @@ interaction_text = "Examinar"
 one_shot = false
 
 [node name="CollisionShape2D" parent="AnimalHeadsInteraction" index="0" unique_id=1136025393]
-position = Vector2(-7, 84.625)
+position = Vector2(2, 390)
 shape = SubResource("story_RectangleShape2D_26ab3")
 
 [node name="ChessInteraction" parent="." index="16" unique_id=856251037 instance=ExtResource("story_8_2nm8h")]
@@ -411,13 +413,17 @@ shape = SubResource("story_RectangleShape2D_l3v6q")
 
 [node name="MagazineInteraction" parent="." index="17" unique_id=1984105032 instance=ExtResource("magazine_interaction_scene")]
 position = Vector2(-630, 305)
+pages = Array[ExtResource("interaction_page_script")]([SubResource("MagazineInteractionPage")])
 dialogue_title = "REVISTA DE PASSATEMPOS"
 expanded_viewer = true
+enable_opening_dialogue = true
+dialogue_once = false
+required_flag = &"anna_found"
+blocked_flag = null
 collider_offset = Vector2(-90, -105)
 collider_size = Vector2(150, 148)
-pages = Array[ExtResource("interaction_page_script")]([SubResource("MagazineInteractionPage")])
 
-[node name="InteractionGlow" type="AnimatedSprite2D" parent="MagazineInteraction" unique_id=989919867]
+[node name="InteractionGlow" type="AnimatedSprite2D" parent="MagazineInteraction" index="3" unique_id=989919867]
 z_index = 10
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_wryh4")
@@ -438,6 +444,10 @@ collider_size = Vector2(26, 170)
 
 [node name="BlackoutSequence" type="Node" parent="." index="19" unique_id=585822616]
 script = ExtResource("story_blackout")
+
+[node name="FireplaceAmbience" type="AudioStreamPlayer" parent="." index="20" unique_id=1379633178]
+stream = ExtResource("18_j8a6f")
+autoplay = true
 
 [editable path="DrinkBottleInteraction"]
 [editable path="WineCollectionInteraction"]

@@ -37,7 +37,9 @@ const KEY_EVENT: StringName = &"collect_basement_key"
 const KEY_DIALOGUE: StringName = &"prologue_basement_key"
 
 const OPENING_DURATION: float = 5.0
-const PHONE_RING_DURATION: float = 2.5
+const PHONE_RING_DURATION: float = 3.16
+const PHONE_RINGTONE_PATH = "res://assets/audio/sfx/first_floor/ringtone.wav"
+const PHONE_VOLUME_DB: float = -5.0
 const GRIEF_SILENCE_DURATION: float = 3.0
 
 const SHOCK_LINE: String = "A Anna morreu?"
@@ -50,13 +52,19 @@ const SHOCK_LINE: String = "A Anna morreu?"
 var wish_accepted: bool = false
 var opening_active: bool = false
 var phone_shock_triggered: bool = false
-
+var phone_audio: AudioStreamPlayer
 
 # ==================================================
 # INITIALIZATION
 # ==================================================
 
 func _ready() -> void:
+	phone_audio = AudioStreamPlayer.new()
+	phone_audio.stream = load(PHONE_RINGTONE_PATH) as AudioStream
+	phone_audio.volume_db = PHONE_VOLUME_DB
+	phone_audio.bus = &"Master"
+	add_child(phone_audio)
+	
 	StoryEventManager.event_triggered.connect(
 		_on_event_triggered
 	)
@@ -157,22 +165,6 @@ func _start_opening() -> void:
 			"speaker": "Oliver",
 			"text": "Será que perdeu a noção da hora de novo?"
 		},
-		{
-			"speaker": "Oliver",
-			"text": "Eu devia ter perguntado a que horas ela voltaria."
-		},
-		{
-			"speaker": "Oliver",
-			"text": "Você também está esperando por ela, não é?"
-		},
-		{
-			"speaker": "Oliver",
-			"text": "Pelo menos um de nós parece tranquilo."
-		},
-		{
-			"speaker": "Oliver",
-			"text": "Vamos esperar mais um pouco."
-		}
 	]
 
 	DialogueManager.start_dialogue(
@@ -242,6 +234,11 @@ func _start_phone_call() -> void:
 	)
 
 	phone_ringing.emit()
+	
+	if phone_audio.stream != null:
+		phone_audio.play()
+	else:
+		push_warning("Não foi possível carregar o toque.")
 
 	await get_tree().create_timer(
 		PHONE_RING_DURATION
@@ -251,6 +248,7 @@ func _start_phone_call() -> void:
 		return
 
 	phone_answered.emit()
+	phone_audio.stop()
 
 	var lines: Array[Dictionary] = [
 		{
@@ -271,19 +269,7 @@ func _start_phone_call() -> void:
 		},
 		{
 			"speaker": "Oliver",
-			"text": "Aconteceu alguma coisa com ela?"
-		},
-		{
-			"speaker": "Oliver",
 			"text": "Como assim?"
-		},
-		{
-			"speaker": "Oliver",
-			"text": "Mas... ela estava dirigindo."
-		},
-		{
-			"speaker": "Oliver",
-			"text": "Espera. Em que estado ela está?"
 		},
 		{
 			"speaker": "Oliver",
@@ -291,39 +277,7 @@ func _start_phone_call() -> void:
 		},
 		{
 			"speaker": "Oliver",
-			"text": "Não. O que vocês estão querendo dizer?"
-		},
-		{
-			"speaker": "Oliver",
-			"text": SHOCK_LINE
-		},
-		{
-			"speaker": "Oliver",
-			"text": "Não... Não, deve ter algum engano."
-		},
-		{
-			"speaker": "Oliver",
-			"text": "Tem certeza de que é ela?"
-		},
-		{
-			"speaker": "Oliver",
-			"text": "A mãe dela está aí?"
-		},
-		{
-			"speaker": "Oliver",
-			"text": "Ela já reconheceu o corpo...?"
-		},
-		{
-			"speaker": "Oliver",
 			"text": "Meu Deus..."
-		},
-		{
-			"speaker": "Oliver",
-			"text": "Eu falei com ela hoje..."
-		},
-		{
-			"speaker": "Oliver",
-			"text": "Ela estava bem..."
 		},
 		{
 			"speaker": "Oliver",

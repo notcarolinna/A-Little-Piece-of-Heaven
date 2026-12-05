@@ -1,4 +1,7 @@
+
 extends CharacterBody2D
+
+const OLIVER_WALK_SPEED_MULTIPLIER: float = 3.0
 
 @export var speed: float = 150.0
 
@@ -17,7 +20,8 @@ func _physics_process(_delta):
 	)
 
 	print(direction)
-	velocity = direction * speed
+
+	velocity = direction * speed * OLIVER_WALK_SPEED_MULTIPLIER
 	move_and_slide()
 
 	update_animation(direction)

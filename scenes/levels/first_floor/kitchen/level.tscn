@@ -1,36 +1,22 @@
 [gd_scene format=4 uid="uid://neip5nmre235"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
-
 [ext_resource type="Texture2D" uid="uid://cuxsx5f70eexx" path="res://assets/textures/environments/first_floor/kitchen/kitchen.png" id="2_background"]
-
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_1rxa0"]
-
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_ep03r"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
-
 [ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="8_pw23r"]
-
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Collider.tscn" id="9_roefs"]
-
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="10_74asp"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="11_74asp"]
-
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="12_4btqi"]
+[ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="story_11_roefs"]
+[ext_resource type="Script" uid="uid://cvxvkhe0n83o3" path="res://scripts/interactions/memory_interactable.gd" id="story_12_4btqi"]
+[ext_resource type="Texture2D" uid="uid://b7lvri2a1080m" path="res://assets/sprites/effects/Brilho_Bolinha_Spritesheet.png" id="story_13_daq6u"]
+[ext_resource type="Script" uid="uid://h21gf4np0qqw" path="res://scripts/interactions/anna_memory_conversation.gd" id="story_anna_talk"]
 
-[ext_resource type="PackedScene" path="res://scenes/components/interactions/interactable.tscn" id="story_11_roefs"]
-
-[ext_resource type="Script" path="res://scripts/interactions/memory_interactable.gd" id="story_12_4btqi"]
-
-[ext_resource type="Texture2D" path="res://assets/sprites/effects/Brilho_Bolinha_Spritesheet.png" id="story_13_daq6u"]
-
-[ext_resource type="Script" path="res://scripts/interactions/anna_memory_conversation.gd" id="story_anna_talk"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_roefs"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_se2tp"]
 shader = ExtResource("3_1rxa0")
 shader_parameter/source_count = 5
 shader_parameter/source_positions = PackedVector4Array(-148, -359, -148, -359, 344, -366, 344, -366, 637, -134, 637, -134, 189, 162, 189, 162, -306, -340, -306, -340, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -41,7 +27,7 @@ shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_ep03r")
 shader_parameter/caster_poses = PackedVector4Array(-435.99997, 221, 331.776, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(256, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1152, 1440, 128, 146, 0, 0, 0, 0)
 
 [sub_resource type="RectangleShape2D" id="story_RectangleShape2D_roefs"]
 size = Vector2(160, 176)
@@ -129,16 +115,18 @@ background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_roefs")
+material = SubResource("ShaderMaterial_se2tp")
 texture = ExtResource("2_background")
 
 [node name="Oliver" parent="." index="2" unique_id=1657657662]
 position = Vector2(-435.99997, 221)
 scale = Vector2(1.6, 1.6)
+speed = 165.0
 
 [node name="Anna" parent="." index="3" unique_id=641112456]
 position = Vector2(-1208, -97)
 scale = Vector2(1.6, 1.6)
+speed = 165.0
 
 [node name="ToMainStaircase" parent="." index="5" unique_id=1792528200 instance=ExtResource("4_portal")]
 position = Vector2(-688, 457)
@@ -199,12 +187,12 @@ position = Vector2(189, 162)
 [node name="Luz2" parent="." index="13" unique_id=215973410 instance=ExtResource("12_4btqi")]
 position = Vector2(-306, -340)
 
-[node name="BasementKeyInteraction" parent="." unique_id=1576935617 instance=ExtResource("story_11_roefs")]
+[node name="BasementKeyInteraction" parent="." index="14" unique_id=1576935617 instance=ExtResource("story_11_roefs")]
 position = Vector2(249, -23)
 event_id = &"collect_basement_key"
 interaction_text = "Pegar"
-blocked_flag = &"basement_key_collected"
 required_flag = &"phone_call_received"
+blocked_flag = &"basement_key_collected"
 
 [node name="CollisionShape2D" parent="BasementKeyInteraction" index="0" unique_id=1136025393]
 position = Vector2(-43, 28)
@@ -213,7 +201,7 @@ shape = SubResource("story_RectangleShape2D_roefs")
 [node name="InteractionGlow" parent="BasementKeyInteraction" index="1" unique_id=361420723]
 position = Vector2(-17, -28)
 
-[node name="RecipeMemory" type="Area2D" parent="." unique_id=718642536]
+[node name="RecipeMemory" type="Area2D" parent="." index="15" unique_id=718642536]
 position = Vector2(409, -248)
 collision_layer = 0
 script = ExtResource("story_12_4btqi")
@@ -248,18 +236,18 @@ sprite_frames = SubResource("story_SpriteFrames_c3q10")
 animation = &"glow"
 speed_scale = 0.6
 
-[node name="AnnaMemoryConversation" parent="." instance=ExtResource("story_11_roefs")]
+[node name="AnnaMemoryConversation" parent="." index="16" unique_id=1913659681 instance=ExtResource("story_11_roefs")]
 position = Vector2(514, 215)
 script = ExtResource("story_anna_talk")
 room_id = &"kitchen"
 interaction_text = "Conversar com Anna"
-show_glow = false
 one_shot = false
+show_glow = false
 
 [node name="CollisionShape2D" parent="AnnaMemoryConversation" index="0" unique_id=1136025393]
 shape = SubResource("story_anna_reach")
 
-[node name="FreezerMemory" parent="." unique_id=2090366126 instance=ExtResource("story_11_roefs")]
+[node name="FreezerMemory" parent="." index="17" unique_id=2090366126 instance=ExtResource("story_11_roefs")]
 position = Vector2(-280, 30)
 script = ExtResource("story_12_4btqi")
 memory_id = &"freezer_heart"
@@ -287,6 +275,8 @@ Ou talvez eu esteja tentando encontrar uma explicação para algo que simplesmen
 ...
 É só um coração de boi, Oliver.
 Fecha essa porcaria."
+preview_image = null
+preview_title = ""
 interaction_text = "Inspecionar geladeira"
 required_flag = &"anna_found"
 blocked_flag = &"freezer_heart_unlocked"
@@ -299,11 +289,7 @@ position = Vector2(-345.25, 48.625)
 shape = SubResource("RectangleShape2D_r8jv7")
 
 [editable path="Collisions/middle_table/OcclusionCollider2D"]
-
 [editable path="Collisions/Collider/OcclusionCollider2D"]
-
 [editable path="BasementKeyInteraction"]
-
 [editable path="AnnaMemoryConversation"]
-
 [editable path="FreezerMemory"]
