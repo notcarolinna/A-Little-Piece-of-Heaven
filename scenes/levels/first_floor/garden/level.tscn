@@ -1,53 +1,36 @@
 [gd_scene format=4 uid="uid://dnd5gt80jxaq4"]
 
 [ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
-
 [ext_resource type="Texture2D" uid="uid://did4y7qyaimaa" path="res://assets/textures/environments/first_floor/garden/garden.png" id="2_background"]
-
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_pqedg"]
-
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_2fwk3"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
-
 [ext_resource type="Script" uid="uid://cyylohksduthf" path="res://scripts/lighting/room_occluders.gd" id="6_collisions"]
-
 [ext_resource type="Script" uid="uid://dc7c1qup3d7y4" path="res://scripts/lighting/occlusion_collider.gd" id="7_occlusion"]
-
 [ext_resource type="Texture2D" uid="uid://dycac1fuwh1ad" path="res://assets/textures/environments/first_floor/garden/tomato_planter_cutout.png" id="8_tomato_cutout"]
-
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="9_2fwk3"]
-
 [ext_resource type="Texture2D" uid="uid://b6jyh826d1psr" path="res://assets/textures/environments/first_floor/garden/potting_bench_cutout.png" id="9_bench_cutout"]
-
 [ext_resource type="Texture2D" uid="uid://c3kjr3cagmduf" path="res://assets/textures/environments/first_floor/garden/potting_bench_side_pot_cutout.png" id="10_side_pot_cutout"]
-
 [ext_resource type="Texture2D" uid="uid://dcoswvpwpsrxa" path="res://assets/textures/environments/first_floor/garden/vegetable_planter_back_cutout.png" id="11_back_planter_cutout"]
-
 [ext_resource type="Texture2D" uid="uid://c6wvbp3ih66d0" path="res://assets/textures/environments/first_floor/garden/vegetable_planter_front_cutout.png" id="12_front_planter_cutout"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="15_mtw8e"]
-
 [ext_resource type="PackedScene" path="res://scenes/player/noah.tscn" id="16_noah"]
+[ext_resource type="Script" uid="uid://bajkumclw3exe" path="res://scenes/levels/first_floor/garden/prologue_trigger.gd" id="story_8_i3wba"]
+[ext_resource type="AudioStream" uid="uid://cd22juxxsk35r" path="res://assets/audio/sfx/first_floor/crickets.mp3" id="story_9_pqedg"]
 
-[ext_resource type="Script" path="res://scenes/levels/first_floor/garden/prologue_trigger.gd" id="story_8_i3wba"]
-
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/first_floor/crickets.mp3" id="story_9_pqedg"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mtw8e"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q1rrk"]
 shader = ExtResource("3_pqedg")
-shader_parameter/source_count = 15
-shader_parameter/source_positions = PackedVector4Array(-788, -16, -788, -16, -663, 384, -663, 384, -3, 377, -3, 377, 659, 377, 659, 377, -121, 305, -121, 305, 102, 34, 102, 34, 283, -112, 283, -112, -206, -181, -206, -181, -85, -190, -85, -190, 141, -192, 141, -192, -144, -375, -144, -375, 192, -378, 192, -378, 812, -213, 812, -213, 705, 29, 705, 29, -474, -162, -474, -162, 0, 0, 0, 0)
+shader_parameter/source_count = 14
+shader_parameter/source_positions = PackedVector4Array(-788, -16, -788, -16, -663, 384, -663, 384, -3, 377, -3, 377, -121, 305, -121, 305, 102, 34, 102, 34, 283, -112, 283, -112, -206, -181, -206, -181, -85, -190, -85, -190, 141, -192, 141, -192, -144, -375, -144, -375, 192, -378, 192, -378, 812, -213, 812, -213, 705, 29, 705, 29, -474, -162, -474, -162, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0)
-shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 0, 0)
 shader_parameter/receive_furniture_shadows = false
 shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("4_2fwk3")
 shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(1280, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(0, 1440, 128, 146, 0, 0, 0, 0)
 
 [node name="Garden" unique_id=1909726012 instance=ExtResource("1_base")]
 floor_name = "first_floor"
@@ -56,7 +39,7 @@ background_texture = ExtResource("2_background")
 spawn_position = Vector2(0, 5000)
 
 [node name="Background" parent="." index="0" unique_id=1979414162]
-material = SubResource("ShaderMaterial_mtw8e")
+material = SubResource("ShaderMaterial_q1rrk")
 texture = ExtResource("2_background")
 
 [node name="ToLivingRoom" parent="." index="5" unique_id=603929480 instance=ExtResource("4_portal")]
@@ -118,16 +101,17 @@ polygon = PackedVector2Array(796, -170.5, 836, -172.5, 836, 343.5, 800, 343.5, 8
 [node name="Wall_Front" type="CollisionPolygon2D" parent="Collisions" index="5" unique_id=523572375]
 position = Vector2(0, 294.34723)
 scale = Vector2(1, 0.42125985)
-polygon = PackedVector2Array(-836, 343.5, 654.8709, 343.5, 668, 117.86737, 836, 115.49353, 836, 343.5, 836, 470.5, -836, 470.5)
+polygon = PackedVector2Array(-836, 343.5, 654.8709, 343.5, 668, 117.86737, 836, 115.49353, 836, 343.5, 836, 416.97015, -834, 416.97015)
 
 [node name="OcclusionCollider2D" parent="Collisions/Wall_Front" index="0" unique_id=1860441019 instance=ExtResource("9_2fwk3")]
 position = Vector2(0, 295.9047)
+depth_offset = 23.5
 
 [node name="CollisionPolygon2D" parent="Collisions/Wall_Front/OcclusionCollider2D" index="0"]
 visible = false
 position = Vector2(0, -92.57947)
 scale = Vector2(1, 1.885465)
-polygon = PackedVector2Array(-840, -48, 836, -48, 837, 141.00983, -836, 143.5279)
+polygon = PackedVector2Array(-836, -48, 836, -48, 836, 113.94, -836, 113.94)
 
 [node name="Tree" type="CollisionPolygon2D" parent="Collisions" index="6" unique_id=181032092]
 position = Vector2(-658, -34.5)
@@ -585,6 +569,7 @@ position = Vector2(-663, 384)
 position = Vector2(-3, 377)
 
 [node name="Luz_Eletrica4" parent="." index="11" unique_id=626057290 instance=ExtResource("15_mtw8e")]
+visible = false
 position = Vector2(659, 377)
 
 [node name="Luz_Eletrica5" parent="." index="12" unique_id=1025441036 instance=ExtResource("15_mtw8e")]
@@ -620,13 +605,13 @@ position = Vector2(705, 29)
 [node name="Luz_Eletrica15" parent="." index="22" unique_id=2099571297 instance=ExtResource("15_mtw8e")]
 position = Vector2(-474, -162)
 
-[node name="Noah" parent="." instance=ExtResource("16_noah")]
+[node name="Noah" parent="." index="23" unique_id=838154687 instance=ExtResource("16_noah")]
 position = Vector2(-240, 100)
 
-[node name="PrologueTrigger" type="Node" parent="." unique_id=517877186]
+[node name="PrologueTrigger" type="Node" parent="." index="24" unique_id=517877186]
 script = ExtResource("story_8_i3wba")
 
-[node name="CricketsAudio" type="AudioStreamPlayer" parent="." unique_id=1711089859]
+[node name="CricketsAudio" type="AudioStreamPlayer" parent="." index="25" unique_id=1711089859]
 stream = ExtResource("story_9_pqedg")
 autoplay = true
 

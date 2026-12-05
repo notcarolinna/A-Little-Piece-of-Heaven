@@ -47,8 +47,6 @@ func run(departing_oliver: CharacterBody2D) -> void:
 		"PackedScene"
 	) as PackedScene
 
-	var sanity := float(departing_oliver.get("sanity"))
-
 	if destination == null or tree.change_scene_to_packed(destination) != OK:
 		push_error(
 			"Could not open destination room: %s"
@@ -73,7 +71,6 @@ func run(departing_oliver: CharacterBody2D) -> void:
 		was_moving = arriving_oliver.is_physics_processing()
 
 		arriving_oliver.set_physics_process(false)
-		arriving_oliver.set("sanity", sanity)
 
 		_place_character_at_arrival(arriving_oliver)
 

@@ -5,9 +5,9 @@ const ROOM_SHADOW_SHADER := preload("res://resources/shaders/room_shadow_lightin
 const CANDLE_SCENE := preload("res://scenes/props/Luz_Vela.tscn")
 const ROOM_LIGHT_GROUP: StringName = &"character_shadow_lights"
 const REFERENCE_ROOM_SIZE := Vector2(1670.0, 941.0)
-const REFERENCE_WALK_SPEED := 165.0
-const MIN_ROOM_WALK_SPEED := 120.0
-const MAX_ROOM_WALK_SPEED := 260.0
+const REFERENCE_WALK_SPEED := 195.0
+const MIN_ROOM_WALK_SPEED := 140.0
+const MAX_ROOM_WALK_SPEED := 310.0
 
 @export var floor_name: String = ""
 @export var room_name: String = ""

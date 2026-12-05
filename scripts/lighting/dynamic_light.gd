@@ -35,7 +35,6 @@ class FlamePulse:
 
 @onready var base_offset := offset
 
-var sanity_source: Node
 var rng := RandomNumberGenerator.new()
 var brightness_pulse := FlamePulse.new()
 var horizontal_pulse := FlamePulse.new()
@@ -48,7 +47,7 @@ func _ready() -> void:
 
 
 func sync_to_sanity() -> void:
-	var sanity := _get_oliver_sanity()
+	var sanity := GameState.oliver_sanity
 	texture_scale = _get_sanity_texture_scale(sanity)
 	color = _get_sanity_color(sanity)
 	energy = base_energy * _get_sanity_energy_multiplier(sanity)
@@ -56,7 +55,7 @@ func sync_to_sanity() -> void:
 
 func _process(delta: float) -> void:
 	var brightness := brightness_pulse.sample(delta, rng, BRIGHTNESS_TRANSITION, MAX_BRIGHTNESS_PAUSE)
-	var sanity := _get_oliver_sanity()
+	var sanity := GameState.oliver_sanity
 	var target_scale := _get_sanity_texture_scale(sanity)
 	var blend := 1.0 - exp(-delta / maxf(sanity_response_time, 0.001))
 	texture_scale = lerpf(texture_scale, target_scale, blend)
@@ -69,14 +68,6 @@ func _process(delta: float) -> void:
 	var horizontal := horizontal_pulse.sample(delta, rng, SWAY_TRANSITION, MAX_SWAY_PAUSE)
 	var vertical := vertical_pulse.sample(delta, rng, SWAY_TRANSITION, MAX_SWAY_PAUSE)
 	offset = base_offset + sway_pixels * Vector2(horizontal, vertical)
-
-
-func _get_oliver_sanity() -> float:
-	if not is_instance_valid(sanity_source):
-		sanity_source = get_tree().get_first_node_in_group(&"sanity_source")
-	if sanity_source == null:
-		return 50.0
-	return float(sanity_source.get(&"sanity"))
 
 
 func _get_sanity_texture_scale(sanity: float) -> float:
