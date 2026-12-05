@@ -1,42 +1,23 @@
 [gd_scene format=4 uid="uid://d2ly7s2navhc5"]
 
 [ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="2_v73da"]
-
 [ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="3_vwvhd"]
-
 [ext_resource type="Texture2D" uid="uid://di4m4cli5px18" path="res://assets/textures/environments/living_room/image.png" id="4_u338n"]
-
 [ext_resource type="Script" uid="uid://bv6rex0sxymht" path="res://scripts/lighting/room_shadow_lighting.gd" id="5_t52v0"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="5_vwvhd"]
-
 [ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="6_i444m"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="6_j4qe7"]
-
 [ext_resource type="Script" uid="uid://cyylohksduthf" path="res://scripts/lighting/room_occluders.gd" id="7_ylbnp"]
-
 [ext_resource type="Script" uid="uid://dc7c1qup3d7y4" path="res://scripts/lighting/occlusion_collider.gd" id="8_ydx76"]
-
 [ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="9_muloy"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/incense_smoke.tscn" id="10_tufhx"]
-
 [ext_resource type="PackedScene" uid="uid://bh8a6roeymeog" path="res://scenes/player/oliver.tscn" id="11_m0cr1"]
-
 [ext_resource type="PackedScene" uid="uid://bxrdwq7itltmi" path="res://scenes/player/anna.tscn" id="12_4a0sj"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="13_ph7gx"]
-
-[ext_resource type="PackedScene" path="res://scenes/components/collisions/InteractiveCollision.tscn" id="16_ylbnp"]
-
-[ext_resource type="PackedScene" path="res://scenes/components/interactions/interactable.tscn" id="story_interactable"]
-
-[ext_resource type="Script" path="res://scripts/interactions/anna_memory_conversation.gd" id="story_anna_talk"]
-
-[ext_resource type="Script" path="res://scripts/interactions/memory_interactable.gd" id="story_memory"]
-
-[ext_resource type="Texture2D" path="res://assets/textures/interactions/amsterdam_photo.webp" id="amsterdam_photo_image"]
+[ext_resource type="Texture2D" uid="uid://cmdbbmcq1rdng" path="res://assets/textures/interactions/amsterdam_photo.webp" id="amsterdam_photo_image"]
+[ext_resource type="Script" uid="uid://h21gf4np0qqw" path="res://scripts/interactions/anna_memory_conversation.gd" id="story_anna_talk"]
+[ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="story_interactable"]
+[ext_resource type="Script" uid="uid://cvxvkhe0n83o3" path="res://scripts/interactions/memory_interactable.gd" id="story_memory"]
 
 [sub_resource type="ShaderMaterial" id="BackgroundLightReceiver"]
 resource_local_to_scene = true
@@ -51,7 +32,10 @@ shader_parameter/caster_count = 1
 shader_parameter/caster_atlas_a = ExtResource("3_vwvhd")
 shader_parameter/caster_atlas_b = ExtResource("3_vwvhd")
 shader_parameter/caster_poses = PackedVector4Array(491, 94, 207.36, 246, 0, 0, 0, 0)
-shader_parameter/caster_regions = PackedVector4Array(768, 1440, 128, 146, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1152, 1440, 128, 146, 0, 0, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="story_anna_reach"]
+size = Vector2(190, 122)
 
 [sub_resource type="RectangleShape2D" id="story_shape_amsterdam_photo"]
 size = Vector2(103, 78)
@@ -61,9 +45,6 @@ size = Vector2(136, 81)
 
 [sub_resource type="RectangleShape2D" id="story_shape_armchair_memory"]
 size = Vector2(90, 84)
-
-[sub_resource type="RectangleShape2D" id="story_anna_reach"]
-size = Vector2(190, 122)
 
 [node name="Living Room" type="Node2D" unique_id=1954643130]
 y_sort_enabled = true
@@ -312,75 +293,69 @@ arrival_from_room_id = &"garden"
 
 [node name="Oliver" parent="." unique_id=2047762780 instance=ExtResource("11_m0cr1")]
 position = Vector2(491, 94)
+speed = 165.0
 
 [node name="Anna" parent="." unique_id=842440319 instance=ExtResource("12_4a0sj")]
 position = Vector2(442, 166)
 speed = 150.0
 
-[node name="InteractiveCollision" parent="." unique_id=1303476834 instance=ExtResource("16_ylbnp")]
-position = Vector2(293, -167)
-
-[node name="AnnaMemoryConversation" parent="." instance=ExtResource("story_interactable")]
+[node name="AnnaMemoryConversation" parent="." unique_id=1912398756 instance=ExtResource("story_interactable")]
 position = Vector2(423, 134)
 script = ExtResource("story_anna_talk")
 room_id = &"living_room"
 interaction_text = "Conversar com Anna"
-show_glow = false
 one_shot = false
+show_glow = false
 
-[node name="AmsterdamPhotoMemory" parent="." instance=ExtResource("story_interactable")]
+[node name="CollisionShape2D" parent="AnnaMemoryConversation" index="0" unique_id=1136025393]
+shape = SubResource("story_anna_reach")
+
+[node name="AmsterdamPhotoMemory" parent="." unique_id=1607513805 instance=ExtResource("story_interactable")]
 position = Vector2(-181, -112)
 script = ExtResource("story_memory")
 memory_id = &"amsterdam_photo"
-interaction_text = "Observar foto"
-glow_scale = 0.8
+monologue = ""
 preview_image = ExtResource("amsterdam_photo_image")
 preview_title = "FOTOGRAFIA DE AMSTERDÃ"
+interaction_text = "Observar foto"
+glow_scale = 0.8
 
 [node name="CollisionShape2D" parent="AmsterdamPhotoMemory" index="0" unique_id=1136025393]
 shape = SubResource("story_shape_amsterdam_photo")
 
-[node name="SofaMemory" parent="." instance=ExtResource("story_interactable")]
+[node name="SofaMemory" parent="." unique_id=39927089 instance=ExtResource("story_interactable")]
 position = Vector2(-135, 151)
 script = ExtResource("story_memory")
 memory_id = &"sofa_memory"
-interaction_text = "Observar sofá"
 monologue = "As nossas noites de cinema acabavam sempre aqui. Anna dizia que ia escolher o filme da próxima vez. E escolhia."
+preview_image = null
+preview_title = ""
+interaction_text = "Observar sofá"
 glow_scale = 0.8
 
 [node name="CollisionShape2D" parent="SofaMemory" index="0" unique_id=1136025393]
 shape = SubResource("story_shape_sofa_memory")
 
-[node name="ArmchairMemory" parent="." instance=ExtResource("story_interactable")]
+[node name="ArmchairMemory" parent="." unique_id=1260097060 instance=ExtResource("story_interactable")]
 position = Vector2(-349, 275)
 script = ExtResource("story_memory")
 memory_id = &"armchair_memory"
-interaction_text = "Observar poltrona"
 monologue = "A poltrona da Anna. Ela abria um livro aqui e perdia a noção da hora."
+preview_image = null
+preview_title = ""
+interaction_text = "Observar poltrona"
 glow_scale = 0.8
 
 [node name="CollisionShape2D" parent="ArmchairMemory" index="0" unique_id=1136025393]
 shape = SubResource("story_shape_armchair_memory")
 
-[node name="CollisionShape2D" parent="AnnaMemoryConversation" index="0" unique_id=1136025393]
-shape = SubResource("story_anna_reach")
-
 [editable path="Collisions/Sofa_Desk/OcclusionCollider2D"]
-
 [editable path="Collisions/Center_Desk/OcclusionCollider2D"]
-
 [editable path="Collisions/Chair/OcclusionCollider2D2"]
-
 [editable path="Collisions/Chair/OcclusionCollider2D"]
-
 [editable path="Collisions/Bottom_Desk/OcclusionCollider2D"]
-
 [editable path="Collisions/TV/OcclusionCollider2D"]
-
-[editable path="AmsterdamPhotoMemory"]
-
-[editable path="SofaMemory"]
-
-[editable path="ArmchairMemory"]
-
 [editable path="AnnaMemoryConversation"]
+[editable path="AmsterdamPhotoMemory"]
+[editable path="SofaMemory"]
+[editable path="ArmchairMemory"]

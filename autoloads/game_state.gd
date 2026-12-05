@@ -33,6 +33,13 @@ enum PrologueStage {
 
 var prologue_stage: PrologueStage = PrologueStage.WAITING
 
+const INITIAL_OLIVER_SANITY: float = 100.0
+
+# Every room reads the same sanity value, including during scene initialization.
+var oliver_sanity: float = INITIAL_OLIVER_SANITY:
+	set(value):
+		oliver_sanity = clampf(value, 0.0, INITIAL_OLIVER_SANITY)
+
 
 # ==================================================
 # DEBUG CONFIGURATION
@@ -370,6 +377,7 @@ func can_access_room(room_id: StringName) -> bool:
 func reset_state() -> void:
 	var previous_trust := anna_trust
 
+	oliver_sanity = INITIAL_OLIVER_SANITY
 	prologue_stage = PrologueStage.WAITING
 
 	for flag in VALID_FLAGS:
